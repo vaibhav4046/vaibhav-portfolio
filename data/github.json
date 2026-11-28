@@ -1,6 +1,6 @@
 {
   "user": "vaibhav4046",
-  "publicRepos": 69,
+  "publicRepos": 70,
   "repos": [
     {
       "name": "mcp-marketplace",
@@ -9,8 +9,28 @@
       "homepage": "https://mcp-marketplace-beryl.vercel.app/",
       "language": "TypeScript",
       "stars": 1,
-      "pushedAt": "2026-11-27",
+      "pushedAt": "2026-11-28",
       "createdAt": "2026-04-26"
+    },
+    {
+      "name": "skillister",
+      "description": "Find, route, and install agent skills across any agent CLI. Skill discovery that still works at a thousand skills.",
+      "url": "https://github.com/vaibhav4046/skillister",
+      "homepage": "https://skillister.vercel.app/",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-11-28",
+      "createdAt": "2026-08-23"
+    },
+    {
+      "name": "sounds-right",
+      "description": "Be the AI for six minutes. Then catch it. A pixel-art AI literacy game for ages 11-16.",
+      "url": "https://github.com/vaibhav4046/sounds-right",
+      "homepage": "https://sounds-right-pip.vercel.app/",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-11-28",
+      "createdAt": "2026-11-28"
     },
     {
       "name": "onq-even-g2",
@@ -21,16 +41,6 @@
       "stars": 0,
       "pushedAt": "2026-11-27",
       "createdAt": "2026-11-25"
-    },
-    {
-      "name": "skillister",
-      "description": "Find, route, and install agent skills across any agent CLI. Skill discovery that still works at a thousand skills.",
-      "url": "https://github.com/vaibhav4046/skillister",
-      "homepage": "https://skillister.vercel.app/",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-11-27",
-      "createdAt": "2026-08-23"
     },
     {
       "name": "hardstop",
@@ -604,7 +614,7 @@
     }
   ],
   "calendar": {
-    "total": 6871,
+    "total": 6943,
     "from": "2025-11-23",
     "to": "2026-11-28",
     "days": [
@@ -978,7 +988,7 @@
       48,
       22,
       12,
-      0
+      72
     ]
   }
 }
