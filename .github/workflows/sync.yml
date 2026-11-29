@@ -1,23 +1,21 @@
-# Keeps the site current without anyone touching it.
-#
-# Every six hours (and whenever the résumé PDF or the build scripts change) this pulls the public
-# repositories and contribution calendar from GitHub, rebuilds the pages, and commits the result
-# only if something actually changed. The push to main is what makes Vercel redeploy.
+# Public sync paused on 29 November 2026 at the repository owner's request.
+# Scheduled and push triggers are intentionally removed. Manual execution is
+# retained behind an explicit owner_approved input; leave it false unless
+# Vaibhav has directly approved a public sync run.
+
 name: Sync from GitHub
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "Vaibhav_Lalwani_Resume.pdf"
-      - "scripts/**"
-      - ".github/workflows/sync.yml"
+    inputs:
+      owner_approved:
+        description: "Vaibhav explicitly approves this public sync run"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync
@@ -25,8 +23,11 @@ concurrency:
 
 jobs:
   sync:
+    if: ${{ inputs.owner_approved == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
