@@ -344,8 +344,8 @@ const ARCHIVE = [
     live: "https://glassbox-gules.vercel.app",
   },
   {
-    num: "27", name: "Qyntra", slug: "qyntra", tag: "Retrieval · Finalist",
-    desc: "A personal knowledge OS. Ingest your files, explore them as a 3D galaxy, and ask questions answered from your own material. Wikithon '26 finalist.",
+    num: "27", name: "Qyntra", slug: "qyntra", tag: "Retrieval · Runner-up",
+    desc: "A personal knowledge OS. Ingest your files, explore them as a 3D galaxy, and ask questions answered from your own material. Wikithon '26 runner-up.",
     live: "https://qyntra-app.vercel.app", source: "https://github.com/vaibhav4046/qyntra-app",
   },
   {
@@ -666,7 +666,7 @@ const DETAILS = {
 
   qyntra: {
     name: "Qyntra",
-    kicker: "Wikithon '26 Finalist · Personal Knowledge OS",
+    kicker: "Wikithon '26 Runner-up · Personal Knowledge OS",
     title: "Qyntra",
     sub: "A private Wikipedia compiled from your own files. Ask a question and it answers straight from your material, every claim clickable.",
     img: "/img/qyntra.png",
@@ -681,7 +681,7 @@ const DETAILS = {
     meta: [
       ["Role", "Solo build"],
       ["Year", "2026"],
-      ["Recognition", "Wikithon '26 Finalist"],
+      ["Recognition", "Wikithon '26 Runner-up"],
       ["Stack", "Next.js 16 · Supabase · Groq Llama 3.3 70B · react-three-fiber"],
       ["Status", "Live"],
     ],
@@ -773,7 +773,7 @@ function clipLayers(slug, w, h, alt, eager) {
 
 /* Filter groups for the archive. A project can sit in several; the chips and counts are built from this one table. */
 const FILTERS = [
-  ["wins", "Wins"],
+  ["wins", "Awarded"],
   ["voice", "Voice"],
   ["agents", "Agents"],
   ["memory", "Memory"],
