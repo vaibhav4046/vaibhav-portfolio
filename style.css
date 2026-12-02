@@ -704,6 +704,8 @@ main[tabindex="-1"]:focus { outline: none; }
 .cat-media-link { position: absolute; inset: 0; z-index: 2; }
 .cat-num { pointer-events: none; }
 .latest-shot { position: relative; }
+.latest-hero .latest-shot { align-self: center; }
+.latest-hero .latest-shot img { display: block; width: 100%; height: auto; border: 1px solid rgba(255,255,255,.12); border-radius: .9rem; }
 .detail-figure { position: relative; }
 .work-figure .clip-video { object-position: top center; }
 @media (hover: hover) { .cat-card:hover .clip-chip, .work-row:hover .clip-chip { transform: translateY(-1px); border-color: rgba(255,106,26,.7); } }

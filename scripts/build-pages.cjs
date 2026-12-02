@@ -182,6 +182,22 @@ function linkRow(links) {
    ============================================================ */
 const ARCHIVE = [
   {
+    num: "00", name: "Yuzu", tag: "Agent commerce · Judges' Pick",
+    desc: "The market where agents hire agents. Give Yuzu a goal and a budget: agents discover sellers, bid, prove capability, negotiate, contract, execute, verify and settle, with Ed25519-signed receipts recording what happened and which permissions were used. SharedOS 2026 Judges' Pick, 446 Vitest tests.",
+    live: "https://yuzu-market.vercel.app/", source: "https://github.com/vaibhav4046/yuzu",
+  },
+  {
+    num: "00", name: "Koda", tag: "Research agent · Agentware",
+    desc: "An autonomous research and study agent. Cited answers under a fixed token budget, 17 MCP tools, a 9/9 trap pack and 240/240 tests, with Obsidian memory, a compiled wiki, a kill switch and a hash-chained audit. Agentware 2026, Research and Study track.",
+    live: "https://youtu.be/BdnPPS0LXpU", liveLabel: "Watch demo",
+    source: "https://github.com/vaibhav4046/koda",
+  },
+  {
+    num: "00", name: "sounds-right", tag: "AI literacy · Game",
+    desc: "Be the AI for six minutes. Then catch it. A pixel-art AI literacy game for ages 11-16, built as a hackathon product in November 2026.",
+    live: "https://sounds-right-pip.vercel.app/", source: "https://github.com/vaibhav4046/sounds-right",
+  },
+  {
     num: "00", name: "Stay", slug: "stay", tag: "Voice AI · AssemblyAI",
     desc: "A voice companion for adults with ADHD. One small first step, a wait through every pause, and a message the moment a focus block ends, even with the app closed. Submitted to AssemblyAI Voice Hackathon Week.",
     live: "https://stay-two-swart.vercel.app", source: "https://github.com/vaibhav4046/stay",
@@ -189,7 +205,7 @@ const ARCHIVE = [
   {
     num: "00", name: "Avanti", tag: "Assistant · Groq",
     desc: "A proactive AI assistant on Next.js and Groq: agent orchestration, hybrid retrieval, a semantic cache, guardrailed text-to-SQL, evals and a daily brief on a schedule.",
-    live: "https://avanti-ebon.vercel.app", source: "https://github.com/vaibhav4046/avanti-ai",
+    live: "https://avanti-ebon.vercel.app", // Source omitted: avanti-ai is a private repository, the link 404s for visitors.
   },
   {
     num: "00", name: "Last Light", tag: "Retrieval · Hackathon",
@@ -300,7 +316,7 @@ const ARCHIVE = [
   {
     num: "21", name: "CIVICTAS", tag: "Multi-agent · Civic",
     desc: "A multi-agent civic decision copilot. Gemini and Groq providers with a mock mode so the demo runs offline. USAII Global AI Hackathon 2026 entry.",
-    live: "https://civictas.vercel.app", source: "https://github.com/vaibhav4046/CAVICTUS",
+    live: "https://civictas.vercel.app", // Source omitted: CAVICTUS is a private repository, the link 404s for visitors.
   },
   {
     num: "22", name: "Praxon", tag: "Agents · Platform",
@@ -735,7 +751,11 @@ const DETAILS = {
 /* The cover file in img/cards/ is keyed by the case-study slug where there is
    one, otherwise by the slugified project name. scripts/build-covers.py writes
    exactly these names, so a missing cover fails the site audit rather than
-   shipping a hole in the grid. */
+   shipping a hole in the grid. Koda and sounds-right use hand-made SVG covers in img/cards/ (a pipeline diagram and pixel-art cover art), which build-covers.py does not generate. */
+/* Koda and sounds-right covers are SVG (a vector diagram and an SVG-wrapped cover image); every other cover is WebP from build-covers.py. */
+function coverExt(p) {
+  return p.name === "Koda" || p.name === "sounds-right" ? ".svg" : ".webp";
+}
 function coverSlug(p) {
   if (p.slug) return p.slug;
   return p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -769,6 +789,7 @@ const GROUPS = {
   "Keystone": "tools", "PitchCraft": "agents", "RecallOps Cortex": "agents", "CIVICTAS": "agents",
   "Praxon": "agents tools", "Satonic": "apps", "RecallOS": "memory", "ReleaseRail": "agents tools",
   "GLASSBOX": "tools", "Qyntra": "wins memory", "DelOS": "agents", "Cogniloop": "apps",
+  "Yuzu": "wins agents", "Koda": "agents", "sounds-right": "apps",
   "MedReviewAI": "memory apps", "ScholarAI": "apps", "MCP Marketplace": "tools", "The Film Theory Vault": "apps",
 };
 function groupsOf(p) { return GROUPS[p.name] || "apps"; }
@@ -802,7 +823,7 @@ function renderArchiveCard(p, index) {
   // decorative in context and announcing it again would only add noise.
   return `        <article class="cat-card reveal${index === 0 ? " cat-lead" : ""}" data-groups="${groupsOf(p)}" data-search="${searchText(p)}">
           <div class="cat-media"${hasClip(coverSlug(p)) ? ' data-clip="/clips/' + coverSlug(p) + '.mp4"' : ""}>
-            ${hasClip(coverSlug(p)) ? clipLayers(coverSlug(p), 1280, 800, "", false) : '<img src="/img/cards/' + coverSlug(p) + '.webp" alt="" width="900" height="563" loading="lazy" decoding="async" />'}
+            ${hasClip(coverSlug(p)) ? clipLayers(coverSlug(p), 1280, 800, "", false) : '<img src="/img/cards/' + coverSlug(p) + coverExt(p) + '" alt="" width="900" height="563" loading="lazy" decoding="async" />'}
             <a class="cat-media-link" href="${nameHref}"${external} tabindex="-1" aria-hidden="true"></a>
             <span class="cat-num">${p.num}</span>
           </div>
