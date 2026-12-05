@@ -49,7 +49,10 @@ for (const relativeFile of htmlFiles) {
     const target = internalTarget(reference);
     if (checkedInternal.has(target)) continue;
     checkedInternal.add(target);
-    if (!fs.existsSync(path.join(root, target))) fail(relativeFile, `missing internal target ${reference} -> ${target}`);
+    // /api/* routes are Vercel serverless functions (api/<name>.js), not static files.
+    const fnTarget = target.startsWith("api/") ? target.replace(/\.html$/, ".js") : null;
+    const exists = fs.existsSync(path.join(root, target)) || (fnTarget && fs.existsSync(path.join(root, fnTarget)));
+    if (!exists) fail(relativeFile, `missing internal target ${reference} -> ${target}`);
   }
 }
 
