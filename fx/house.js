@@ -52,7 +52,7 @@ export function mountHouse(canvas, { reducedMotion = false } = {}) {
       g.clearRect(0, 0, 128, 128);
       g.save();
       g.beginPath(); g.arc(64, 64, 56, 0, 6.2832); g.clip();
-      g.fillStyle = img ? "#ffffff" : colourOf(project); g.fillRect(0, 0, 128, 128);
+      g.fillStyle = img ? "#12101f" : colourOf(project); g.fillRect(0, 0, 128, 128);
       if (img) {
         const side = Math.min(img.naturalWidth, img.naturalHeight) || 128;
         g.drawImage(img, 0, 0, side, side, 8, 8, 112, 112);

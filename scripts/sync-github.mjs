@@ -44,6 +44,14 @@ function httpUrl(value) {
   }
 }
 
+export function shorten(text, max = 220) {
+  if (text.length <= max - 5 || /[.!?]$/.test(text) && text.length <= max) return text;
+  const cutAt = text.slice(0, max);
+  const stop = cutAt.lastIndexOf(". ");
+  if (stop > 80) return cutAt.slice(0, stop + 1);
+  return text.length <= max ? text : cutAt.replace(/\s+\S*$/, "").replace(/[,;:]$/, "") + "…";
+}
+
 export function shapeRepos(raw) {
   return raw
     .filter((r) => !r.fork && !r.archived && !r.private && !IGNORE.has(r.name))
@@ -54,7 +62,7 @@ export function shapeRepos(raw) {
       const homepage = httpUrl(r.homepage);
       return {
         name: r.name,
-        description: r.description.replace(/\s+/g, " ").trim().slice(0, 220),
+        description: shorten(r.description.replace(/\s+/g, " ").trim()),
         url,
         // A homepage that only points back at GitHub is not a live product.
         homepage: /^https?:\/\/(www\.)?github\.com\//i.test(homepage) ? "" : homepage,

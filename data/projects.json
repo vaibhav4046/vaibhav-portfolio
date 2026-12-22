@@ -15,7 +15,7 @@
   "name": "ClaimScope",
   "repo": "claimscope",
   "url": "https://claimscope-eta.vercel.app",
-  "image": "/img/logos/repos/claimscope.png"
+  "image": "/img/logos/repos/claimscope.svg"
  },
  {
   "name": "Blue Moon",
@@ -183,7 +183,7 @@
   "name": "CIVICTAS",
   "repo": "civictas",
   "url": "https://civictas.vercel.app",
-  "image": "/img/logos/projects/civictas.png"
+  "image": "/img/logos/projects/civictas.svg"
  },
  {
   "name": "Praxon",
@@ -207,7 +207,7 @@
   "name": "ReleaseRail",
   "repo": "releaserail",
   "url": "https://releaserail.vercel.app",
-  "image": "/img/logos/projects/releaserail.png"
+  "image": "/img/logos/projects/releaserail.svg"
  },
  {
   "name": "GLASSBOX",
@@ -231,7 +231,7 @@
   "name": "Cogniloop",
   "repo": "cogniloop",
   "url": "https://cogniloop-vaibhav4046s-projects.vercel.app",
-  "image": "/img/logos/projects/cogniloop.png"
+  "image": "/img/logos/projects/cogniloop.svg"
  },
  {
   "name": "MedReviewAI",
