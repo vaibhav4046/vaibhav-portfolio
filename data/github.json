@@ -1,7 +1,37 @@
 {
   "user": "vaibhav4046",
-  "publicRepos": 70,
+  "publicRepos": 79,
   "repos": [
+    {
+      "name": "bluemoon",
+      "description": "Speak to your Windows PC. Blue Moon types your words and does your tasks. Rust, on-device speech, your own AI models.",
+      "url": "https://github.com/vaibhav4046/bluemoon",
+      "homepage": "",
+      "language": "Rust",
+      "stars": 2,
+      "pushedAt": "2026-12-22",
+      "createdAt": "2026-12-18"
+    },
+    {
+      "name": "c-worksheet",
+      "description": "One-page C worksheet: selection and iteration",
+      "url": "https://github.com/vaibhav4046/c-worksheet",
+      "homepage": "",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-12-22",
+      "createdAt": "2026-12-22"
+    },
+    {
+      "name": "claimscope",
+      "description": "Investigation harness for UK motor insurance claims: real STATS19, sanctions and statute data, simulated claims book, LightGBM scorer, verified agent harness.",
+      "url": "https://github.com/vaibhav4046/claimscope",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-21",
+      "createdAt": "2026-12-05"
+    },
     {
       "name": "mcp-marketplace",
       "description": "The registry of Model Context Protocol servers. Browse, search, and install MCP servers in seconds. Auto-synced daily.",
@@ -9,7 +39,7 @@
       "homepage": "https://mcp-marketplace-beryl.vercel.app/",
       "language": "TypeScript",
       "stars": 1,
-      "pushedAt": "2026-11-28",
+      "pushedAt": "2026-12-21",
       "createdAt": "2026-04-26"
     },
     {
@@ -19,8 +49,308 @@
       "homepage": "https://skillister.vercel.app/",
       "language": "JavaScript",
       "stars": 0,
-      "pushedAt": "2026-11-28",
+      "pushedAt": "2026-12-21",
       "createdAt": "2026-08-23"
+    },
+    {
+      "name": "provenant",
+      "description": "Zero-key evidence checks and human sign-off for AI answers, on HydraDB and SelfGraph",
+      "url": "https://github.com/vaibhav4046/provenant",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-15",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "name": "koda",
+      "description": "KODA: an autonomous research & study agent. Daily literature watch, Obsidian memory with a compiled wiki, cited answers under a fixed token budget, and code-enforced safety (kill switch, approvals, hash-chained audit). A",
+      "url": "https://github.com/vaibhav4046/koda",
+      "homepage": "https://youtu.be/BdnPPS0LXpU",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-14",
+      "createdAt": "2026-11-30"
+    },
+    {
+      "name": "campaign-budget-agent",
+      "description": "LLM + deterministic-core agent that allocates ad budgets, with an independent evaluator, validator and autopilot gate",
+      "url": "https://github.com/vaibhav4046/campaign-budget-agent",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-13",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "name": "takt",
+      "description": "Takt (/dev/takt0): Deterministic zero-allocation INT8 AI inference & OS-enforced runtime action-guardrail resource manager for QNX OS 8.0",
+      "url": "https://github.com/vaibhav4046/takt",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-11",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "name": "ledgerline",
+      "description": "Java 21 + Spring Boot double-entry payments ledger: idempotent transfers, Stripe test-mode webhooks, transactional outbox, Testcontainers concurrency tests, k6 load test",
+      "url": "https://github.com/vaibhav4046/ledgerline",
+      "homepage": "",
+      "language": "Java",
+      "stars": 0,
+      "pushedAt": "2026-12-07",
+      "createdAt": "2026-11-22"
+    },
+    {
+      "name": "slopgate",
+      "description": "Polira (formerly SlopGate): the accessibility harness for AI coding agents. An MCP server that checks agent-built pages against WCAG 2.2 AA, returns exact fixes, lets you hear the page the way a screen reader does, and g",
+      "url": "https://github.com/vaibhav4046/slopgate",
+      "homepage": "https://slopgate-ten.vercel.app/",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-12-06",
+      "createdAt": "2026-12-03"
+    },
+    {
+      "name": "castle-remembers",
+      "description": "The Castle That Remembers: an explorable hand-painted 3D castle where keepsakes hold your memories. Manycore/Aholo Global AI Hackathon 2026.",
+      "url": "https://github.com/vaibhav4046/castle-remembers",
+      "homepage": "https://castle-remembers.vercel.app/",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-17"
+    },
+    {
+      "name": "counterfactual",
+      "description": "Backstop: deterministic agent recovery benchmark with offline policy-fault rehearsals",
+      "url": "https://github.com/vaibhav4046/counterfactual",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-10-20"
+    },
+    {
+      "name": "delos",
+      "description": "DelOS — browser-OS with multi-agent orchestration. HydraDB Agents Under Pressure 2026 hackathon.",
+      "url": "https://github.com/vaibhav4046/delos",
+      "homepage": "https://delrio.vercel.app/",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-05-24"
+    },
+    {
+      "name": "grounding-reranker",
+      "description": "PyTorch cross-encoder that checks whether a cited passage supports a claim (VitaminC, 0.908 acc / ECE 0.019 on 55k test pairs)",
+      "url": "https://github.com/vaibhav4046/grounding-reranker",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-22"
+    },
+    {
+      "name": "humpty-dumpty",
+      "description": "Self-hosted, open-source hiring network: an AI agent for candidates (Humpty) and one for employers (Dumpty). Intros only with the candidate's consent. MCP server, one Node process + SQLite. MIT.",
+      "url": "https://github.com/vaibhav4046/humpty-dumpty",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-12-04"
+    },
+    {
+      "name": "kodro",
+      "description": "Offline desktop rover simulator that teaches the UK Computing curriculum (KS3/KS4) through procedural Python. Pygame + Tk + SQLite. ~1,900 tests, ~90% coverage, CI-gated.",
+      "url": "https://github.com/vaibhav4046/kodro",
+      "homepage": "https://vaibhav4046.github.io/kodro/",
+      "language": "JavaScript",
+      "stars": 2,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-05-26"
+    },
+    {
+      "name": "lacuna",
+      "description": "Temporal, provenance-first memory for AI agents: every answer cites its source sentence, corrections supersede, conflicts stay visible, and it abstains with a typed reason. Web, CLI and MCP on HydraDB.",
+      "url": "https://github.com/vaibhav4046/lacuna",
+      "homepage": "https://lacuna-five.vercel.app/explore",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-08-13"
+    },
+    {
+      "name": "leverage",
+      "description": "MCP server that delegates test-verifiable coding tasks from your best model to local/free models: policy-gated auction, test-gated completion, checkpointed handoff on failure.",
+      "url": "https://github.com/vaibhav4046/leverage",
+      "homepage": "https://useleverage.vercel.app/",
+      "language": "TypeScript",
+      "stars": 1,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-09-03"
+    },
+    {
+      "name": "mcp-gatekeeper",
+      "description": "Deterministic, model-free MCP safety proxy for PostgreSQL: AST policy, optimistic concurrency, circuit breakers with compensation, savepoint rollback, hash-chained audit traces.",
+      "url": "https://github.com/vaibhav4046/mcp-gatekeeper",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-22"
+    },
+    {
+      "name": "nyc-rideshare-spark",
+      "description": "Scala + Spark 3.5 batch pipeline over 115M NYC rideshare trips: data-quality gate, incremental partitioned Parquet, measured join and pruning optimisations",
+      "url": "https://github.com/vaibhav4046/nyc-rideshare-spark",
+      "homepage": "",
+      "language": "Scala",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-22"
+    },
+    {
+      "name": "onq-even-g2",
+      "description": "OnQ — Proactive AI Copilot for Even Realities G2 Smart Glasses & R1 Ring (Default-NO Ring Confirmation, 4-bit Pixel Avatar, Dual-Track Telegram & Local Computer Bridge)",
+      "url": "https://github.com/vaibhav4046/onq-even-g2",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-25"
+    },
+    {
+      "name": "pocketpack",
+      "description": "Any article becomes an offline, accessible study pack: one small HTML file with chunked reading, read-aloud, dyslexia-friendly mode, glossary and quiz. Built for AccessED Hacks.",
+      "url": "https://github.com/vaibhav4046/pocketpack",
+      "homepage": "https://pocketpack-one.vercel.app/",
+      "language": "HTML",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-15"
+    },
+    {
+      "name": "qyntra-app",
+      "description": "Qyntra: personal knowledge OS. Wikithon '26 finalist. A private Wikipedia compiled from Notion, Drive, Gmail, GitHub and desktop files. Cited answers, 3D galaxy, grounded LLM chat. Built solo in a day.",
+      "url": "https://github.com/vaibhav4046/qyntra-app",
+      "homepage": "https://qyntra-app.vercel.app/",
+      "language": "TypeScript",
+      "stars": 2,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-05-17"
+    },
+    {
+      "name": "scamscreen",
+      "description": "Paste a suspicious text, email or DM - get plain-English red flags and what to do next. 100% on-device analysis, no account, no tracking. Built for SafeSpace Hacks.",
+      "url": "https://github.com/vaibhav4046/scamscreen",
+      "homepage": "https://scamscreen-sigma.vercel.app/",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-15"
+    },
+    {
+      "name": "shipcheck",
+      "description": "Paste a URL, say what should work. Shipcheck verifies it with Kane CLI, reads the failure, and loops until green. Kane CLI Online Hackathon entry.",
+      "url": "https://github.com/vaibhav4046/shipcheck",
+      "homepage": "https://shipcheck-eta.vercel.app/",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-14"
+    },
+    {
+      "name": "sourced-clocked",
+      "description": "Sourced: check any answer against the documents it should have come from. Clocked Build Challenge entry using Verify (grounding), Rerank and Compare.",
+      "url": "https://github.com/vaibhav4046/sourced-clocked",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-10"
+    },
+    {
+      "name": "stay",
+      "description": "Real-time voice companion for adults with ADHD: AssemblyAI streaming STT and TTS, safety-gated Groq LLM with tool calling, Next.js 15.",
+      "url": "https://github.com/vaibhav4046/stay",
+      "homepage": "https://stay-two-swart.vercel.app/",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-10-16"
+    },
+    {
+      "name": "taubench-reliability",
+      "description": "Reliability (pass^k) study on tau2-bench retail with a local 4B model: prompt rules help on held-out tasks, a same-model write verifier hurts",
+      "url": "https://github.com/vaibhav4046/taubench-reliability",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-22"
+    },
+    {
+      "name": "ts-transformer-ablations",
+      "description": "Do transformers beat linear models for time-series forecasting? A controlled PyTorch ablation study on ETT (5 seeds, Diebold-Mariano tests).",
+      "url": "https://github.com/vaibhav4046/ts-transformer-ablations",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": "2026-12-05",
+      "createdAt": "2026-11-22"
+    },
+    {
+      "name": "mouldergeist",
+      "description": "Mouldergeist: estimate mould risk from public weather and building data. Kiroween 2026, Frankenstein.",
+      "url": "https://github.com/vaibhav4046/mouldergeist",
+      "homepage": "",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-03",
+      "createdAt": "2026-12-01"
+    },
+    {
+      "name": "mimir",
+      "description": "Describe your workflow once. Mimir runs it. Local-first agent workspace with free local models.",
+      "url": "https://github.com/vaibhav4046/mimir",
+      "homepage": "https://mimir-site-dusky.vercel.app/",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-12-02",
+      "createdAt": "2026-11-15"
+    },
+    {
+      "name": "queueproof",
+      "description": "Grounded RAG workspace over HydraDB: claim-level cited answers across work tools and docs, abstention on weak evidence, MCP server, human-approved action queue.",
+      "url": "https://github.com/vaibhav4046/queueproof",
+      "homepage": "https://queueproof.vercel.app/",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-02",
+      "createdAt": "2026-08-01"
+    },
+    {
+      "name": "yuzu",
+      "description": "Agent-to-agent marketplace: listings assayed as untrusted evidence (rules + Llama Prompt Guard + LLM analyst), proof before payment, credits as SharedOS capability grants, Ed25519-signed receipts.",
+      "url": "https://github.com/vaibhav4046/yuzu",
+      "homepage": "https://yuzu-market.vercel.app/",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-02",
+      "createdAt": "2026-09-08"
+    },
+    {
+      "name": "clearbill",
+      "description": "Zero-PII local-first US Hospital Charity Care (IRS 501(r)) & CMS 2026 Price-Transparency Bill Audit PWA",
+      "url": "https://github.com/vaibhav4046/clearbill",
+      "homepage": "https://clearbill-three.vercel.app/",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-11-29",
+      "createdAt": "2026-11-29"
     },
     {
       "name": "sounds-right",
@@ -33,16 +363,6 @@
       "createdAt": "2026-11-28"
     },
     {
-      "name": "onq-even-g2",
-      "description": "OnQ — Proactive AI Copilot for Even Realities G2 Smart Glasses & R1 Ring (Default-NO Ring Confirmation, 4-bit Pixel Avatar, Dual-Track Telegram & Local Computer Bridge)",
-      "url": "https://github.com/vaibhav4046/onq-even-g2",
-      "homepage": "",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-11-27",
-      "createdAt": "2026-11-25"
-    },
-    {
       "name": "hardstop",
       "description": "HARDSTOP: a spending firewall for AI agents. One Fe policy kernel, enforced on-chain and simulated natively.",
       "url": "https://github.com/vaibhav4046/hardstop",
@@ -53,26 +373,6 @@
       "createdAt": "2026-11-17"
     },
     {
-      "name": "mcp-gatekeeper",
-      "description": "Deterministic, model-free MCP safety proxy for PostgreSQL: AST policy, optimistic concurrency, circuit breakers with compensation, savepoint rollback, hash-chained audit traces.",
-      "url": "https://github.com/vaibhav4046/mcp-gatekeeper",
-      "homepage": "",
-      "language": "Python",
-      "stars": 0,
-      "pushedAt": "2026-11-24",
-      "createdAt": "2026-11-22"
-    },
-    {
-      "name": "ts-transformer-ablations",
-      "description": "Do transformers beat linear models for time-series forecasting? A controlled PyTorch ablation study on ETT (5 seeds, Diebold-Mariano tests).",
-      "url": "https://github.com/vaibhav4046/ts-transformer-ablations",
-      "homepage": "",
-      "language": "Python",
-      "stars": 0,
-      "pushedAt": "2026-11-23",
-      "createdAt": "2026-11-22"
-    },
-    {
       "name": "cherry",
       "description": "Turns a goal into a checked plan for coding agents, and serves human-approved skills to any agent over WebMCP and MCP.",
       "url": "https://github.com/vaibhav4046/cherry",
@@ -81,36 +381,6 @@
       "stars": 0,
       "pushedAt": "2026-11-22",
       "createdAt": "2026-08-29"
-    },
-    {
-      "name": "grounding-reranker",
-      "description": "PyTorch cross-encoder that checks whether a cited passage supports a claim (VitaminC, 0.908 acc / ECE 0.019 on 55k test pairs)",
-      "url": "https://github.com/vaibhav4046/grounding-reranker",
-      "homepage": "",
-      "language": "Python",
-      "stars": 0,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-11-22"
-    },
-    {
-      "name": "kodro",
-      "description": "Offline desktop rover simulator that teaches the UK Computing curriculum (KS3/KS4) through procedural Python. Pygame + Tk + SQLite. 522 tests, 91% coverage.",
-      "url": "https://github.com/vaibhav4046/kodro",
-      "homepage": "https://vaibhav4046.github.io/kodro/",
-      "language": "JavaScript",
-      "stars": 2,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-05-26"
-    },
-    {
-      "name": "lacuna",
-      "description": "Temporal, provenance-first memory for AI agents: every answer cites its source sentence, corrections supersede, conflicts stay visible, and it abstains with a typed reason. Web, CLI and MCP on HydraDB.",
-      "url": "https://github.com/vaibhav4046/lacuna",
-      "homepage": "https://lacuna-five.vercel.app/explore",
-      "language": "TypeScript",
-      "stars": 1,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-08-13"
     },
     {
       "name": "langchain-hardstop",
@@ -133,56 +403,6 @@
       "createdAt": "2026-11-22"
     },
     {
-      "name": "ledgerline",
-      "description": "Java 21 + Spring Boot double-entry payments ledger: idempotent transfers, Stripe test-mode webhooks, transactional outbox, Testcontainers concurrency tests, k6 load test",
-      "url": "https://github.com/vaibhav4046/ledgerline",
-      "homepage": "",
-      "language": "Java",
-      "stars": 0,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-11-22"
-    },
-    {
-      "name": "leverage",
-      "description": "MCP server that delegates test-verifiable coding tasks from your best model to local/free models: policy-gated auction, test-gated completion, checkpointed handoff on failure.",
-      "url": "https://github.com/vaibhav4046/leverage",
-      "homepage": "https://useleverage.vercel.app/",
-      "language": "TypeScript",
-      "stars": 1,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-09-03"
-    },
-    {
-      "name": "mimir",
-      "description": "Describe your workflow once. Mimir runs it. Local-first agent workspace with free local models.",
-      "url": "https://github.com/vaibhav4046/mimir",
-      "homepage": "https://mimir-site-dusky.vercel.app/",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-11-15"
-    },
-    {
-      "name": "nyc-rideshare-spark",
-      "description": "Scala + Spark 3.5 batch pipeline over 115M NYC rideshare trips: data-quality gate, incremental partitioned Parquet, measured join and pruning optimisations",
-      "url": "https://github.com/vaibhav4046/nyc-rideshare-spark",
-      "homepage": "",
-      "language": "Scala",
-      "stars": 0,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-11-22"
-    },
-    {
-      "name": "queueproof",
-      "description": "Grounded RAG workspace over HydraDB: claim-level cited answers across work tools and docs, abstention on weak evidence, MCP server, human-approved action queue.",
-      "url": "https://github.com/vaibhav4046/queueproof",
-      "homepage": "https://queueproof.vercel.app/",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-08-01"
-    },
-    {
       "name": "reqkeeper",
       "description": "At most one payment per debt: an MCP agent proposes, a human approves, and Request Network invoices settle through KeeperHub exactly once (Sepolia).",
       "url": "https://github.com/vaibhav4046/reqkeeper",
@@ -193,36 +413,6 @@
       "createdAt": "2026-09-09"
     },
     {
-      "name": "stay",
-      "description": "Real-time voice companion for adults with ADHD: AssemblyAI streaming STT and TTS, safety-gated Groq LLM with tool calling, Next.js 15.",
-      "url": "https://github.com/vaibhav4046/stay",
-      "homepage": "https://stay-two-swart.vercel.app/",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-10-16"
-    },
-    {
-      "name": "taubench-reliability",
-      "description": "Reliability (pass^k) study on tau2-bench retail with a local 4B model: prompt rules help on held-out tasks, a same-model write verifier hurts",
-      "url": "https://github.com/vaibhav4046/taubench-reliability",
-      "homepage": "",
-      "language": "Python",
-      "stars": 0,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-11-22"
-    },
-    {
-      "name": "yuzu",
-      "description": "Agent-to-agent marketplace: listings assayed as untrusted evidence (rules + Llama Prompt Guard + LLM analyst), proof before payment, credits as SharedOS capability grants, Ed25519-signed receipts.",
-      "url": "https://github.com/vaibhav4046/yuzu",
-      "homepage": "https://yuzu-market.vercel.app/",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-11-22",
-      "createdAt": "2026-09-08"
-    },
-    {
       "name": "ATKIN",
       "description": "ATKIN: a sovereign legal workspace. Local-first matter intelligence with SHA-256 verifiable citation provenance. Windows desktop, Android companion, open source.",
       "url": "https://github.com/vaibhav4046/ATKIN",
@@ -231,16 +421,6 @@
       "stars": 0,
       "pushedAt": "2026-11-21",
       "createdAt": "2026-09-25"
-    },
-    {
-      "name": "delos",
-      "description": "DelOS — browser-OS with multi-agent orchestration. HydraDB Agents Under Pressure 2026 hackathon.",
-      "url": "https://github.com/vaibhav4046/delos",
-      "homepage": "https://delrio.vercel.app/",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-11-21",
-      "createdAt": "2026-05-24"
     },
     {
       "name": "edgebench-local-guardrails",
@@ -256,7 +436,7 @@
       "name": "hydrasentry",
       "description": "Red-team harness for AI-agent memory: replays clean vs poisoned retrieved context, traces the graph path, blocks the tool call via MCP, signs a Memory Integrity Certificate.",
       "url": "https://github.com/vaibhav4046/hydrasentry",
-      "homepage": "https://frontend-nu-ochre-z41mw3z0l5.vercel.app/",
+      "homepage": "https://hydrasentry.vercel.app/",
       "language": "TypeScript",
       "stars": 0,
       "pushedAt": "2026-11-21",
@@ -293,16 +473,6 @@
       "createdAt": "2026-05-01"
     },
     {
-      "name": "Scholar.AI-Chrome-Extension",
-      "description": "Chrome extension that turns research papers into interactive AI sessions — AI-powered summarization, key extraction, and Q&A on any research paper",
-      "url": "https://github.com/vaibhav4046/Scholar.AI-Chrome-Extension",
-      "homepage": "https://scholarai-vaibhav.vercel.app/",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-11-21",
-      "createdAt": "2025-07-19"
-    },
-    {
       "name": "Scoping_Review_RAG_Pipeline",
       "description": "Production RAG pipeline for systematic literature review — LangChain-powered chunking, embedding, retrieval and synthesis over large academic paper corpora",
       "url": "https://github.com/vaibhav4046/Scoping_Review_RAG_Pipeline",
@@ -313,46 +483,6 @@
       "createdAt": "2026-04-02"
     },
     {
-      "name": "castle-remembers",
-      "description": "The Castle That Remembers: an explorable hand-painted 3D castle where keepsakes hold your memories. Manycore/Aholo Global AI Hackathon 2026.",
-      "url": "https://github.com/vaibhav4046/castle-remembers",
-      "homepage": "https://castle-remembers.vercel.app/",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-11-17",
-      "createdAt": "2026-11-17"
-    },
-    {
-      "name": "pocketpack",
-      "description": "Any article becomes an offline, accessible study pack: one small HTML file with chunked reading, read-aloud, dyslexia-friendly mode, glossary and quiz. Built for AccessED Hacks.",
-      "url": "https://github.com/vaibhav4046/pocketpack",
-      "homepage": "https://pocketpack-one.vercel.app/",
-      "language": "HTML",
-      "stars": 0,
-      "pushedAt": "2026-11-15",
-      "createdAt": "2026-11-15"
-    },
-    {
-      "name": "scamscreen",
-      "description": "Paste a suspicious text, email or DM - get plain-English red flags and what to do next. 100% on-device analysis, no account, no tracking. Built for SafeSpace Hacks.",
-      "url": "https://github.com/vaibhav4046/scamscreen",
-      "homepage": "https://scamscreen-sigma.vercel.app/",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-11-15",
-      "createdAt": "2026-11-15"
-    },
-    {
-      "name": "shipcheck",
-      "description": "Paste a URL, say what should work. Shipcheck verifies it with Kane CLI, reads the failure, and loops until green. Kane CLI Online Hackathon entry.",
-      "url": "https://github.com/vaibhav4046/shipcheck",
-      "homepage": "https://shipcheck-eta.vercel.app/",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-11-14",
-      "createdAt": "2026-11-14"
-    },
-    {
       "name": "oweleaf",
       "description": "The invoice chaser that knows when not to chase. Reads overdue PayPal invoices, remembers client promises, prepares a follow-up only when one breaks. You approve every send. MCP tools for Claude and ChatGPT. Sandbox and ",
       "url": "https://github.com/vaibhav4046/oweleaf",
@@ -361,16 +491,6 @@
       "stars": 0,
       "pushedAt": "2026-11-12",
       "createdAt": "2026-11-12"
-    },
-    {
-      "name": "sourced-clocked",
-      "description": "Sourced: check any answer against the documents it should have come from. Clocked Build Challenge entry using Verify (grounding), Rerank and Compare.",
-      "url": "https://github.com/vaibhav4046/sourced-clocked",
-      "homepage": "",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-11-10",
-      "createdAt": "2026-11-10"
     },
     {
       "name": "build-alive",
@@ -403,16 +523,6 @@
       "createdAt": "2026-10-27"
     },
     {
-      "name": "drip-ai-sneaker-stylist",
-      "description": "AI sneaker stylist PWA — multi-agent LLM styling, live StockX prices, camera color-scan, real recommendation engine. React 19 + Vite + Vercel.",
-      "url": "https://github.com/vaibhav4046/drip-ai-sneaker-stylist",
-      "homepage": "https://drip-two-rho.vercel.app/",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-10-26",
-      "createdAt": "2026-06-07"
-    },
-    {
       "name": "still",
       "description": "STILL — Supervised Closed-Loop Continuity & GitLab Duo Agent Platform Repair System. The form broke. The appointment didn't.",
       "url": "https://github.com/vaibhav4046/still",
@@ -421,16 +531,6 @@
       "stars": 0,
       "pushedAt": "2026-10-24",
       "createdAt": "2026-10-24"
-    },
-    {
-      "name": "counterfactual",
-      "description": "Backstop: deterministic agent recovery benchmark with offline policy-fault rehearsals",
-      "url": "https://github.com/vaibhav4046/counterfactual",
-      "homepage": "",
-      "language": "Python",
-      "stars": 0,
-      "pushedAt": "2026-10-20",
-      "createdAt": "2026-10-20"
     },
     {
       "name": "keystone",
@@ -451,16 +551,6 @@
       "stars": 0,
       "pushedAt": "2026-10-06",
       "createdAt": "2026-10-03"
-    },
-    {
-      "name": "aloud",
-      "description": "Aloud: learn by saying it. Drop your notes, play a voice-first learning run built on the AssemblyAI Voice Agent.",
-      "url": "https://github.com/vaibhav4046/aloud",
-      "homepage": "",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-09-30",
-      "createdAt": "2026-09-30"
     },
     {
       "name": "viva",
@@ -493,16 +583,6 @@
       "createdAt": "2026-09-08"
     },
     {
-      "name": "atkin-academic-screening",
-      "description": "Atkin reads the pile so you can decide. Screening, evidence extraction and clean exports for anyone facing a stack of documents and a deadline.",
-      "url": "https://github.com/vaibhav4046/atkin-academic-screening",
-      "homepage": "https://atkin-ochre.vercel.app/",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-09-01",
-      "createdAt": "2026-09-01"
-    },
-    {
       "name": "xact",
       "description": "XACT - prove the fix. Turn one bad AI response into a test that never fails twice. A complaint-to-regression release gate for AI agents, built on RocketRide.",
       "url": "https://github.com/vaibhav4046/xact",
@@ -531,92 +611,12 @@
       "stars": 0,
       "pushedAt": "2026-08-03",
       "createdAt": "2026-08-01"
-    },
-    {
-      "name": "cogniloop",
-      "description": "Cogniloop — the AI tutor that refuses to give you the answer. Active-recall study tool using Feynman-technique Socratic prompts. Free, no signup, no API keys.",
-      "url": "https://github.com/vaibhav4046/cogniloop",
-      "homepage": "https://cogniloop-vaibhav4046s-projects.vercel.app/",
-      "language": "TypeScript",
-      "stars": 2,
-      "pushedAt": "2026-06-26",
-      "createdAt": "2026-05-06"
-    },
-    {
-      "name": "film-theory-vault",
-      "description": "Search any movie and get a cinematic, auto-themed page with AI-written fan theories you can vote on. Static + Vercel serverless. Built with Claude Code.",
-      "url": "https://github.com/vaibhav4046/film-theory-vault",
-      "homepage": "https://film-theory-vault.vercel.app/",
-      "language": "HTML",
-      "stars": 0,
-      "pushedAt": "2026-06-26",
-      "createdAt": "2026-06-07"
-    },
-    {
-      "name": "MedReviewAI",
-      "description": "AI-powered medical paper analyzer · 13 free academic sources · PICO extraction with verbatim source grounding · Built by 8-person student team · Groq Llama 3.3 70B + Clerk JWT + Neon Postgres on Vercel",
-      "url": "https://github.com/vaibhav4046/MedReviewAI",
-      "homepage": "https://medai-deploy.vercel.app/",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushedAt": "2026-06-26",
-      "createdAt": "2026-04-29"
-    },
-    {
-      "name": "mnemosyne",
-      "description": "Local-first personal knowledge OS — Wikipedia + RAG chat + 3D galaxy + multi-agent swarm, powered by Ollama. Built with Next.js 15.",
-      "url": "https://github.com/vaibhav4046/mnemosyne",
-      "homepage": "",
-      "language": "TypeScript",
-      "stars": 1,
-      "pushedAt": "2026-06-26",
-      "createdAt": "2026-05-27"
-    },
-    {
-      "name": "PitchCraft-Agent",
-      "description": "AI agent that flags ticket-resale scams — Gemini + Google ADK grounded in MongoDB Atlas Vector Search + the MongoDB MCP server. Google Cloud Rapid Agent Hackathon (MongoDB track).",
-      "url": "https://github.com/vaibhav4046/PitchCraft-Agent",
-      "homepage": "https://frontend-nu-ochre-z41mw3z0l5.vercel.app/",
-      "language": "TypeScript",
-      "stars": 1,
-      "pushedAt": "2026-06-26",
-      "createdAt": "2026-06-05"
-    },
-    {
-      "name": "qyntra-app",
-      "description": "Qyntra: personal knowledge OS. Wikithon '26 finalist. A private Wikipedia compiled from Notion, Drive, Gmail, GitHub and desktop files. Cited answers, 3D galaxy, grounded LLM chat. Built solo in a day.",
-      "url": "https://github.com/vaibhav4046/qyntra-app",
-      "homepage": "https://qyntra-app.vercel.app/",
-      "language": "TypeScript",
-      "stars": 2,
-      "pushedAt": "2026-06-26",
-      "createdAt": "2026-05-17"
-    },
-    {
-      "name": "recallos",
-      "description": "RecallOS — AI memory + execution system. Stop saving. Start building.",
-      "url": "https://github.com/vaibhav4046/recallos",
-      "homepage": "https://recallos-nine.vercel.app/",
-      "language": "TypeScript",
-      "stars": 1,
-      "pushedAt": "2026-06-26",
-      "createdAt": "2026-05-28"
-    },
-    {
-      "name": "continuity",
-      "description": "Continuity: a self-evolving memory agent on HydraDB. Remembers across sessions, supersedes on contradiction, closes open loops. Built with HydraDB, Nebius/Groq, and Lovable.",
-      "url": "https://github.com/vaibhav4046/continuity",
-      "homepage": "https://continuity-six.vercel.app/",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushedAt": "2026-06-21",
-      "createdAt": "2026-06-21"
     }
   ],
   "calendar": {
-    "total": 6944,
-    "from": "2025-11-30",
-    "to": "2026-11-29",
+    "total": 7587,
+    "from": "2025-12-21",
+    "to": "2026-12-22",
     "days": [
       0,
       0,
@@ -714,36 +714,15 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      2,
-      5,
-      18,
+      3,
+      17,
       17,
       0,
       0,
@@ -755,7 +734,7 @@
       3,
       0,
       0,
-      2,
+      1,
       3,
       0,
       0,
@@ -765,19 +744,19 @@
       0,
       0,
       0,
-      13,
+      12,
       0,
       0,
-      47,
+      46,
       2,
-      4,
+      2,
       0,
       0,
       0,
       3,
-      64,
+      63,
       4,
-      5,
+      4,
       40,
       0,
       0,
@@ -786,18 +765,18 @@
       8,
       0,
       1,
-      18,
+      16,
       55,
       34,
       0,
       0,
       2,
       0,
-      121,
+      120,
       150,
-      50,
-      46,
-      2,
+      49,
+      39,
+      1,
       8,
       31,
       0,
@@ -805,9 +784,9 @@
       0,
       0,
       10,
-      9,
+      8,
       139,
-      185,
+      183,
       46,
       178,
       140,
@@ -837,7 +816,7 @@
       13,
       11,
       5,
-      15,
+      10,
       10,
       3,
       12,
@@ -925,8 +904,8 @@
       79,
       30,
       36,
-      24,
-      6,
+      23,
+      7,
       5,
       16,
       0,
@@ -978,11 +957,34 @@
       56,
       43,
       32,
-      48,
-      22,
+      50,
+      23,
       12,
       73,
-      0
+      15,
+      87,
+      18,
+      208,
+      5,
+      43,
+      110,
+      43,
+      1,
+      0,
+      16,
+      0,
+      2,
+      0,
+      2,
+      41,
+      20,
+      4,
+      1,
+      6,
+      8,
+      1,
+      7,
+      34
     ]
   }
 }

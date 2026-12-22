@@ -17,9 +17,10 @@ A fast, proof-first portfolio for production LLM applications, retrieval systems
 
 ## What makes it different
 
-- **One purposeful 3D scene:** a procedural AI systems core rendered with projected 3D geometry, pointer depth and no runtime library.
+- **Ink on paper:** the same language as the GitHub profile, with a house of projects drawn as a neural network on a 2D canvas, with no library.
+- **Live from GitHub:** `/api/github` reads repositories and the contribution table; the page refreshes while open. Hide a repository with the topic `portfolio-hide`.
 - **Proof over project grids:** three flagship systems lead with the problem, engineering decision, outcome, live product and source.
-- **Readable by default:** high-contrast black, warm white, grey and orange; restrained motion; visible focus; semantic headings.
+- **Readable by default:** black ink and paper white; restrained motion; visible focus; semantic headings.
 - **Progressive enhancement:** the portfolio content remains usable if JavaScript, animation or the canvas is unavailable.
 - **Mobile-aware:** accessible navigation, compact layouts, capped canvas density and a 30 fps mobile render budget.
 - **No framework or tracker:** no client framework, analytics SDK or third-party font request on the critical path.
@@ -38,9 +39,11 @@ A fast, proof-first portfolio for production LLM applications, retrieval systems
 | `index.html` | Homepage content and structured metadata |
 | `style.css` | Design tokens, responsive layout, accessibility and motion |
 | `script.js` | Navigation and the wavefront reveal that carries each section in |
-| `fx.js`, `fx.css` | Motion layer: mounts the canvases, split titles, magnetic controls |
-| `fx/gargantua.js` | The hero black hole, drawn as a live dot matrix on a 2D canvas |
-| `fx/wave.js` | The interlude swell, same dot lattice, driven by scroll position |
+| `fx.js`, `fx.css` | Motion layer: split titles, magnetic controls |
+| `ink.css` | The ink theme, the hero and the black bands |
+| `fx/neural.js` | The quiet network behind every page |
+| `fx/house.js`, `fx/house-shape.js` | The hero: a house of projects, drawn as a network; `data/projects.json` fills its windows |
+| `live.js`, `api/github.mjs` | Real-time GitHub data |
 | `scripts/build-pages.cjs` | Canonical archive and case-study data/templates |
 | `scripts/build-covers.py` | Archive card covers in `img/cards/` (screenshots plus generated dot-matrix art) |
 | `scripts/site-audit.mjs` | Static route, metadata, asset and link-integrity checks |

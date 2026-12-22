@@ -4,7 +4,7 @@
   "scripts": {
     "generate": "node scripts/build-pages.cjs",
     "resume": "node scripts/build-resume.mjs",
-    "audit": "node scripts/site-audit.mjs && node --check script.js && node --check api/linkedin-posts.js",
+    "audit": "node scripts/site-audit.mjs && node --check script.js && node --check api/linkedin-posts.js && node --check live.js && node scripts/test-live.mjs",
     "test": "npm run audit"
   },
   "engines": {

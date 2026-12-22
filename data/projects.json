@@ -1,0 +1,242 @@
+[
+ {
+  "name": "Yuzu",
+  "repo": "yuzu",
+  "url": "https://yuzu-market.vercel.app/",
+  "image": "/img/logos/projects/yuzu.svg"
+ },
+ {
+  "name": "Blue Moon",
+  "repo": "bluemoon",
+  "url": "https://windfall-nine.vercel.app/",
+  "image": "/img/logos/projects/blue-moon.svg"
+ },
+ {
+  "name": "Koda",
+  "repo": "koda",
+  "url": "https://youtu.be/BdnPPS0LXpU",
+  "image": null
+ },
+ {
+  "name": "sounds-right",
+  "repo": "sounds-right",
+  "url": "https://sounds-right-pip.vercel.app/",
+  "image": "/img/logos/projects/sounds-right.png"
+ },
+ {
+  "name": "Stay",
+  "repo": "stay",
+  "url": "https://stay-two-swart.vercel.app",
+  "image": "/img/logos/projects/stay.svg"
+ },
+ {
+  "name": "Avanti",
+  "repo": "avanti",
+  "url": "https://avanti-ebon.vercel.app",
+  "image": null
+ },
+ {
+  "name": "Last Light",
+  "repo": "last-light",
+  "url": "https://last-light-eight.vercel.app",
+  "image": null
+ },
+ {
+  "name": "STILL",
+  "repo": "still",
+  "url": "https://still-continuity.vercel.app",
+  "image": "/img/logos/projects/still.png"
+ },
+ {
+  "name": "Leverage",
+  "repo": "leverage",
+  "url": "https://useleverage.vercel.app",
+  "image": "/img/logos/projects/leverage.svg"
+ },
+ {
+  "name": "Cherry",
+  "repo": "cherry",
+  "url": "https://cherry-wine.vercel.app",
+  "image": "/img/logos/projects/cherry.svg"
+ },
+ {
+  "name": "Atkin",
+  "repo": "atkin",
+  "url": "https://atkin-app.vercel.app",
+  "image": null
+ },
+ {
+  "name": "XACT",
+  "repo": "xact",
+  "url": "https://vaibhav4046.github.io/xact/",
+  "image": "/img/logos/projects/xact.png"
+ },
+ {
+  "name": "Lacuna",
+  "repo": "lacuna",
+  "url": "https://lacuna-five.vercel.app",
+  "image": "/img/logos/projects/lacuna.svg"
+ },
+ {
+  "name": "QueueProof",
+  "repo": "queueproof",
+  "url": "https://queueproof.vercel.app",
+  "image": "/img/logos/projects/queueproof.svg"
+ },
+ {
+  "name": "skillister",
+  "repo": "skillister",
+  "url": "https://skillister.vercel.app",
+  "image": null
+ },
+ {
+  "name": "FinalTab",
+  "repo": "finaltab",
+  "url": "https://finaltab.vercel.app",
+  "image": "/img/logos/projects/finaltab.png"
+ },
+ {
+  "name": "BhashaFix",
+  "repo": "bhashafix",
+  "url": "https://bhashafix.vercel.app",
+  "image": "/img/logos/projects/bhashafix.png"
+ },
+ {
+  "name": "Firebreak",
+  "repo": "firebreak",
+  "url": "https://datahub-firebreak.vercel.app",
+  "image": null
+ },
+ {
+  "name": "Veritas",
+  "repo": "veritas",
+  "url": "https://veritas-attest.vercel.app",
+  "image": null
+ },
+ {
+  "name": "HydraSentry",
+  "repo": "hydrasentry",
+  "url": "https://hydrasentry.vercel.app",
+  "image": "/img/logos/projects/hydrasentry.svg"
+ },
+ {
+  "name": "Kodro",
+  "repo": "kodro",
+  "url": "https://vaibhav4046.github.io/kodro/",
+  "image": "/img/logos/projects/kodro.svg"
+ },
+ {
+  "name": "Own Wiki",
+  "repo": "mnemosyne",
+  "url": "https://github.com/vaibhav4046/mnemosyne/releases/latest",
+  "image": null
+ },
+ {
+  "name": "DRIP",
+  "repo": "drip-ai-sneaker-stylist",
+  "url": "https://drip-two-rho.vercel.app",
+  "image": "/img/logos/projects/drip.png"
+ },
+ {
+  "name": "Continuity",
+  "repo": "continuity",
+  "url": "https://continuity-six.vercel.app",
+  "image": null
+ },
+ {
+  "name": "Keystone",
+  "repo": "keystone",
+  "url": "https://vaibhav4046.github.io/keystone/",
+  "image": "/img/logos/projects/keystone.png"
+ },
+ {
+  "name": "PitchCraft",
+  "repo": "pitchcraft-agent",
+  "url": "https://frontend-nu-ochre.vercel.app",
+  "image": "/img/logos/projects/pitchcraft.png"
+ },
+ {
+  "name": "RecallOps Cortex",
+  "repo": "recallops",
+  "url": "https://github.com/vaibhav4046/RecallOps",
+  "image": null
+ },
+ {
+  "name": "CIVICTAS",
+  "repo": "civictas",
+  "url": "https://civictas.vercel.app",
+  "image": null
+ },
+ {
+  "name": "Praxon",
+  "repo": "praxon",
+  "url": "https://praxon-hazel.vercel.app",
+  "image": null
+ },
+ {
+  "name": "Satonic",
+  "repo": "satonic",
+  "url": "https://github.com/vaibhav4046/satonic",
+  "image": null
+ },
+ {
+  "name": "RecallOS",
+  "repo": "recallos",
+  "url": "https://recallos-nine.vercel.app",
+  "image": "/img/logos/projects/recallos.png"
+ },
+ {
+  "name": "ReleaseRail",
+  "repo": "releaserail",
+  "url": "https://releaserail.vercel.app",
+  "image": null
+ },
+ {
+  "name": "GLASSBOX",
+  "repo": "glassbox",
+  "url": "https://glassbox-gules.vercel.app",
+  "image": null
+ },
+ {
+  "name": "Qyntra",
+  "repo": "qyntra-app",
+  "url": "https://qyntra-app.vercel.app",
+  "image": "/img/logos/projects/qyntra.png"
+ },
+ {
+  "name": "DelOS",
+  "repo": "delos",
+  "url": "https://delrio.vercel.app",
+  "image": "/img/logos/projects/delos.png"
+ },
+ {
+  "name": "Cogniloop",
+  "repo": "cogniloop",
+  "url": "https://cogniloop-vaibhav4046s-projects.vercel.app",
+  "image": "/img/logos/projects/cogniloop.png"
+ },
+ {
+  "name": "MedReviewAI",
+  "repo": "medreviewai",
+  "url": "https://medai-deploy.vercel.app",
+  "image": "/img/logos/projects/medreviewai.png"
+ },
+ {
+  "name": "ScholarAI",
+  "repo": "scholar.ai-chrome-extension",
+  "url": "https://github.com/vaibhav4046/Scholar.AI-Chrome-Extension",
+  "image": null
+ },
+ {
+  "name": "MCP Marketplace",
+  "repo": "mcp-marketplace",
+  "url": "https://mcp-hub-registry.vercel.app",
+  "image": "/img/logos/projects/mcp-marketplace.png"
+ },
+ {
+  "name": "The Film Theory Vault",
+  "repo": "film-theory-vault",
+  "url": "https://film-theory-vault.vercel.app",
+  "image": null
+ }
+]

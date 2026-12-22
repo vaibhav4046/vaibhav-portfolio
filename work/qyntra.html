@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Qyntra · Vaibhav Lalwani</title>
-  <meta name="description" content="A private Wikipedia compiled from your own files. Ask a question and it answers straight from your material, every claim clickable." />
+  <meta name="description" content="A private wiki from your own files. You ask a question, and each claim in the answer links to a source." />
   <meta name="author" content="Vaibhav Lalwani" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work/qyntra" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Qyntra · case study" />
-  <meta property="og:description" content="A private Wikipedia compiled from your own files. Ask a question and it answers straight from your material, every claim clickable." />
+  <meta property="og:description" content="A private wiki from your own files. You ask a question, and each claim in the answer links to a source." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work/qyntra" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/img/qyntra.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,6 +22,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
 
   <script type="application/ld+json">
@@ -37,6 +38,7 @@
   </script>
 </head>
 <body>
+  <canvas class="net-page" data-net="page" data-density=".35" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -48,9 +50,9 @@
       </linearGradient>
       <symbol id="i-logo" viewBox="0 0 64 64">
         <rect width="64" height="64" rx="15" fill="url(#vl-tile)" />
-        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#ff6a1a" stroke-opacity=".6" stroke-width="2.5" />
+        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#0b0b0b" stroke-width="2.5" />
         <path d="M7 18h9l5.5 19L27 18h9L26 46h-9z" fill="#f7f7f5" />
-        <path d="M40 18h9v19h8v9H40z" fill="#ff6a1a" />
+        <path d="M40 18h9v19h8v9H40z" fill="#8a8a8a" />
       </symbol>
       <symbol id="i-github" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -85,9 +87,8 @@
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
-      <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#i-logo" /></svg>
-      <span class="brand-text">Vaibhav&nbsp;Lalwani</span>
-      <span class="brand-index">/ SYSTEMS·26</span>
+      <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
+      <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
@@ -118,9 +119,9 @@
     </nav>
 
     <header class="detail-hero wrap">
-      <p class="detail-kicker">Wikithon '26 Finalist · Personal Knowledge OS</p>
+      <p class="detail-kicker">Wikithon '26 Finalist · Personal knowledge app</p>
       <h1 class="detail-title">Qyntra</h1>
-      <p class="detail-sub">A private Wikipedia compiled from your own files. Ask a question and it answers straight from your material, every claim clickable.</p>
+      <p class="detail-sub">A private wiki from your own files. You ask a question, and each claim in the answer links to a source.</p>
       <div class="detail-cta">
         <a class="btn btn-primary" href="https://qyntra-app.vercel.app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Live demo →</span></a>
         <a class="btn" href="https://github.com/vaibhav4046/qyntra-app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>Source →</span></a>
@@ -129,7 +130,7 @@
       <figure class="detail-figure" data-clip="/clips/qyntra.mp4" data-autoplay>
         <picture>
           <source srcset="/img/qyntra.webp" type="image/webp" />
-          <img src="/img/qyntra.png" alt="Qyntra Personal Knowledge OS dashboard with a 3D galaxy view of ingested files." width="1568" height="974" loading="eager" decoding="async" />
+          <img src="/img/qyntra.png" alt="Qyntra dashboard with a 3D galaxy view of your files." width="1568" height="974" loading="eager" decoding="async" />
         </picture>
         <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1568" height="974"></video>
       </figure>
@@ -146,16 +147,16 @@
         </aside>
         <div class="prose">
         <h2>The <span class="em">idea</span></h2>
-        <p>Qyntra is a private Wikipedia compiled from your own files. Connect Notion, Google Drive, Gmail, GitHub or a desktop folder, and it ingests every supported file, from markdown and PDF to DOCX, code, email bodies, Notion blocks and READMEs, into one searchable corpus on Supabase.</p>
-        <h2>Ask, and <span class="em">see the source</span></h2>
-        <p>Ask a question and Groq Llama 3.3 70B answers with numbered citations back to the exact file it pulled from, so each claim can be inspected against its source. A react-three-fiber 3D galaxy lays out every file as a star, clustered by type, with bezier knowledge-graph edges between them.</p>
-        <p>WEB mode falls back to live DuckDuckGo search, and DEEP mode reframes the query as a three-step research pass. It was built solo in about a day between exam revision sessions, and took a place in the Wikithon '26 finals.</p>
+        <p>Qyntra builds a private wiki from your files. It reads Notion, Google Drive, Gmail, GitHub or a desktop folder. It puts markdown, PDF, DOCX, code and email text into one search index on Supabase.</p>
+        <h2>Answers with <span class="em">sources</span></h2>
+        <p>Groq Llama 3.3 70B answers with numbered citations to the exact file. A react-three-fiber 3D view shows each file as a star, grouped by type.</p>
+        <p>WEB mode searches DuckDuckGo. DEEP mode runs a three-step research pass. I built Qyntra alone in about one day, and it was a finalist in Wikithon '26.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
-          <li><b>Ingest anything</b><span>Notion, Drive, Gmail, GitHub or a folder, all into one searchable corpus.</span></li>
-          <li><b>Cited answers</b><span>Groq answers with numbered citations back to the exact source file.</span></li>
-          <li><b>3D galaxy</b><span>Every file is a star clustered by type, with knowledge-graph edges.</span></li>
-          <li><b>Web and deep modes</b><span>Fall back to live search, or run a multi-step research pass.</span></li>
+          <li><b>Many sources</b><span>Notion, Drive, Gmail, GitHub or a folder go into one index.</span></li>
+          <li><b>Cited answers</b><span>Each answer has numbered citations to source files.</span></li>
+          <li><b>3D galaxy</b><span>Each file is a star, grouped by type and linked in a graph.</span></li>
+          <li><b>Web and deep modes</b><span>Search the web, or run a research pass with several steps.</span></li>
         </ul>
         </div>
       </div>
@@ -186,11 +187,11 @@
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
           <a href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn</a>
         </nav>
-        <p class="foot-note">Open to work · Liverpool, UK · <span id="year">2026</span></p>
+        <p class="foot-note">Available full-time from February 2027 · Liverpool, UK · <span id="year">2026</span></p>
       </div>
     </div>
     <div class="foot-legal">
-      <p>Hand-built with plain HTML, CSS and JavaScript. No framework, no tracker.</p>
+      <p>This site uses plain HTML, CSS and JavaScript. It has no framework and no tracker.</p>
       <p>© <span id="year-2">2026</span> Vaibhav Lalwani</p>
     </div>
   </footer>
@@ -200,5 +201,6 @@
   </button>
 
   <script src="/script.js" defer></script>
+  <script src="/live.js" defer></script>
 </body>
 </html>

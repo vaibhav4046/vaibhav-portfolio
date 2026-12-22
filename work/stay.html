@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Stay · Vaibhav Lalwani</title>
-  <meta name="description" content="A voice companion for adults with ADHD who keep putting things off. You say the thing you are avoiding, Stay gives you one small first step, waits through your pauses, and speaks first when the time is up." />
+  <meta name="description" content="A voice app for adults with ADHD. You say the task that you delay. Stay gives you one small first step and speaks first when the time ends." />
   <meta name="author" content="Vaibhav Lalwani" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work/stay" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Stay · case study" />
-  <meta property="og:description" content="A voice companion for adults with ADHD who keep putting things off. You say the thing you are avoiding, Stay gives you one small first step, waits through your pauses, and speaks first when the time is up." />
+  <meta property="og:description" content="A voice app for adults with ADHD. You say the task that you delay. Stay gives you one small first step and speaks first when the time ends." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work/stay" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/img/stay-app.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,6 +22,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
 
   <script type="application/ld+json">
@@ -37,6 +38,7 @@
   </script>
 </head>
 <body>
+  <canvas class="net-page" data-net="page" data-density=".35" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -48,9 +50,9 @@
       </linearGradient>
       <symbol id="i-logo" viewBox="0 0 64 64">
         <rect width="64" height="64" rx="15" fill="url(#vl-tile)" />
-        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#ff6a1a" stroke-opacity=".6" stroke-width="2.5" />
+        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#0b0b0b" stroke-width="2.5" />
         <path d="M7 18h9l5.5 19L27 18h9L26 46h-9z" fill="#f7f7f5" />
-        <path d="M40 18h9v19h8v9H40z" fill="#ff6a1a" />
+        <path d="M40 18h9v19h8v9H40z" fill="#8a8a8a" />
       </symbol>
       <symbol id="i-github" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -85,9 +87,8 @@
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
-      <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#i-logo" /></svg>
-      <span class="brand-text">Vaibhav&nbsp;Lalwani</span>
-      <span class="brand-index">/ SYSTEMS·26</span>
+      <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
+      <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
@@ -118,9 +119,9 @@
     </nav>
 
     <header class="detail-hero wrap">
-      <p class="detail-kicker">AssemblyAI Voice Hackathon Week · 2026</p>
+      <p class="detail-kicker">AssemblyAI Hack into Speech · Winner · 2026</p>
       <h1 class="detail-title">Stay</h1>
-      <p class="detail-sub">A voice companion for adults with ADHD who keep putting things off. You say the thing you are avoiding, Stay gives you one small first step, waits through your pauses, and speaks first when the time is up.</p>
+      <p class="detail-sub">A voice app for adults with ADHD. You say the task that you delay. Stay gives you one small first step and speaks first when the time ends.</p>
       <div class="detail-cta">
         <a class="btn btn-primary" href="https://stay-two-swart.vercel.app/app/today" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Open Stay →</span></a>
         <a class="btn" href="https://youtu.be/a6J9K-XrTSQ" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Watch the film →</span></a>
@@ -129,7 +130,7 @@
       <figure class="detail-figure" data-clip="/clips/stay.mp4" data-autoplay>
         <picture>
           <source srcset="/img/stay-app.webp" type="image/webp" />
-          <img src="/img/stay-app.webp" alt="Stay's Today screen after typing that someone keeps putting off an email to their landlord: a card gives one first step, a 10-minute timer and a Make it smaller button." width="1600" height="1000" loading="eager" decoding="async" />
+          <img src="/img/stay-app.webp" alt="Stay Today screen. The user delays an email to their landlord. A card gives one first step, a 10-minute timer and a Make it smaller button." width="1600" height="1000" loading="eager" decoding="async" />
         </picture>
         <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1600" height="1000"></video>
       </figure>
@@ -140,24 +141,27 @@
         <aside class="detail-aside">
         <dl class="meta-block"><dt>Role</dt><dd>Solo build</dd></dl>
         <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
-        <dl class="meta-block"><dt>Recognition</dt><dd>Submitted to AssemblyAI Voice Hackathon Week</dd></dl>
+        <dl class="meta-block"><dt>Recognition</dt><dd>Winner: one of 9 project winners from 112 submissions</dd></dl>
         <dl class="meta-block"><dt>Stack</dt><dd>Next.js 15 · React 19 · TypeScript · AssemblyAI speech-to-text and text-to-speech · Groq · Web Push</dd></dl>
-        <dl class="meta-block"><dt>Status</dt><dd>Live, 1,774 unit tests, 270 browser tests, push path checked against the live site</dd></dl>
+        <dl class="meta-block"><dt>Status</dt><dd>Live, 1,774 unit tests, 270 browser tests, push path tested on the live site</dd></dl>
         </aside>
         <div class="prose">
         <h2>The <span class="em">problem</span></h2>
-        <p>People with ADHD often know exactly what to do and still cannot start. A task list does not help with starting, and a voice assistant that answers everything does not either. The first step has to be small enough to begin, offered at the moment it is needed, by something that waits instead of interrupting.</p>
+        <p>People with ADHD often know what to do but cannot start. A task list does not help them start. The first step must be small, and it must arrive at the correct moment.</p>
         <h2>How it <span class="em">works</span></h2>
-        <p>Stay listens in the browser with AssemblyAI streaming speech-to-text and answers in a voice from AssemblyAI text-to-speech. It waits through pauses and learns, on the device, how long this person usually pauses. It gives one small first step, starts a timer if asked, and when the time is up it speaks first and asks whether they started.</p>
-        <p>With the person's permission it also speaks first when the app is closed: at most two calm messages a day in their own morning and evening windows, and a ping at the moment a focus block ends. The sentence is written on the phone from the person's own list, so the server never sees what they are avoiding.</p>
-        <h2>What is not <span class="em">claimed</span></h2>
-        <p>Every speech test so far used synthetic speakers, and no human voice has been tried in a real room yet. Stay is not a crisis service and gives no medication advice. It was submitted to the hackathon on 5 November 2026; no result is claimed.</p>
+        <p>Stay listens in the browser with AssemblyAI streaming speech-to-text. It replies with AssemblyAI text-to-speech. It waits through pauses and learns the usual pause length on the device.</p>
+        <p>Stay gives one small first step and starts a timer if you ask. When the time ends, it speaks first and asks if you started.</p>
+        <p>With your permission, Stay also sends messages when the app is closed. It sends a maximum of two calm messages a day, and one when a focus block ends. Your phone writes each message, so the server never sees the task.</p>
+        <h2><span class="em">Limits</span></h2>
+        <p>All speech tests used synthetic speakers. No human has tested the voice in a real room yet. Stay is not a crisis service and gives no medication advice.</p>
+        <h2><span class="em">Result</span></h2>
+        <p>I submitted Stay on 5 November 2026. It was one of 9 project winners at AssemblyAI's Hack into Speech, from 112 submissions.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
-          <li><b>Waits through pauses</b><span>A turn that trails off is held open, and how long it is held is learned from whether this person picks the sentence up again.</span></li>
-          <li><b>Speaks first</b><span>When a focus block ends it asks whether you started, then what helped, one question at a time.</span></li>
-          <li><b>Private by construction</b><span>History, memory and the sentence of every check-in stay on the device. The server holds a notification address and a time zone.</span></li>
-          <li><b>Checked against real services</b><span>A real Chrome, the real push service and the real store, run against the live site, plus Safari's engine and Firefox smoke tests.</span></li>
+          <li><b>Waits through pauses</b><span>Stay keeps your turn open when you stop. It learns how long to wait.</span></li>
+          <li><b>Speaks first</b><span>When a focus block ends, it asks if you started and what helped. It asks one question at a time.</span></li>
+          <li><b>Private data</b><span>History, memory and message text stay on the device. The server holds only a notification address and a time zone.</span></li>
+          <li><b>Tested with real services</b><span>Tests use real Chrome, the real push service and the real store on the live site. Safari and Firefox have smoke tests.</span></li>
         </ul>
         </div>
       </div>
@@ -188,11 +192,11 @@
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
           <a href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn</a>
         </nav>
-        <p class="foot-note">Open to work · Liverpool, UK · <span id="year">2026</span></p>
+        <p class="foot-note">Available full-time from February 2027 · Liverpool, UK · <span id="year">2026</span></p>
       </div>
     </div>
     <div class="foot-legal">
-      <p>Hand-built with plain HTML, CSS and JavaScript. No framework, no tracker.</p>
+      <p>This site uses plain HTML, CSS and JavaScript. It has no framework and no tracker.</p>
       <p>© <span id="year-2">2026</span> Vaibhav Lalwani</p>
     </div>
   </footer>
@@ -202,5 +206,6 @@
   </button>
 
   <script src="/script.js" defer></script>
+  <script src="/live.js" defer></script>
 </body>
 </html>
