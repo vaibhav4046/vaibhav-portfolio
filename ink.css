@@ -81,21 +81,14 @@ img, canvas, svg { -webkit-user-select: none; user-select: none; }
 html { -webkit-tap-highlight-color: transparent; }
 [tabindex="-1"]:focus { outline: none; }
 
-/* RecruitPilot's letters are white dots, so the logo needs its own black ground */
-.logo-plate--ink { max-width: 100%; padding: 1rem 1.2rem; border-color: #000000; background: #000000; }
-.logo-plate--ink img { width: 24rem; height: auto; }
 main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hover { color: var(--blue); }
-.scroll-progress { background: linear-gradient(90deg, #1f4fd8, #2fd08a, #ffc233, #ff7043); }
+.scroll-progress { background: var(--blue); }
 .live .lattice .lv1 { fill: #0e4429; }
 .live .lattice .lv2 { fill: #006d32; }
 .live .lattice .lv3 { fill: #26a641; }
 .live .lattice .lv4 { fill: #39d353; }
-.hero-stats div { border-top: 3px solid #ff7043; }
-.hero-stats div:nth-child(2) { border-top-color: #ffc233; }
-.hero-stats div:nth-child(3) { border-top-color: #4c8dff; }
-.hero-stats div:nth-child(4) { border-top-color: #2fd08a; }
 .ink-role { margin: -.4rem 0 1.2rem; color: var(--blue); font-weight: 700; font-size: clamp(1rem, .9rem + .4vw, 1.25rem); }
-.ink-hire { margin-top: 1rem; padding-left: .9rem; border-left: 3px solid var(--blue); font-weight: 650; }
+.ink-hire { margin-top: 1rem; font-weight: 650; }
 .ink-id { padding-top: clamp(2.5rem, 8vh, 6rem); }
 .win-chip { color: var(--ink); border-color: var(--blue); }
 
@@ -135,61 +128,37 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
 .brand-mark { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #7c3aed; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-text small { font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
-.topbar::after { content: ""; position: absolute; right: 0; bottom: -2px; left: 0; height: 2px; background: linear-gradient(90deg, #2463eb, #7c3aed, #e11d74, #f59e0b, #0d9488, #2463eb) 0 0 / 200% 100%; }
 @media (max-width: 1100px) { .brand-text small { display: none; } }
 .ink-id { padding-top: clamp(2.5rem, 7vh, 5rem); }
 
-/* one colour per section, all readable on paper */
+ per section, all readable on paper */
 #latest { --accent: #be185d; } #work { --accent: #1d4ed8; } #about { --accent: #6d28d9; }
 #experience { --accent: #0f766e; } #recognition { --accent: #a15c00; } #hackathons { --accent: #c2410c; }
 #research { --accent: #0369a1; } #stack { --accent: #15803d; } #education { --accent: #4338ca; }
 #reel { --accent: #6d28d9; } #stay { --accent: #0f766e; }
 .section-title, .reel-title { color: var(--accent); }
 .section-title .em { color: inherit; }
-.section-title::after { content: ""; display: block; width: 5.5rem; height: 6px; margin-top: .9rem; border-radius: 6px; background: currentColor; }
 
-/* cards take turns around the glass */
-.latest-card, .hack-row, .t-item, .work-row, .contact-card, .card, .skill-col, .hack-cert, .live-row { --tone: #2463eb; }
-:is(.latest-card, .hack-row, .t-item, .work-row, .contact-card, .card, .skill-col, .hack-cert, .live-row):nth-of-type(4n+2) { --tone: #7c3aed; }
-:is(.latest-card, .hack-row, .t-item, .work-row, .contact-card, .card, .skill-col, .hack-cert, .live-row):nth-of-type(4n+3) { --tone: #e11d74; }
-:is(.latest-card, .hack-row, .t-item, .work-row, .contact-card, .card, .skill-col, .hack-cert, .live-row):nth-of-type(4n) { --tone: #0d9488; }
-:is(.latest-card, .work-row, .contact-card, .card, .skill-col, .hack-cert) { border-top: 3px solid var(--tone); }
-:is(.hack-row, .t-item, .live-row):hover { box-shadow: inset 4px 0 0 var(--tone); }
-.chiplist li, .tags li, .chiplist span, .tags span { background: color-mix(in srgb, var(--tone, var(--accent)) 11%, transparent); border-color: color-mix(in srgb, var(--tone, var(--accent)) 38%, transparent); }
+.tags li { background: color-mix(in srgb, var(--tone, var(--accent)) 11%, transparent); border-color: color-mix(in srgb, var(--tone, var(--accent)) 38%, transparent); }
 .reel-tile { border-bottom: 3px solid #7c3aed; }
 .reel-row li:nth-child(3n+2) .reel-tile { border-bottom-color: #e11d74; }
 .reel-row li:nth-child(3n) .reel-tile { border-bottom-color: #0d9488; }
 
-/* ================= living background ================= */
-body::before {
-  display: block; content: ""; position: fixed; inset: -25vmax; z-index: -2; pointer-events: none; opacity: 1; mask-image: none;
-  background:
-    radial-gradient(34vmax 30vmax at 22% 28%, rgba(96, 165, 250, .20), transparent 70%),
-    radial-gradient(30vmax 30vmax at 78% 34%, rgba(167, 139, 250, .20), transparent 70%),
-    radial-gradient(32vmax 28vmax at 68% 76%, rgba(244, 114, 182, .16), transparent 70%),
-    radial-gradient(28vmax 26vmax at 28% 74%, rgba(45, 212, 191, .16), transparent 70%);
-}
 .net-page { opacity: .12; }
 
 /* ================= motion ================= */
 @media (prefers-reduced-motion: no-preference) {
-  body::before { animation: aurora 26s ease-in-out infinite alternate; }
-  .topbar::after { animation: spectrum 9s linear infinite; }
   @supports (animation-timeline: view()) {
     /* translate and scale stay separate from the transforms of the reveal and hover rules */
     :is(.latest-card, .work-row, .contact-card, .card, .skill-col, .hack-cert, .hack-row, .t-item, .principles, .latest-hero, .stay-stage) {
       animation: lift-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
     }
-    .section-title::after { animation: brush linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; transform-origin: left; }
     :is(.latest-shot, .work-figure, .hack-cert-media) img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
     .ink-house { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
     .net-page { height: 130%; animation: net-drift linear both; animation-timeline: scroll(root); }
   }
 }
-@keyframes aurora { 0% { transform: translate3d(-3vmax, -2vmax, 0) rotate(0deg); } 50% { transform: translate3d(4vmax, 3vmax, 0) rotate(8deg) scale(1.08); } 100% { transform: translate3d(-2vmax, 4vmax, 0) rotate(-6deg); } }
-@keyframes spectrum { to { background-position: 200% 0; } }
 @keyframes lift-in { from { translate: 0 28px; } to { translate: 0 0; } }
-@keyframes brush { from { scale: 0 1; } to { scale: 1 1; } }
 @keyframes settle { from { scale: 1.14; } to { scale: 1; } }
 @keyframes bloom { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
 @keyframes sink { to { translate: 0 14vh; } }
@@ -212,7 +181,6 @@ body::before {
 :root[data-mode="dark"] *:not(.brand-mark),
 :root[data-mode="dark"] *::before,
 :root[data-mode="dark"] *::after { border-radius: 0 !important; }
-:root[data-mode="dark"] body::before { display: none; }
 :root[data-mode="dark"] .net-page { opacity: .09; }
 :root[data-mode="dark"] .ink-house { color: #ffffff; }
 :root[data-mode="dark"] .ink-id :is(.hero-sub, .hero-title) { text-shadow: 0 0 18px #000000, 0 0 6px #000000; }
@@ -233,7 +201,7 @@ body::before {
 :root[data-mode="dark"] #education { --accent: #aeb8ff; }
 
 /* brutal blocks: white frame, solid colour shadow */
-:root[data-mode="dark"] :is(.latest-card, .latest-hero, .contact-card, .card, .sec-block, .skill-col, .hack-cert, .cat-card, .cat-tools, .pager a) {
+:root[data-mode="dark"] :is(.latest-card, .latest-hero, .contact-card, .card, .sec-block, .hack-cert, .cat-card, .cat-tools, .pager a) {
   border: 2px solid #ffffff; background: #0b0b0b; box-shadow: 6px 6px 0 var(--tone, var(--accent));
 }
 @media (hover: hover) {
@@ -244,17 +212,12 @@ body::before {
 :root[data-mode="dark"] :is(.back-to-top, .cat-search input, .fig-tag, .cat-num) { background: #000000; color: #ffffff; }
 :root[data-mode="dark"] :is(.btn-primary, .btn-primary:hover, .chip[aria-pressed="true"]) { background: #ffffff; border-color: #ffffff; color: #000000; }
 :root[data-mode="dark"] .chip[aria-pressed="true"] i { color: #000000; }
-:root[data-mode="dark"] .hero-stats div { border: 2px solid #ffffff; border-top-width: 6px; border-top-color: #ff7043; background: #000000; }
-:root[data-mode="dark"] .hero-stats div:nth-child(2) { border-top-color: #ffcc33; }
-:root[data-mode="dark"] .hero-stats div:nth-child(3) { border-top-color: #7ab2ff; }
-:root[data-mode="dark"] .hero-stats div:nth-child(4) { border-top-color: #2ff0cd; }
-:root[data-mode="dark"] :is(.chiplist li, .tags li, .chiplist span, .tags span) { background: #000000; border: 1px solid var(--tone, var(--accent)); color: #ffffff; }
+:root[data-mode="dark"] .hero-stats div { border: 2px solid #ffffff; background: #000000; }
+:root[data-mode="dark"] .tags li { background: #000000; border: 1px solid var(--tone, var(--accent)); color: #ffffff; }
 
-/* logos keep their own colours, so dark marks get a white ground */
-:root[data-mode="dark"] .logo-plate { border: 2px solid #ffffff; background: #ffffff; }
-:root[data-mode="dark"] .logo-plate, :root[data-mode="dark"] .logo-plate * { color: #0b0b0b; }
-:root[data-mode="dark"] .logo-plate--ink { background: #000000; }
-:root[data-mode="dark"] .proj-logo { padding: 2px; background: #ffffff; }
+:root[data-mode="dark"] .logo-plate, :root[data-mode="dark"] .logo-plate * { color: #ffffff; }
+:root[data-mode="dark"] .logo-plate .logo-light { display: none; }
+:root[data-mode="dark"] .logo-plate .logo-dark { display: block; }
 :root[data-mode="dark"] a[href*="linkedin.com"] > .ico:first-child { color: #6bb8ff; }
 
 /* parts that had ink hardcoded */
@@ -263,8 +226,9 @@ body::before {
 :root[data-mode="dark"] .cat-media::after { background: none; }
 
 :root[data-mode="dark"] .signal-kicker { color: #d6d6d6; }
-:root[data-mode="dark"] .cat-tools { box-shadow: 6px 6px 0 #7ab2ff; }
-:root[data-mode="dark"] .cat-card { --tone: #7ab2ff; }
-:root[data-mode="dark"] .cat-card:nth-of-type(4n+2) { --tone: #c0a6ff; }
-:root[data-mode="dark"] .cat-card:nth-of-type(4n+3) { --tone: #ff66ad; }
-:root[data-mode="dark"] .cat-card:nth-of-type(4n) { --tone: #2ff0cd; }
+:root[data-mode="dark"] .cat-tools { box-shadow: 6px 6px 0 var(--accent); }
+/* logos sit straight on the page in both modes: no plate, no box, no white ring */
+.logo-plate, .logo-plate--paper { min-height: 0; padding: .25rem 0; border: 0; background: none; }
+.logo-plate--wide img { width: auto; height: 3.6rem; max-width: 100%; object-fit: contain; }
+.logo-plate .logo-dark { display: none; }
+.logo-plate--wide img[src*="recruitpilot"] { height: 4.4rem; }

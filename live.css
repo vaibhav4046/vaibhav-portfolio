@@ -58,8 +58,8 @@
 .lattice figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; color: var(--muted); font: 600 .64rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 
 .live-list { border-bottom: 1px solid var(--rule); }
-.live-row { position: relative; display: grid; grid-template-columns: 5.2rem minmax(0, .7fr) minmax(0, 1.3fr) 13.5rem; gap: .4rem clamp(1rem, 2.5vw, 2.4rem); align-items: baseline; padding: 1.15rem .2rem; border-top: 1px solid var(--rule); transition: background .3s ease, padding .4s var(--ease); }
-.live-row:hover { background: linear-gradient(90deg, rgba(11,11,11,0.042), rgba(11,11,11,0.0) 70%); padding-inline: .9rem .2rem; }
+.live-row { position: relative; display: grid; grid-template-columns: 5.2rem minmax(0, .7fr) minmax(0, 1.3fr) 13.5rem; gap: .4rem clamp(1rem, 2.5vw, 2.4rem); align-items: baseline; padding: 1.15rem .2rem; border-top: 1px solid var(--rule); transition: background .3s ease; }
+.live-row:hover { background: linear-gradient(90deg, rgba(11,11,11,0.042), rgba(11,11,11,0.0) 70%); }
 .live-date { color: var(--faint); font: 600 .66rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .live-name { overflow-wrap: anywhere; font-size: clamp(1.15rem, 1rem + .7vw, 1.6rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
 .live-name a { transition: color .2s ease; }

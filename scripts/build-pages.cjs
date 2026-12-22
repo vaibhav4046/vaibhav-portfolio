@@ -124,10 +124,10 @@ ${SPRITE}
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
-      <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
-      <a href="/#experience"><span>02</span> Experience</a>
-      <a href="/#contact"><span>03</span> Contact</a>
-      <a href="${RESUME || "/Vaibhav_Lalwani_Resume.pdf?v=2026-08"}" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a class="is-active" aria-current="page" href="/work">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#contact">Contact</a>
+      <a href="${RESUME || "/Vaibhav_Lalwani_Resume.pdf?v=2026-08"}" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 `;
@@ -934,7 +934,6 @@ function renderArchiveCard(p, index) {
           <div class="cat-media${p.textCover ? " cat-media-signal" : ""}"${hasClip(coverSlug(p)) ? ' data-clip="/clips/' + coverSlug(p) + '.mp4"' : ""}>
             ${cover}
             <a class="cat-media-link" href="${nameHref}"${external} tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">${p.num}</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">${p.tag}</p>
@@ -970,7 +969,7 @@ function buildArchive(freshSection) {
 
   page += `
   <main id="main" tabindex="-1">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb wrap" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="sep">/</span>
       <span class="here">Work</span>
@@ -1190,6 +1189,8 @@ function renderLattice(cal) {
 function tidyDescription(text) {
   var clean = text.replace(/\s*[—–]\s*/g, ", ").trim();
   if (clean.length < 215 || /[.!?]$/.test(clean)) return clean;
+  var stop = clean.lastIndexOf(". ");
+  if (stop > 80) return clean.slice(0, stop + 1);
   return clean.replace(/\s+\S*$/, "").replace(/[,;:]$/, "") + "…";
 }
 function renderRepoRow(r) {
