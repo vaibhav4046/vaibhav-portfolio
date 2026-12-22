@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/live.css" />
   <link rel="stylesheet" href="/fx.css" />
@@ -115,7 +116,7 @@
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -124,7 +125,7 @@
       <a href="#experience"><span>02</span> Experience</a>
       <a href="#contact"><span>03</span> Contact</a>
       <a href="#hackathons"><span>05</span> Hackathons</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -147,7 +148,7 @@
         <div class="hero-links" aria-label="Professional links">
             <a class="pill" href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>GitHub</span><svg class="ico ico-out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
             <a class="pill" href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> <span>LinkedIn</span><svg class="ico ico-out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-            <a class="pill" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doc" /></svg> <span>Résumé</span><svg class="ico ico-out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a class="pill" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doc" /></svg> <span>Résumé</span><svg class="ico ico-out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
           </div>
       </div>
     </section>
@@ -228,10 +229,12 @@
           <div class="work-body">
             <span class="work-kicker">Research agent with human approval</span>
             <h3><img class="proj-logo" src="/img/logos/projects/koda.png" width="28" height="28" alt="" />Koda</h3>
-            <p><b>Context:</b> An agent that can change or delete data needs control.</p>
-            <p><b>Actions:</b> I built a research agent that answers from my notes and cites them. I added AG-UI, so a screen can show each step and stop for approval.</p>
-            <p><b>Results:</b> 289 of 289 tests pass. On 30 attacks that the filter did not know, it stopped 1.</p>
-            <p><b>Learnings:</b> Do not trust a filter. Give the model no tools and ask a person before a deletion.</p>
+            <ul class="bullet-list">
+              <li>An agent that can change or delete data needs control, so I built a research agent that answers from my notes and cites them.</li>
+              <li>I added AG-UI, so a screen can show each step and stop for approval.</li>
+              <li>All 289 tests pass, but the filter stopped only 1 of 30 attacks that it did not know.</li>
+              <li>I learned not to trust a filter: give the model no tools, and ask a person before a deletion.</li>
+            </ul>
             <ul class="tags"><li>AG-UI</li><li>MCP</li><li>TypeScript</li><li>Prompt injection tests</li></ul>
             <p class="link-row"><a href="https://koda-topaz-zeta.vercel.app" target="_blank" rel="noopener">Live demo <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/koda" target="_blank" rel="noopener">Source <span aria-hidden="true">→</span></a></p>
           </div>
@@ -244,10 +247,12 @@
           <div class="work-body">
             <span class="work-kicker">HydraDB × Connectors Hackathon · Winner</span>
             <h3><img class="proj-logo" src="/img/logos/projects/queueproof.svg" width="28" height="28" alt="" />QueueProof</h3>
-            <p><b>Context:</b> Work facts sit in many tools, and they disagree.</p>
-            <p><b>Actions:</b> I built search that opens each claim to its source record, and a fixed set of 42 questions that runs in CI.</p>
-            <p><b>Results:</b> Recall at 5 is 0.972. Citation precision is 0.460. It refused 2 of 12 questions that have no answer. 680 tests pass.</p>
-            <p><b>Learnings:</b> High recall is not enough. The answer step must also know when to say nothing.</p>
+            <ul class="bullet-list">
+              <li>Work facts sit in many tools and often disagree, so I built search that opens each claim to its source record.</li>
+              <li>A fixed set of 42 questions runs in CI, and 680 tests pass.</li>
+              <li>Recall at 5 is 0.972, citation precision is 0.460, and it refused 2 of 12 questions that have no answer.</li>
+              <li>I learned that high recall is not enough: the answer step must also know when to say nothing.</li>
+            </ul>
             <ul class="tags"><li>RAG</li><li>HydraDB</li><li>Evaluation</li><li>TypeScript</li></ul>
             <p class="link-row"><a href="/work/queueproof">Case study <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/queueproof" target="_blank" rel="noopener">Source <span aria-hidden="true">→</span></a></p>
           </div>
@@ -260,10 +265,12 @@
           <div class="work-body">
             <span class="work-kicker">Accessibility checks for AI coding agents</span>
             <h3><img class="proj-logo" src="/img/logos/projects/polira.png" width="28" height="28" alt="" />Polira</h3>
-            <p><b>Context:</b> AI coding agents build pages that many people cannot use.</p>
-            <p><b>Actions:</b> I built an MCP server that checks a page against WCAG 2.2 AA, returns exact fixes and reads the page as a screen reader does.</p>
-            <p><b>Results:</b> Alone, the model built 20 of 24 pages with serious failures. With Polira, 1 failed.</p>
-            <p><b>Learnings:</b> On new requests, a simple axe-core loop did as well. So I state the limit.</p>
+            <ul class="bullet-list">
+              <li>AI coding agents build pages that many people cannot use.</li>
+              <li>I built an MCP server that checks a page against WCAG 2.2 AA, gives exact fixes and reads the page as a screen reader does.</li>
+              <li>The model alone built 20 of 24 pages with serious failures. With Polira, 1 page failed.</li>
+              <li>On new requests, a simple axe-core loop did as well, and I state that limit.</li>
+            </ul>
             <ul class="tags"><li>MCP</li><li>WCAG 2.2</li><li>Python</li><li>Logistic regression</li></ul>
             <p class="link-row"><a href="https://slopgate-ten.vercel.app" target="_blank" rel="noopener">Live site <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/slopgate" target="_blank" rel="noopener">Source <span aria-hidden="true">→</span></a></p>
           </div>
@@ -288,10 +295,10 @@
             <p class="t-org"><span class="logo-plate"><img src="/img/logos/robocode.webp" alt="Robocode UK" width="129" height="30" loading="lazy" decoding="async" /></span></p>
             <h3>Coding Instructor</h3>
             <ul class="bullet-list">
-              <li><b>Context:</b> Children aged 9 to 13 learn robotics.</li>
-              <li><b>Actions:</b> I teach Python and Arduino in 15 classes for 30+ students. I help them with wiring, sensors and code.</li>
-              <li><b>Results:</b> The students take a project from the first build to a working robot.</li>
-              <li><b>Learnings:</b> Explain one step at a time.</li>
+              <li>I teach children aged 9 to 13 to build robots.</li>
+              <li>My 15 classes for 30+ students cover Python, Arduino, wiring, sensors and code.</li>
+              <li>Each student takes a project from the first build to a working robot.</li>
+              <li>I learned to explain one step at a time.</li>
             </ul>
           </div>
         </div>
@@ -305,10 +312,11 @@
             <p class="t-org"><span class="logo-plate"><img class="logo-mark" src="/img/logos/monogram-m.svg" alt="" width="30" height="30" loading="lazy" decoding="async" /><b>Meta Solution Technologies</b></span></p>
             <h3>AI Engineer (Full-Stack)</h3>
             <ul class="bullet-list">
-              <li><b>Context:</b> The product is an AI platform for international students who apply to UK and US universities.</li>
-              <li><b>Actions:</b> I built the chat assistant with locked prompts and outputs that Zod validated. I built retrieval on Postgres and pgvector, with reranking and citations. I added a BullMQ and Redis queue for document checks and email. I set up CI with Docker and GitHub Actions, and hosting on Vercel and GCP Cloud Run. I monitored the app with LangSmith, Sentry and PostHog. I added sign-in with Supabase.</li>
-              <li><b>Results:</b> The platform shipped to production in 10 languages.</li>
-              <li><b>Learnings:</b> Test each prompt change on a fixed set before release.</li>
+              <li>For a platform that helps international students apply to UK and US universities, I built the chat assistant with locked prompts and outputs that Zod validated.</li>
+              <li>I added search on Postgres and pgvector with reranking and citations, and a BullMQ and Redis queue for document checks and email.</li>
+              <li>I set up CI with Docker and GitHub Actions, hosting on Vercel and GCP Cloud Run, and sign-in with Supabase.</li>
+              <li>I watched the app with LangSmith, Sentry and PostHog, and the platform shipped to production in 10 languages.</li>
+              <li>I learned to test each prompt change on a fixed set before release.</li>
             </ul>
           </div>
         </div>
@@ -322,10 +330,10 @@
             <p class="t-org"><span class="logo-plate logo-plate--ink"><img src="/img/logos/recruitpilot-ai.svg" alt="RecruitPilot AI" width="215" height="41" loading="lazy" decoding="async" /></span></p>
             <h3>Software Engineer</h3>
             <ul class="bullet-list">
-              <li><b>Context:</b> RecruitPilot AI makes recruitment software. I joined a team with senior engineers.</li>
-              <li><b>Actions:</b> I built React and TypeScript features on a REST API. I worked in code review and weekly sprints. I researched and analysed the codebase in detail.</li>
-              <li><b>Results:</b> Chris Hines, who managed me, recommends me on LinkedIn. He wrote that I "delivered some detailed research and analysis of our codebase".</li>
-              <li><b>Learnings:</b> I learned to read a codebase before I change it.</li>
+              <li>I joined a team with senior engineers at RecruitPilot AI, which makes recruitment software.</li>
+              <li>I built React and TypeScript features on a REST API, with code review and weekly sprints.</li>
+              <li>My manager, Chris Hines, recommends me on LinkedIn for "detailed research and analysis of our codebase".</li>
+              <li>I learned to read a codebase before I change it.</li>
             </ul>
           </div>
         </div>
@@ -338,10 +346,10 @@
           <div class="t-body">
             <h3>AI Engineer</h3>
             <ul class="bullet-list">
-              <li><b>Context:</b> My clients included small businesses in software, e-commerce, property and consulting.</li>
-              <li><b>Actions:</b> I contacted 200+ businesses. I agreed the scope of each build with the owner. I built React or Next.js front ends with Python services.</li>
-              <li><b>Results:</b> I delivered 20+ applications and 5 agents for 20+ clients. Each one had a README, a video and a hand-off document.</li>
-              <li><b>Learnings:</b> A tool must fit the way the owner works, or the owner does not use it.</li>
+              <li>My clients included small businesses in software, e-commerce, property and consulting.</li>
+              <li>I contacted 200+ businesses, agreed each scope with the owner and built React or Next.js front ends with Python services.</li>
+              <li>I delivered 20+ applications and 5 agents for 20+ clients, each with a README, a video and a hand-off document.</li>
+              <li>I learned that a tool must fit the way the owner works, or the owner does not use it.</li>
             </ul>
           </div>
         </div>
@@ -631,7 +639,7 @@
           <span class="c-value">github.com/vaibhav4046</span>
           <svg class="c-arrow ico" aria-hidden="true"><use href="#i-arrow" /></svg>
         </a>
-        <a class="contact-card reveal" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">
+        <a class="contact-card reveal" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">
           <span class="c-icon" aria-hidden="true"><svg class="ico"><use href="#i-doc" /></svg></span>
           <span class="c-label">Résumé</span>
           <span class="c-value">View my résumé</span>

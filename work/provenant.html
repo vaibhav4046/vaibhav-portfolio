@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
@@ -95,7 +96,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -103,7 +104,7 @@
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
       <a href="/#contact"><span>03</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -140,14 +141,13 @@
         <dl class="meta-block"><dt>Verified</dt><dd>500 held-out MultiHop-RAG questions, 0 citation errors</dd></dl>
         </aside>
         <div class="prose">
-        <h2><span class="em">Context</span></h2>
-        <p>A language model can give an old fact, or an answer without evidence. In regulated work, a person must check such an answer.</p>
-        <h2><span class="em">Actions</span></h2>
-        <p>I built Provenant on HydraDB and SelfGraph. It prepares evidence from a graph, checks each citation, applies 50 risk rules and stops a risky answer for a person. It does not call a language model itself.</p>
-        <h2><span class="em">Results</span></h2>
-        <p>It scored 57.6% against 50.6% for vector RAG on 500 held-out questions. It had 0 citation errors. It stopped 8 to 9 of 10 cases that needed a person; plain models stopped 1 to 2.</p>
-        <h2><span class="em">Learnings</span></h2>
-        <p>A graph adds little accuracy on well-known facts. It helps with old facts, refusal and checked citations.</p>
+        <ul class="bullet-list">
+          <li>A language model can give an old fact or an answer without evidence, and in regulated work a person must check it.</li>
+          <li>I built Provenant on HydraDB and SelfGraph to check each citation, apply 50 risk rules and stop a risky answer for a person. It does not call a language model itself.</li>
+          <li>It scored 57.6% against 50.6% for vector RAG on 500 held-out questions, with 0 citation errors.</li>
+          <li>It stopped 8 to 9 of 10 cases that needed a person, while plain models stopped 1 to 2.</li>
+          <li>A graph adds little accuracy on well-known facts, but it helps with old facts, refusal and checked citations.</li>
+        </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Evidence</b><span>It builds a packet from a graph.</span></li>

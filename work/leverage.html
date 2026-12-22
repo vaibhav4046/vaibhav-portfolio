@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
@@ -95,7 +96,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -103,7 +104,7 @@
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
       <a href="/#contact"><span>03</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -144,15 +145,13 @@
         <dl class="meta-block"><dt>Status</dt><dd>Live, 97 tests green</dd></dl>
         </aside>
         <div class="prose">
-        <h2><span class="em">Context</span></h2>
-        <p>A frontier model costs a lot for simple code. When it hits a rate limit, you lose the context. The next attempt starts from zero.</p>
-        <h2><span class="em">Actions</span></h2>
-        <p>I built Leverage to turn a repository and a goal into a task graph. Tests define each task. An auction scores each available model on task fit, past results and cost. The winner does that one task.</p>
-        <p>When a worker fails, Leverage writes a checkpoint with decisions, changed files, passed checks and remaining work. A new worker continues from it. Claude, Codex or Cursor can use Leverage over MCP.</p>
-        <h2><span class="em">Results</span></h2>
-        <p>Leverage won the RocketRide × SCU Buildathon. In the execution log, five workers built five billing modules in 41.6 seconds. All tests passed and paid inference was zero.</p>
-        <h2><span class="em">Learnings</span></h2>
-        <p>A new worker does not need the full context. A checkpoint that is 76 to 91 percent smaller lets the new worker continue.</p>
+        <ul class="bullet-list">
+          <li>A frontier model costs a lot for simple code, and when it hits a rate limit, you lose the context.</li>
+          <li>I built Leverage to split a repository and a goal into tested tasks, and to give each task to the best model for the cost.</li>
+          <li>When a worker fails, a checkpoint lets a new worker continue. Claude, Codex or Cursor can use Leverage over MCP.</li>
+          <li>It won the RocketRide × SCU Buildathon: five workers built five billing modules in 41.6 seconds, with all tests passed and no paid inference.</li>
+          <li>A new worker does not need the full context, because a checkpoint that is 76 to 91 percent smaller is enough to continue.</li>
+        </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Tests decide</b><span>A task is complete when the test runner passes. Then the full suite runs again and writes a proof pack.</span></li>

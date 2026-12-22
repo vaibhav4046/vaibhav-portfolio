@@ -98,6 +98,7 @@ function head(opts) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
@@ -426,23 +427,12 @@ const DETAILS = {
       ["Stack", "Next.js 15 · React 19 · TypeScript · AssemblyAI speech-to-text and text-to-speech · Groq · Web Push"],
       ["Status", "Live, 1,774 unit tests, 270 browser tests, push path tested on the live site"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "People with ADHD often know what to do but cannot start. A task list does not help them start. The first step must be small, and it must arrive at the correct moment.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built Stay alone. Stay listens in the browser with AssemblyAI streaming speech-to-text. It replies with AssemblyAI text-to-speech. It waits through pauses and learns the usual pause length on the device.",
-        "Stay gives one small first step and starts a timer if you ask. When the time ends, it speaks first and asks if you started.",
-        "With your permission, Stay also sends messages when the app is closed. It sends a maximum of two calm messages a day, and one when a focus block ends. Your phone writes each message, so the server never sees the task.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "I submitted Stay on 5 November 2026. It was one of 9 project winners at Hack into Speech by AssemblyAI, from 112 submissions.",
-        "Stay has 1,774 unit tests and 270 browser tests. I tested the push path on the live site.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "All speech tests used synthetic speakers. No person has tested the voice in a real room, so a test with people is still necessary.",
-        "Stay is not a crisis service and gives no medication advice.",
-      ]},
+    points: [
+      "People with ADHD often know what to do but cannot start, and a task list does not help them.",
+      "I built Stay alone: it listens with AssemblyAI, gives one small first step and speaks first when the timer ends.",
+      "With your permission, it sends at most two calm messages a day, and one when a focus block ends. Your phone writes each one, so the server never sees the task.",
+      "Stay was one of 9 project winners from 112 submissions at Hack into Speech by AssemblyAI, and it has 1,774 unit tests and 270 browser tests.",
+      "All speech tests used synthetic voices, so a test with people in a real room is still necessary. Stay is not a crisis service and gives no medication advice.",
     ],
     features: [
       ["Waits through pauses", "Stay keeps your turn open when you stop. It learns how long to wait."],
@@ -475,20 +465,12 @@ const DETAILS = {
       ["Stack", "Next.js 16 · TypeScript · MCP · RocketRide pipelines"],
       ["Status", "Live, 97 tests green"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "A frontier model costs a lot for simple code. When it hits a rate limit, you lose the context. The next attempt starts from zero.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built Leverage to turn a repository and a goal into a task graph. Tests define each task. An auction scores each available model on task fit, past results and cost. The winner does that one task.",
-        "When a worker fails, Leverage writes a checkpoint with decisions, changed files, passed checks and remaining work. A new worker continues from it. Claude, Codex or Cursor can use Leverage over MCP.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "Leverage won the RocketRide × SCU Buildathon. In the execution log, five workers built five billing modules in 41.6 seconds. All tests passed and paid inference was zero.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "A new worker does not need the full context. A checkpoint that is 76 to 91 percent smaller lets the new worker continue.",
-      ]},
+    points: [
+      "A frontier model costs a lot for simple code, and when it hits a rate limit, you lose the context.",
+      "I built Leverage to split a repository and a goal into tested tasks, and to give each task to the best model for the cost.",
+      "When a worker fails, a checkpoint lets a new worker continue. Claude, Codex or Cursor can use Leverage over MCP.",
+      "It won the RocketRide × SCU Buildathon: five workers built five billing modules in 41.6 seconds, with all tests passed and no paid inference.",
+      "A new worker does not need the full context, because a checkpoint that is 76 to 91 percent smaller is enough to continue.",
     ],
     features: [
       ["Tests decide", "A task is complete when the test runner passes. Then the full suite runs again and writes a proof pack."],
@@ -521,21 +503,13 @@ const DETAILS = {
       ["Stack", "HydraDB · TypeScript · Node.js · MCP · Vitest"],
       ["Status", "Live, 2,408 Vitest tests, 30 of 30 live gates"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "Agents that run for a long time fail when memory is old, conflicting or without evidence. A model can reason correctly from a fact that is no longer true.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built Lacuna, a memory layer on HydraDB. It links each claim to its source sentence. It links a correction to the old fact and does not overwrite it. It shows disagreements between sources.",
-        "You ask in plain English. Lacuna returns the current answer, the source, the timeline and any conflicts. You can use it from a web app, a CLI, an API or seven read-only MCP tools.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "The final release had 453 graph nodes, 682 relationships and no orphan edge. A 64-question evaluation gave the same answers over MCP stdio, MCP HTTP and the CLI.",
-        "The release passed 30 of 30 live gates.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "Correct reasoning is not enough when a fact is old. The memory must link each new fact to the fact that it replaces.",
-      ]},
+    points: [
+      "Long-running agents fail when their memory is old, conflicting or without evidence.",
+      "I built Lacuna, a memory layer on HydraDB that links each claim to its source sentence and keeps each old fact next to its correction.",
+      "You ask in plain English and get the answer, its source, its timeline and any conflicts, from a web app, a CLI, an API or seven read-only MCP tools.",
+      "The release passed 30 of 30 live gates, and 64 test questions gave the same answers over MCP stdio, MCP HTTP and the CLI.",
+      "Its graph has 453 nodes, 682 relationships and no orphan edge.",
+      "Correct reasoning is not enough when a fact is old, so each new fact must link to the fact that it replaces.",
     ],
     features: [
       ["Facts over time", "A new fact links to the fact that it replaces. You can query the history."],
@@ -568,20 +542,12 @@ const DETAILS = {
       ["Stack", "Next.js 16 · React 19 · HydraDB · MCP"],
       ["Status", "Live, no login"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "An answer from many tools often loses its evidence. You cannot check which part came from GitHub, Linear, Slack, Gmail or a document. Many tools also hide disagreements.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built QueueProof to search through the HydraDB cross-source layer. Each claim in the answer opens its source record. It shows failed connectors and conflicts between sources.",
-        "It also builds a priority queue and offers it through MCP. It writes data only after you approve.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "QueueProof won the HydraDB × Connectors Hackathon. The live demo needs a sign-in.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "A saved credential does not show that a connector works, so QueueProof checks real records. A write counts only after QueueProof stores the provider response ID.",
-      ]},
+    points: [
+      "An answer from many tools often loses its evidence and hides disagreements.",
+      "I built QueueProof to search GitHub, Linear, Slack, Gmail and documents through HydraDB, and to open the source record for each claim.",
+      "It shows failed connectors and conflicts, offers a priority queue through MCP and writes data only after you approve.",
+      "It won the HydraDB × Connectors Hackathon. The live demo needs a sign-in.",
+      "A saved credential does not show that a connector works, so QueueProof checks real records. A write counts only after it stores the provider response ID.",
     ],
     features: [
       ["Citation for each claim", "Each sentence in the answer links to its source record."],
@@ -613,20 +579,13 @@ const DETAILS = {
       ["Stack", "HydraDB · MCP firewall · FastAPI · Next.js 16 · Supabase"],
       ["Status", "Live, no login"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "An attacker can poison the memory of an agent. One bad entry in a vector store can change each future run.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built HydraSentry to run the agent with clean context and with poisoned context, then score the difference. It traces the bad data through the HydraDB query_paths graph. An MCP firewall blocks the unsafe action.",
-        "It saves each incident in a signed Memory Integrity Certificate. It runs on Supabase Postgres for many tenants. It detects paraphrase attacks with embeddings. It maps its controls to the OWASP Agentic Top 10.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "HydraSentry won the HydraDB Build Blitz. The live demo needs a sign-in. You can verify each certificate offline.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "Prompt firewalls do not see poison in retrieved data. A defence must also check that data and the behaviour of the agent.",
-      ]},
+    points: [
+      "One poisoned entry in a vector store can change every future run of an agent.",
+      "I built HydraSentry to run an agent with clean and poisoned context, score the difference and block the unsafe action with an MCP firewall.",
+      "It traces the bad data through the HydraDB graph, detects paraphrase attacks and saves each incident in a signed certificate that you can verify offline.",
+      "It runs on Supabase Postgres for many tenants, and its controls map to the OWASP Agentic Top 10.",
+      "It won the HydraDB Build Blitz. The live demo needs a sign-in.",
+      "A prompt firewall does not see poison in retrieved data, so a defence must check that data and the behaviour of the agent.",
     ],
     features: [
       ["Behaviour replay", "It compares the agent behaviour on clean and poisoned context."],
@@ -657,21 +616,12 @@ const DETAILS = {
       ["Verified", "21 / 21 interpreter QA · 851 engine tests · ~86% coverage"],
       ["Status", "Offline desktop, no cloud"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "Kodro is a desktop studio for robot design and programming. It was my MSc dissertation project.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built a studio where you make a robot from a board, sensors, actuators and a chassis. Kodro calculates its mass, speed and runtime.",
-        "You can use a Python subset, a blocks editor that makes the same Python, or a local AI assistant on Ollama. The assistant has a rule-based fallback.",
-        "Kodro then tests the robot in a suitable 3D world. A car gets a city with traffic, a home robot gets a room, and a rover gets planet terrain. Kodro saves skills in localStorage and improves them after each run without model training.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "Kodro ships as a Windows executable. It passed 21 of 21 interpreter QA checks and 851 engine tests, with about 86% coverage.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "One limit applies: you write code in a subset of Python, not in full Python.",
-      ]},
+    points: [
+      "For my MSc dissertation, I built Kodro, a desktop studio where you design a robot from parts and program it.",
+      "You write in a Python subset, move blocks or ask a local AI assistant, then test the robot in a 3D world that fits it.",
+      "Kodro calculates mass, speed and runtime, and it improves saved skills after each run without model training.",
+      "It ships as a Windows program that passed 21 of 21 interpreter checks and 851 engine tests, with about 86% coverage.",
+      "One limit applies: you write code in a subset of Python, not in full Python.",
     ],
     features: [
       ["Robot Lab", "Kodro calculates mass, speed and runtime from the parts that you select."],
@@ -702,20 +652,12 @@ const DETAILS = {
       ["Stack", "React 19 · Vite · Tailwind v4 · multi-agent LLM · KicksDB / StockX"],
       ["Status", "Live, installable PWA"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "DRIP builds outfits around your sneakers. The advice considers weather and material.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built two agents: a Stylist drafts a look, and a Critic improves it. KicksDB supplies live StockX resale prices, buy links and images. Search uses the full catalogue.",
-        "A camera scanner finds shoe colours with k-means, then the AI gives a verdict. I also added recommendations, a community feed, a lookbook, a voice stylist and a shop with many currencies.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "DRIP is live, and you can install it as a mobile PWA.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "One limit applies: basic browsing and styling work without API keys, but live AI and market data need provider keys.",
-      ]},
+    points: [
+      "I built DRIP to make outfits around your sneakers, with advice that considers weather and material.",
+      "One agent drafts the look and a second agent improves it, with live StockX resale prices from KicksDB.",
+      "A camera scanner reads the shoe colours, and the app also has a community feed, a voice stylist and a shop.",
+      "DRIP is live, and you can install it on a phone.",
+      "Browsing works without API keys, but live AI and market data need provider keys.",
     ],
     features: [
       ["Stylist and Critic", "One agent drafts the look. A second agent improves it."],
@@ -748,20 +690,12 @@ const DETAILS = {
       ["Stack", "Next.js 16 · Supabase · Groq Llama 3.3 70B · react-three-fiber"],
       ["Status", "Live"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "Qyntra builds a private wiki from your files. It reads Notion, Google Drive, Gmail, GitHub or a desktop folder.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I put markdown, PDF, DOCX, code and email text into one search index on Supabase. Groq Llama 3.3 70B answers with numbered citations to the exact file. A react-three-fiber 3D view shows each file as a star, grouped by type.",
-        "WEB mode searches DuckDuckGo. DEEP mode runs a three-step research pass.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "Qyntra was a finalist in Wikithon 2026. It is live.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "One person can build a cited search over many sources fast: I built Qyntra alone in about one day.",
-      ]},
+    points: [
+      "Qyntra builds a private wiki from your files in Notion, Google Drive, Gmail, GitHub or a desktop folder.",
+      "I put every file into one search index on Supabase, and Groq Llama 3.3 70B answers with citations to the exact file.",
+      "A 3D view shows each file as a star, and two more modes search the web or do a deeper research pass.",
+      "It is live, and it was a finalist in Wikithon 2026.",
+      "One person can build cited search over many sources fast: I built Qyntra alone in about one day.",
     ],
     features: [
       ["Many sources", "Notion, Drive, Gmail, GitHub or a folder go into one index."],
@@ -790,24 +724,16 @@ const DETAILS = {
     meta: [
       ["Role", "Solo build, 48-hour sprint"],
       ["Year", "2026"],
-      ["Context", "Agents Under Pressure '26"],
+      ["Event", "Agents Under Pressure '26"],
       ["Stack", "Next.js 16 · HydraDB graph+vector · xterm.js · SSE"],
       ["Verified", "79 endpoints · 14 / 14 regression · 0 console errors"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "DelOS runs many agents in one browser desktop. You watch the agents build apps live.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I ran each agent in an xterm.js terminal with its own HydraDB tenant. If one LLM provider hits a rate limit, DelOS uses another of seven providers.",
-        "I added a memory browser that shows a knowledge graph on HydraDB with a write guard. SSE streams plans, tool calls, recoveries and usage to the terminal.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "I built DelOS alone in 48 hours, with 79 endpoints. It passed 14 of 14 regression checks with 0 console errors.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "Agents that run in parallel need isolation. A separate HydraDB tenant for each agent gives the isolation that git worktrees give on a local machine.",
-      ]},
+    points: [
+      "I built DelOS to run many agents in one browser desktop, where you watch them build apps live.",
+      "Each agent has its own terminal and its own HydraDB tenant, and DelOS changes provider when one hits a rate limit.",
+      "A memory browser shows the knowledge graph with a write guard, and the terminal shows plans, tool calls and usage as they happen.",
+      "I built it alone in 48 hours, with 79 endpoints, and it passed 14 of 14 regression checks with 0 console errors.",
+      "Parallel agents need isolation, and a separate tenant gives each agent what a git worktree gives on a local machine.",
     ],
     features: [
       ["Agent fleet", "Agents run in parallel, each with an isolated HydraDB tenant."],
@@ -838,20 +764,12 @@ const DETAILS = {
       ["Version", "0.12.0, one 28.7 MB executable"],
       ["Verified", "423 tests, 0 failures on the last test PC run"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "Windows users type and click for many small tasks. Blue Moon is a voice agent for Windows, written in Rust.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built dictation that works in all applications, and voice commands. I built a screen agent that clicks and types, with a safety gate.",
-        "I added offline speech and an MCP server. A one-line installer checks the SHA-256 value. The user selects the model.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "Version 0.12.0 is one 28.7 MB executable. The last run on the test PC passed 423 tests with 0 failures.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "A voice agent must not act on sound from the PC itself. It must ask before a risky action.",
-      ]},
+    points: [
+      "Windows users type and click for many small tasks, so I built Blue Moon, a voice agent written in Rust.",
+      "It takes dictation in any application, runs voice commands, and clicks and types on screen behind a safety gate.",
+      "It has offline speech and an MCP server, you select the model, and the installer checks the SHA-256 value.",
+      "Version 0.12.0 is one 28.7 MB program, and its last run on the test PC passed 423 tests with 0 failures.",
+      "A voice agent must not act on sound from its own PC, and it must ask before a risky action.",
     ],
     features: [
       ["Dictation", "It types your words in all applications."],
@@ -880,19 +798,12 @@ const DETAILS = {
       ["Stack", "HydraDB · SelfGraph · MCP"],
       ["Verified", "500 held-out MultiHop-RAG questions, 0 citation errors"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "A language model can give an old fact, or an answer without evidence. In regulated work, a person must check such an answer.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built Provenant on HydraDB and SelfGraph. It prepares evidence from a graph, checks each citation, applies 50 risk rules and stops a risky answer for a person. It does not call a language model itself.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "It scored 57.6% against 50.6% for vector RAG on 500 held-out questions. It had 0 citation errors. It stopped 8 to 9 of 10 cases that needed a person; plain models stopped 1 to 2.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "A graph adds little accuracy on well-known facts. It helps with old facts, refusal and checked citations.",
-      ]},
+    points: [
+      "A language model can give an old fact or an answer without evidence, and in regulated work a person must check it.",
+      "I built Provenant on HydraDB and SelfGraph to check each citation, apply 50 risk rules and stop a risky answer for a person. It does not call a language model itself.",
+      "It scored 57.6% against 50.6% for vector RAG on 500 held-out questions, with 0 citation errors.",
+      "It stopped 8 to 9 of 10 cases that needed a person, while plain models stopped 1 to 2.",
+      "A graph adds little accuracy on well-known facts, but it helps with old facts, refusal and checked citations.",
     ],
     features: [
       ["Evidence", "It builds a packet from a graph."],
@@ -921,19 +832,11 @@ const DETAILS = {
       ["Stack", "Python · LightGBM · STATS19"],
       ["Data", "240,000 simulated claims, no real claimant data"],
     ],
-    prose: [
-      { h: "Context", em: "Context", p: [
-        "Insurers must find fraud in motor claims, and real claim data is private.",
-      ]},
-      { h: "Actions", em: "Actions", p: [
-        "I built a simulator with 240,000 UK motor claims and seven fraud types, with real STATS19 collision data. I compared a LightGBM model with 13 rules.",
-      ]},
-      { h: "Results", em: "Results", p: [
-        "PR-AUC was 0.902, against 0.709 for the rules, on the simulated 2024 test set. This is a simulated benchmark.",
-      ]},
-      { h: "Learnings", em: "Learnings", p: [
-        "The model does not reliably find a fraud type that it did not see in training.",
-      ]},
+    points: [
+      "Insurers must find fraud in motor claims, but real claim data is private.",
+      "I built a simulator with 240,000 UK motor claims, seven fraud types and real STATS19 collision data.",
+      "On its simulated 2024 test set, a LightGBM model reached a PR-AUC of 0.902, against 0.709 for 13 rules.",
+      "The model does not reliably find a fraud type that it did not see in training.",
     ],
     features: [
       ["Simulator", "It makes claims with seven fraud types."],
@@ -1100,16 +1003,11 @@ function renderMeta(meta) {
     .join("\n");
 }
 
-function renderProse(prose) {
-  return prose
-    .map(function (block) {
-      var h = block.em
-        ? block.h.replace(block.em, `<span class="em">${block.em}</span>`)
-        : block.h;
-      var ps = block.p.map(function (t) { return `        <p>${t}</p>`; }).join("\n");
-      return `        <h2>${h}</h2>\n${ps}`;
-    })
+function renderPoints(points) {
+  var items = points
+    .map(function (t) { return `          <li>${t}</li>`; })
     .join("\n");
+  return `        <ul class="bullet-list">\n${items}\n        </ul>`;
 }
 
 function renderFeatures(features) {
@@ -1214,7 +1112,7 @@ ${renderCta(d.cta)}
 ${renderMeta(d.meta)}
         </aside>
         <div class="prose">
-${renderProse(d.prose)}
+${renderPoints(d.points)}
 ${renderFeatures(d.features)}
         </div>
       </div>

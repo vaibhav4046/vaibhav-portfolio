@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
@@ -95,7 +96,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -103,7 +104,7 @@
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
       <a href="/#contact"><span>03</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -142,15 +143,13 @@
         <dl class="meta-block"><dt>Verified</dt><dd>423 tests, 0 failures on the last test PC run</dd></dl>
         </aside>
         <div class="prose">
-        <h2><span class="em">Context</span></h2>
-        <p>Windows users type and click for many small tasks. Blue Moon is a voice agent for Windows, written in Rust.</p>
-        <h2><span class="em">Actions</span></h2>
-        <p>I built dictation that works in all applications, and voice commands. I built a screen agent that clicks and types, with a safety gate.</p>
-        <p>I added offline speech and an MCP server. A one-line installer checks the SHA-256 value. The user selects the model.</p>
-        <h2><span class="em">Results</span></h2>
-        <p>Version 0.12.0 is one 28.7 MB executable. The last run on the test PC passed 423 tests with 0 failures.</p>
-        <h2><span class="em">Learnings</span></h2>
-        <p>A voice agent must not act on sound from the PC itself. It must ask before a risky action.</p>
+        <ul class="bullet-list">
+          <li>Windows users type and click for many small tasks, so I built Blue Moon, a voice agent written in Rust.</li>
+          <li>It takes dictation in any application, runs voice commands, and clicks and types on screen behind a safety gate.</li>
+          <li>It has offline speech and an MCP server, you select the model, and the installer checks the SHA-256 value.</li>
+          <li>Version 0.12.0 is one 28.7 MB program, and its last run on the test PC passed 423 tests with 0 failures.</li>
+          <li>A voice agent must not act on sound from its own PC, and it must ask before a risky action.</li>
+        </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Dictation</b><span>It types your words in all applications.</span></li>
