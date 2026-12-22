@@ -532,7 +532,7 @@ main[tabindex="-1"]:focus { outline: none; }
    lifts row by row instead of all at once, and each element settles with a small
    overshoot. */
 .reveal { opacity: 1; transform: none; }
-.reveal.will-reveal { opacity: 0; transform: translateY(38px) scale(.982); transition: opacity .8s var(--ease), transform .9s var(--ease-wave); transition-delay: calc(var(--wave, 0) * 55ms); }
+.reveal.will-reveal { transform: translateY(24px); transition: transform .9s var(--ease-wave); transition-delay: calc(var(--wave, 0) * 55ms); }
 .reveal.is-in { opacity: 1; transform: none; }
 
 /* Responsive */

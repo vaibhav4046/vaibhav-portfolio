@@ -83,7 +83,7 @@
   }
 }
 @keyframes lattice-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes row-in { from { opacity: .15; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+@keyframes row-in { from { translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
 
 @media (max-width: 900px) {
   .live-head { grid-template-columns: 1fr; }
