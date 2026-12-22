@@ -75,7 +75,15 @@ a[href*="linkedin.com"] > .ico:first-child { color: #0a66c2; }
 .btn-primary, .btn-primary:hover { background: var(--blue); border-color: var(--blue); color: #ffffff; }
 .band-ink, .live, .section-contact, .foot { --blue: #7aa2ff; }
 :focus-visible { outline-color: var(--blue); }
-::selection { background: var(--blue); color: #ffffff; }
+/* a light tint, so selected text keeps its own colour; pictures and canvases never tint */
+::selection { background: rgba(80, 130, 255, .28); color: inherit; }
+img, canvas, svg { -webkit-user-select: none; user-select: none; }
+html { -webkit-tap-highlight-color: transparent; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* RecruitPilot's letters are white dots, so the logo needs its own black ground */
+.logo-plate--ink { max-width: 100%; padding: 1rem 1.2rem; border-color: #000000; background: #000000; }
+.logo-plate--ink img { width: 24rem; height: auto; }
 main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hover { color: var(--blue); }
 .scroll-progress { background: linear-gradient(90deg, #1f4fd8, #2fd08a, #ffc233, #ff7043); }
 .live .lattice .lv1 { fill: #0e4429; }
@@ -106,7 +114,7 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
 }
 @keyframes ink-track { from { opacity: 0; transform: translateX(-24px); } }
 @keyframes ink-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes ink-up { from { opacity: 0; transform: translateY(48px); } }
+@keyframes ink-up { from { transform: translateY(28px); } }
 
 
 /* labels that sit on screenshots stay dark, whatever the page colour is */
@@ -161,7 +169,7 @@ body::before {
     radial-gradient(32vmax 28vmax at 68% 76%, rgba(244, 114, 182, .16), transparent 70%),
     radial-gradient(28vmax 26vmax at 28% 74%, rgba(45, 212, 191, .16), transparent 70%);
 }
-.net-page { opacity: .36; }
+.net-page { opacity: .12; }
 
 /* ================= motion ================= */
 @media (prefers-reduced-motion: no-preference) {
@@ -175,16 +183,14 @@ body::before {
     .section-title::after { animation: brush linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; transform-origin: left; }
     :is(.latest-shot, .work-figure, .hack-cert-media) img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
     .ink-house { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
-    .ink-id { animation: leave linear both; animation-timeline: scroll(root); animation-range: 30vh 95vh; }
     .net-page { height: 130%; animation: net-drift linear both; animation-timeline: scroll(root); }
   }
 }
 @keyframes aurora { 0% { transform: translate3d(-3vmax, -2vmax, 0) rotate(0deg); } 50% { transform: translate3d(4vmax, 3vmax, 0) rotate(8deg) scale(1.08); } 100% { transform: translate3d(-2vmax, 4vmax, 0) rotate(-6deg); } }
 @keyframes spectrum { to { background-position: 200% 0; } }
-@keyframes lift-in { from { opacity: .12; translate: 0 64px; scale: .95; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes lift-in { from { translate: 0 28px; } to { translate: 0 0; } }
 @keyframes brush { from { scale: 0 1; } to { scale: 1 1; } }
 @keyframes settle { from { scale: 1.14; } to { scale: 1; } }
 @keyframes bloom { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
 @keyframes sink { to { translate: 0 14vh; } }
-@keyframes leave { to { opacity: .15; translate: 0 -8vh; } }
 @keyframes net-drift { to { translate: 0 -22%; } }
