@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Work archive · Vaibhav Lalwani</title>
-  <meta name="description" content="Everything Vaibhav Lalwani has shipped: production LLM systems, autonomous agents, retrieval and full-stack apps, with live demos or reproducible repositories." />
+  <meta name="description" content="All projects by Vaibhav Lalwani: LLM applications, agents, retrieval and full-stack apps, with live demos or public repositories." />
   <meta name="author" content="Vaibhav Lalwani" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Work archive · Vaibhav Lalwani" />
-  <meta property="og:description" content="Everything Vaibhav Lalwani has shipped: production LLM systems, autonomous agents, retrieval and full-stack apps, with live demos or reproducible repositories." />
+  <meta property="og:description" content="All projects by Vaibhav Lalwani: LLM applications, agents, retrieval and full-stack apps, with live demos or public repositories." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,6 +22,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
 
   <script type="application/ld+json">
@@ -35,6 +36,7 @@
   </script>
 </head>
 <body>
+  <canvas class="net-page" data-net="page" data-density=".35" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -46,9 +48,9 @@
       </linearGradient>
       <symbol id="i-logo" viewBox="0 0 64 64">
         <rect width="64" height="64" rx="15" fill="url(#vl-tile)" />
-        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#ff6a1a" stroke-opacity=".6" stroke-width="2.5" />
+        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#0b0b0b" stroke-width="2.5" />
         <path d="M7 18h9l5.5 19L27 18h9L26 46h-9z" fill="#f7f7f5" />
-        <path d="M40 18h9v19h8v9H40z" fill="#ff6a1a" />
+        <path d="M40 18h9v19h8v9H40z" fill="#8a8a8a" />
       </symbol>
       <symbol id="i-github" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -83,9 +85,8 @@
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
-      <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#i-logo" /></svg>
-      <span class="brand-text">Vaibhav&nbsp;Lalwani</span>
-      <span class="brand-index">/ SYSTEMS·26</span>
+      <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
+      <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
@@ -115,26 +116,26 @@
 
     <section class="section wrap" aria-labelledby="archive-heading">
       <div class="section-head">
-        <h1 class="section-title" id="archive-heading">Everything <span class="em">shipped</span>.</h1>
-        <p class="section-lede">39 builds, newest first: production systems, hackathon entries and open source. 9 have a full case study; the rest link to the strongest available demo, release or repository.</p>
+        <h1 class="section-title" id="archive-heading">All <span class="em">projects</span></h1>
+        <p class="section-lede">40 projects, newest first. 9 projects have a case study. The others link to a demo, release or repository.</p>
       </div>
 
       <div class="cat-tools" id="cat-tools" role="search" hidden>
-        <label class="cat-search"><span class="sr-only">Search the 39 projects</span><input id="cat-q" type="search" placeholder="Search 39 projects" autocomplete="off" spellcheck="false" /></label>
+        <label class="cat-search"><span class="sr-only">Search the 40 projects</span><input id="cat-q" type="search" placeholder="Search 40 projects" autocomplete="off" spellcheck="false" /></label>
         <div class="cat-chips" role="group" aria-label="Filter projects by type">
-          <button type="button" class="chip" data-f="all" aria-pressed="true">All <i>39</i></button>
+          <button type="button" class="chip" data-f="all" aria-pressed="true">All <i>40</i></button>
           <button type="button" class="chip" data-f="wins" aria-pressed="false">Awarded <i>5</i></button>
-          <button type="button" class="chip" data-f="voice" aria-pressed="false">Voice <i>1</i></button>
+          <button type="button" class="chip" data-f="voice" aria-pressed="false">Voice <i>2</i></button>
           <button type="button" class="chip" data-f="agents" aria-pressed="false">Agents <i>19</i></button>
           <button type="button" class="chip" data-f="memory" aria-pressed="false">Memory <i>9</i></button>
           <button type="button" class="chip" data-f="tools" aria-pressed="false">Dev tools <i>10</i></button>
-          <button type="button" class="chip" data-f="apps" aria-pressed="false">Apps <i>13</i></button>
+          <button type="button" class="chip" data-f="apps" aria-pressed="false">Apps <i>14</i></button>
         </div>
         <p class="cat-status" id="cat-status" role="status" aria-live="polite"></p>
       </div>
-      <p class="cat-empty" id="cat-empty" hidden>Nothing matches that. <button type="button" class="chip" id="cat-reset">Show all projects</button></p>
+      <p class="cat-empty" id="cat-empty" hidden>No project matches your search. <button type="button" class="chip" id="cat-reset">Show all projects</button></p>
       <div class="catalog" aria-label="Project catalogue">
-                <article class="cat-card reveal cat-lead" data-groups="wins agents" data-search="yuzu agent commerce judges pick the market where agents hire agents give yuzu a goal and a budget agents discover sellers bid prove capability negotiate contract execute verify and settle with ed25519 signed receipts recording what happened and which permissions were used sharedos 2026 judges pick 446 vitest tests">
+        <article class="cat-card reveal cat-lead" data-groups="wins agents" data-search="yuzu agent commerce judges pick a market where ai agents hire other agents agents bid for a task agree a contract do the task verify it and pay ed25519 signed receipts record each action and permission it won judges pick at sharedos 2026 and has 446 vitest tests ">
           <div class="cat-media" data-clip="/clips/yuzu.mp4">
             <img src="/clips/yuzu.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
@@ -145,57 +146,75 @@
           <div class="cat-body">
             <p class="cat-tag">Agent commerce · Judges' Pick</p>
             <h2 class="cat-name"><a href="https://yuzu-market.vercel.app/" target="_blank" rel="noopener">Yuzu<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">The market where agents hire agents. Give Yuzu a goal and a budget: agents discover sellers, bid, prove capability, negotiate, contract, execute, verify and settle, with Ed25519-signed receipts recording what happened and which permissions were used. SharedOS 2026 Judges' Pick, 446 Vitest tests.</p>
+            <p class="cat-desc">A market where AI agents hire other agents. Agents bid for a task, agree a contract, do the task, verify it and pay. Ed25519-signed receipts record each action and permission. It won Judges' Pick at SharedOS 2026 and has 446 Vitest tests.</p>
             <p class="cat-links">
               <a href="https://yuzu-market.vercel.app/" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/yuzu" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents" data-search="koda research agent agentware an autonomous research and study agent cited answers under a fixed token budget 17 mcp tools a 9 9 trap pack and 240 240 tests with obsidian memory a compiled wiki a kill switch and a hash chained audit agentware 2026 research and study track">
+        <article class="cat-card reveal" data-groups="voice apps" data-search="blue moon windows voice agent rust a voice agent for windows it types your words and does your tasks with on device speech and your own ai models it uses rust and has a one line installer ">
+          <div class="cat-media" data-clip="/clips/blue-moon.mp4">
+            <img src="/clips/blue-moon.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
+            <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
+            <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
+            <a class="cat-media-link" href="https://windfall-nine.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+            <span class="cat-num">02</span>
+          </div>
+          <div class="cat-body">
+            <p class="cat-tag">Windows voice agent · Rust</p>
+            <h2 class="cat-name"><a href="https://windfall-nine.vercel.app/" target="_blank" rel="noopener">Blue Moon<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
+            <p class="cat-desc">A voice agent for Windows. It types your words and does your tasks with on-device speech and your own AI models. It uses Rust and has a one-line installer.</p>
+            <p class="cat-links">
+              <a href="https://windfall-nine.vercel.app/" target="_blank" rel="noopener">Live</a>
+            <a href="https://github.com/vaibhav4046/bluemoon" target="_blank" rel="noopener">Source</a>
+            </p>
+          </div>
+        </article>
+        <article class="cat-card reveal" data-groups="agents" data-search="koda research agent agentware a research and study agent it cites its answers and keeps to a fixed token budget it has 17 mcp tools 240 240 tests and a 9 9 trap pack it uses obsidian memory a wiki a kill switch and a hash chained audit log agentware 2026 research and study track ">
           <div class="cat-media">
             <img src="/img/cards/koda.svg" alt="" width="900" height="563" loading="lazy" decoding="async" />
             <a class="cat-media-link" href="https://youtu.be/BdnPPS0LXpU" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">02</span>
+            <span class="cat-num">03</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Research agent · Agentware</p>
             <h2 class="cat-name"><a href="https://youtu.be/BdnPPS0LXpU" target="_blank" rel="noopener">Koda<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">An autonomous research and study agent. Cited answers under a fixed token budget, 17 MCP tools, a 9/9 trap pack and 240/240 tests, with Obsidian memory, a compiled wiki, a kill switch and a hash-chained audit. Agentware 2026, Research and Study track.</p>
+            <p class="cat-desc">A research and study agent. It cites its answers and keeps to a fixed token budget. It has 17 MCP tools, 240/240 tests and a 9/9 trap pack. It uses Obsidian memory, a wiki, a kill switch and a hash-chained audit log. Agentware 2026, Research and Study track.</p>
             <p class="cat-links">
               <a href="https://youtu.be/BdnPPS0LXpU" target="_blank" rel="noopener">Watch demo</a>
             <a href="https://github.com/vaibhav4046/koda" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="apps" data-search="sounds right ai literacy game be the ai for six minutes then catch it a pixel art ai literacy game for ages 11 16 built as a hackathon product in november 2026">
+        <article class="cat-card reveal" data-groups="apps" data-search="sounds right ai literacy game a pixel art game about ai literacy for ages 11 16 you act as the ai for six minutes then you try to catch it i built it for a hackathon in november 2026 ">
           <div class="cat-media">
             <img src="/img/cards/sounds-right.svg" alt="" width="900" height="563" loading="lazy" decoding="async" />
             <a class="cat-media-link" href="https://sounds-right-pip.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">03</span>
+            <span class="cat-num">04</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">AI literacy · Game</p>
             <h2 class="cat-name"><a href="https://sounds-right-pip.vercel.app/" target="_blank" rel="noopener">sounds-right<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Be the AI for six minutes. Then catch it. A pixel-art AI literacy game for ages 11-16, built as a hackathon product in November 2026.</p>
+            <p class="cat-desc">A pixel-art game about AI literacy for ages 11-16. You act as the AI for six minutes, then you try to catch it. I built it for a hackathon in November 2026.</p>
             <p class="cat-links">
               <a href="https://sounds-right-pip.vercel.app/" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/sounds-right" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-<article class="cat-card reveal" data-groups="voice apps" data-search="stay voice ai assemblyai a voice companion for adults with adhd one small first step a wait through every pause and a message the moment a focus block ends even with the app closed submitted to assemblyai voice hackathon week ">
+        <article class="cat-card reveal" data-groups="wins voice apps" data-search="stay voice ai winner a voice app for adults with adhd it gives one small first step waits through pauses and sends a message when a focus block ends it was one of 9 project winners at assemblyai s hack into speech from 112 submissions ">
           <div class="cat-media" data-clip="/clips/stay.mp4">
             <img src="/clips/stay.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/stay" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">04</span>
+            <span class="cat-num">05</span>
           </div>
           <div class="cat-body">
-            <p class="cat-tag">Voice AI · AssemblyAI</p>
+            <p class="cat-tag">Voice AI · Winner</p>
             <h2 class="cat-name"><a href="/work/stay">Stay<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A voice companion for adults with ADHD. One small first step, a wait through every pause, and a message the moment a focus block ends, even with the app closed. Submitted to AssemblyAI Voice Hackathon Week.</p>
+            <p class="cat-desc">A voice app for adults with ADHD. It gives one small first step, waits through pauses and sends a message when a focus block ends. It was one of 9 project winners at AssemblyAI's Hack into Speech, from 112 submissions.</p>
             <p class="cat-links">
               <a href="/work/stay">Case study</a>
             <a href="https://stay-two-swart.vercel.app" target="_blank" rel="noopener">Live</a>
@@ -203,71 +222,71 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents apps" data-search="avanti assistant groq a proactive ai assistant on next js and groq agent orchestration hybrid retrieval a semantic cache guardrailed text to sql evals and a daily brief on a schedule ">
+        <article class="cat-card reveal" data-groups="agents apps" data-search="avanti assistant groq an ai assistant on next js and groq that acts before you ask it uses agent orchestration hybrid retrieval a semantic cache guarded text to sql evals and a scheduled daily brief ">
           <div class="cat-media" data-clip="/clips/avanti.mp4">
             <img src="/clips/avanti.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://avanti-ebon.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">05</span>
+            <span class="cat-num">06</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Assistant · Groq</p>
             <h2 class="cat-name"><a href="https://avanti-ebon.vercel.app" target="_blank" rel="noopener">Avanti<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A proactive AI assistant on Next.js and Groq: agent orchestration, hybrid retrieval, a semantic cache, guardrailed text-to-SQL, evals and a daily brief on a schedule.</p>
+            <p class="cat-desc">An AI assistant on Next.js and Groq that acts before you ask. It uses agent orchestration, hybrid retrieval, a semantic cache, guarded text-to-SQL, evals and a scheduled daily brief.</p>
             <p class="cat-links">
               <a href="https://avanti-ebon.vercel.app" target="_blank" rel="noopener">Live</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="memory" data-search="last light retrieval hackathon a browser local passage finder for remembered stories it returns exact quotes and source spans not answers and keeps nothing durable ai assisted hackathon prototype ">
+        <article class="cat-card reveal" data-groups="memory" data-search="last light retrieval hackathon a tool that finds story passages that you remember it runs in the browser and returns exact quotes and sources not answers it saves nothing it is an ai assisted hackathon prototype ">
           <div class="cat-media" data-clip="/clips/last-light.mp4">
             <img src="/clips/last-light.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://last-light-eight.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">06</span>
+            <span class="cat-num">07</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Retrieval · Hackathon</p>
             <h2 class="cat-name"><a href="https://last-light-eight.vercel.app" target="_blank" rel="noopener">Last Light<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A browser-local passage finder for remembered stories. It returns exact quotes and source spans, not answers, and keeps nothing durable. AI-assisted hackathon prototype.</p>
+            <p class="cat-desc">A tool that finds story passages that you remember. It runs in the browser and returns exact quotes and sources, not answers. It saves nothing. It is an AI-assisted hackathon prototype.</p>
             <p class="cat-links">
               <a href="https://last-light-eight.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/last-light" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents tools" data-search="still agents gitlab duo supervised closed loop continuity for gitlab duo agent platform repairs when a journey breaks a plain route keeps people going and an agent s fix is trusted only once gitlab s own records back it ">
+        <article class="cat-card reveal" data-groups="agents tools" data-search="still agents gitlab duo a supervised repair loop for gitlab duo agent platform if a user journey breaks users get a plain fallback route the system trusts an agent fix only after gitlab records confirm it ">
           <div class="cat-media" data-clip="/clips/still.mp4">
             <img src="/clips/still.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://still-continuity.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">07</span>
+            <span class="cat-num">08</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Agents · GitLab Duo</p>
             <h2 class="cat-name"><a href="https://still-continuity.vercel.app" target="_blank" rel="noopener">STILL<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Supervised closed-loop continuity for GitLab Duo Agent Platform repairs. When a journey breaks, a plain route keeps people going, and an agent's fix is trusted only once GitLab's own records back it.</p>
+            <p class="cat-desc">A supervised repair loop for GitLab Duo Agent Platform. If a user journey breaks, users get a plain fallback route. The system trusts an agent fix only after GitLab records confirm it.</p>
             <p class="cat-links">
               <a href="https://still-continuity.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/still" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="wins agents" data-search="leverage agents buildathon an intelligence resource manager your best model keeps the plan an auction hires cheaper models per task a checkpoint survives every worker failure and the repository s own tests decide what counts rocketride scu buildathon entry ">
+        <article class="cat-card reveal" data-groups="wins agents" data-search="leverage agents winner a resource manager for ai models your best model keeps the plan and an auction gives each task to a cheaper model checkpoints survive worker failures repository tests verify the work it won the rocketride scu buildathon ">
           <div class="cat-media" data-clip="/clips/leverage.mp4">
             <img src="/clips/leverage.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/leverage" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">08</span>
+            <span class="cat-num">09</span>
           </div>
           <div class="cat-body">
-            <p class="cat-tag">Agents · Buildathon</p>
+            <p class="cat-tag">Agents · Winner</p>
             <h2 class="cat-name"><a href="/work/leverage">Leverage<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">An intelligence resource manager. Your best model keeps the plan, an auction hires cheaper models per task, a checkpoint survives every worker failure, and the repository's own tests decide what counts. RocketRide × SCU Buildathon entry.</p>
+            <p class="cat-desc">A resource manager for AI models. Your best model keeps the plan, and an auction gives each task to a cheaper model. Checkpoints survive worker failures. Repository tests verify the work. It won the RocketRide × SCU Buildathon.</p>
             <p class="cat-links">
               <a href="/work/leverage">Case study</a>
             <a href="https://useleverage.vercel.app" target="_blank" rel="noopener">Live</a>
@@ -275,72 +294,72 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents" data-search="cherry agents webmcp the user owned apprenticeship memory mission and verification layer for ai agents skills a person can inspect receipts a person can verify webmcp challenge 2026 entry ">
+        <article class="cat-card reveal" data-groups="agents" data-search="cherry agents webmcp a layer for ai agents that keeps skills memory tasks and verification under user control you can inspect the skills and verify the receipts it was a webmcp challenge 2026 entry ">
           <div class="cat-media" data-clip="/clips/cherry.mp4">
             <img src="/clips/cherry.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://cherry-wine.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">09</span>
+            <span class="cat-num">10</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Agents · WebMCP</p>
             <h2 class="cat-name"><a href="https://cherry-wine.vercel.app" target="_blank" rel="noopener">Cherry<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">The user-owned apprenticeship, memory, mission and verification layer for AI agents: skills a person can inspect, receipts a person can verify. WebMCP Challenge 2026 entry.</p>
+            <p class="cat-desc">A layer for AI agents that keeps skills, memory, tasks and verification under user control. You can inspect the skills and verify the receipts. It was a WebMCP Challenge 2026 entry.</p>
             <p class="cat-links">
               <a href="https://cherry-wine.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/cherry" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="memory apps" data-search="atkin documents buildathon the document decision desk screening evidence extraction with quote verification and clean exports for anyone facing a stack of documents and a deadline rocketride scu buildathon entry ">
+        <article class="cat-card reveal" data-groups="memory apps" data-search="atkin documents buildathon a tool for document review it screens documents extracts evidence verifies quotes and exports clean results it was a rocketride scu buildathon entry ">
           <div class="cat-media" data-clip="/clips/atkin.mp4">
             <img src="/clips/atkin.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://atkin-app.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">10</span>
+            <span class="cat-num">11</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Documents · Buildathon</p>
             <h2 class="cat-name"><a href="https://atkin-app.vercel.app" target="_blank" rel="noopener">Atkin<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">The document decision desk. Screening, evidence extraction with quote verification and clean exports for anyone facing a stack of documents and a deadline. RocketRide × SCU Buildathon entry.</p>
+            <p class="cat-desc">A tool for document review. It screens documents, extracts evidence, verifies quotes and exports clean results. It was a RocketRide × SCU Buildathon entry.</p>
             <p class="cat-links">
               <a href="https://atkin-app.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/atkin" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="tools" data-search="xact evals release gate prove the fix turns one bad ai response into a regression test that never fails twice a complaint to regression release gate for ai agents built on rocketride ">
+        <article class="cat-card reveal" data-groups="tools" data-search="xact evals release gate a release gate for ai agents on rocketride it turns one bad ai response into a regression test so the same error cannot return ">
           <div class="cat-media" data-clip="/clips/xact.mp4">
             <img src="/clips/xact.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://vaibhav4046.github.io/xact/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">11</span>
+            <span class="cat-num">12</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Evals · Release gate</p>
             <h2 class="cat-name"><a href="https://vaibhav4046.github.io/xact/" target="_blank" rel="noopener">XACT<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Prove the fix. Turns one bad AI response into a regression test that never fails twice: a complaint-to-regression release gate for AI agents, built on RocketRide.</p>
+            <p class="cat-desc">A release gate for AI agents on RocketRide. It turns one bad AI response into a regression test, so the same error cannot return.</p>
             <p class="cat-links">
               <a href="https://vaibhav4046.github.io/xact/" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/xact" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="memory agents" data-search="lacuna agent memory hydradb temporal provenance first memory for ai agents on hydradb what is true now what changed which sources disagree and where the evidence is over web cli api and seven read only mcp tools hack hydra 2026 track 3 ">
+        <article class="cat-card reveal" data-groups="memory agents" data-search="lacuna agent memory hydradb memory for ai agents on hydradb it shows what is true now what changed which sources disagree and where the evidence is it has a web app cli api and seven read only mcp tools hack hydra 2026 track 3 ">
           <div class="cat-media" data-clip="/clips/lacuna.mp4">
             <img src="/clips/lacuna.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/lacuna" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">12</span>
+            <span class="cat-num">13</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Agent memory · HydraDB</p>
             <h2 class="cat-name"><a href="/work/lacuna">Lacuna<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Temporal, provenance-first memory for AI agents on HydraDB. What is true now, what changed, which sources disagree and where the evidence is, over web, CLI, API and seven read-only MCP tools. Hack Hydra 2026, Track 3.</p>
+            <p class="cat-desc">Memory for AI agents on HydraDB. It shows what is true now, what changed, which sources disagree and where the evidence is. It has a web app, CLI, API and seven read-only MCP tools. Hack Hydra 2026, Track 3.</p>
             <p class="cat-links">
               <a href="/work/lacuna">Case study</a>
             <a href="https://lacuna-five.vercel.app" target="_blank" rel="noopener">Live</a>
@@ -348,18 +367,18 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="wins memory" data-search="queueproof retrieval winner evidence backed cross source retrieval ask one question across your tools and every claim in the answer opens back to the record it came from hydradb connectors hackathon winner ">
+        <article class="cat-card reveal" data-groups="wins memory" data-search="queueproof retrieval winner ask one question across your work tools each claim in the answer links to its source record it won the hydradb connectors hackathon ">
           <div class="cat-media" data-clip="/clips/queueproof.mp4">
             <img src="/clips/queueproof.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/queueproof" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">13</span>
+            <span class="cat-num">14</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Retrieval · Winner</p>
             <h2 class="cat-name"><a href="/work/queueproof">QueueProof<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Evidence-backed cross-source retrieval. Ask one question across your tools and every claim in the answer opens back to the record it came from. HydraDB × Connectors Hackathon winner.</p>
+            <p class="cat-desc">Ask one question across your work tools. Each claim in the answer links to its source record. It won the HydraDB × Connectors Hackathon.</p>
             <p class="cat-links">
               <a href="/work/queueproof">Case study</a>
             <a href="https://queueproof.vercel.app" target="_blank" rel="noopener">Live</a>
@@ -367,108 +386,108 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="tools agents" data-search="skillister developer tools agents find route and install agent skills across any agent cli one index of about 1 200 skills serving five hosts with an audit that says what a skill actually does ">
+        <article class="cat-card reveal" data-groups="tools agents" data-search="skillister developer tools agents a tool that finds routes and installs agent skills for any agent cli one index of about 1 200 skills serves five hosts an audit shows what each skill does ">
           <div class="cat-media" data-clip="/clips/skillister.mp4">
             <img src="/clips/skillister.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://skillister.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">14</span>
+            <span class="cat-num">15</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Developer tools · Agents</p>
             <h2 class="cat-name"><a href="https://skillister.vercel.app" target="_blank" rel="noopener">skillister<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Find, route and install agent skills across any agent CLI. One index of about 1,200 skills serving five hosts, with an audit that says what a skill actually does.</p>
+            <p class="cat-desc">A tool that finds, routes and installs agent skills for any agent CLI. One index of about 1,200 skills serves five hosts. An audit shows what each skill does.</p>
             <p class="cat-links">
               <a href="https://skillister.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/skillister" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="apps" data-search="finaltab fintech onchain receipt to verified on chain settlement groq vision reads the receipt a deterministic money engine splits it and an eip 3009 batch settlement is executed and chain verified on base sepolia ">
+        <article class="cat-card reveal" data-groups="apps" data-search="finaltab fintech onchain it turns a receipt into a verified on chain payment groq vision reads the receipt fixed rules split the money and an eip 3009 batch settles on base sepolia ">
           <div class="cat-media" data-clip="/clips/finaltab.mp4">
             <img src="/clips/finaltab.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://finaltab.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">15</span>
+            <span class="cat-num">16</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Fintech · Onchain</p>
             <h2 class="cat-name"><a href="https://finaltab.vercel.app" target="_blank" rel="noopener">FinalTab<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Receipt to verified on-chain settlement. Groq vision reads the receipt, a deterministic money engine splits it, and an EIP-3009 batch settlement is executed and chain-verified on Base Sepolia.</p>
+            <p class="cat-desc">It turns a receipt into a verified on-chain payment. Groq vision reads the receipt, fixed rules split the money, and an EIP-3009 batch settles on Base Sepolia.</p>
             <p class="cat-links">
               <a href="https://finaltab.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/finaltab" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="tools" data-search="bhashafix i18n verification open source localisation release engine real browser evidence bounded repair and identical test verification across web cli mcp and ci ">
+        <article class="cat-card reveal" data-groups="tools" data-search="bhashafix i18n verification an open source tool for software translation releases it records real browser evidence repairs errors within limits and runs the same tests again it works with web cli mcp and ci ">
           <div class="cat-media" data-clip="/clips/bhashafix.mp4">
             <img src="/clips/bhashafix.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://bhashafix.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">16</span>
+            <span class="cat-num">17</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">i18n · Verification</p>
             <h2 class="cat-name"><a href="https://bhashafix.vercel.app" target="_blank" rel="noopener">BhashaFix<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Open-source localisation release engine: real browser evidence, bounded repair and identical-test verification across web, CLI, MCP and CI.</p>
+            <p class="cat-desc">An open-source tool for software translation releases. It records real browser evidence, repairs errors within limits and runs the same tests again. It works with web, CLI, MCP and CI.</p>
             <p class="cat-links">
               <a href="https://bhashafix.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/bhashafix" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents tools" data-search="firebreak data sre agent a data incident sre agent on datahub finds the blast radius of a bad dataset drafts the fix and keeps the receipts for the review ">
+        <article class="cat-card reveal" data-groups="agents tools" data-search="firebreak data sre agent an agent on datahub for data incidents it finds what a bad dataset affects drafts a fix and saves records for review ">
           <div class="cat-media" data-clip="/clips/firebreak.mp4">
             <img src="/clips/firebreak.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://datahub-firebreak.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">17</span>
+            <span class="cat-num">18</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Data · SRE agent</p>
             <h2 class="cat-name"><a href="https://datahub-firebreak.vercel.app" target="_blank" rel="noopener">Firebreak<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A data-incident SRE agent on DataHub. Finds the blast radius of a bad dataset, drafts the fix and keeps the receipts for the review.</p>
+            <p class="cat-desc">An agent on DataHub for data incidents. It finds what a bad dataset affects, drafts a fix and saves records for review.</p>
             <p class="cat-links">
               <a href="https://datahub-firebreak.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/firebreak" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents" data-search="veritas integrity agents an integrity agent for agent outputs sha 256 digests and ed25519 attestations anyone can verify nanda hackathon entry ">
+        <article class="cat-card reveal" data-groups="agents" data-search="veritas integrity agents an agent that checks the integrity of agent outputs anyone can verify its sha 256 digests and ed25519 attestations it was a nanda hackathon entry ">
           <div class="cat-media" data-clip="/clips/veritas.mp4">
             <img src="/clips/veritas.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://veritas-attest.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">18</span>
+            <span class="cat-num">19</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Integrity · Agents</p>
             <h2 class="cat-name"><a href="https://veritas-attest.vercel.app" target="_blank" rel="noopener">Veritas<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">An integrity agent for agent outputs: SHA-256 digests and Ed25519 attestations anyone can verify. NANDA hackathon entry.</p>
+            <p class="cat-desc">An agent that checks the integrity of agent outputs. Anyone can verify its SHA-256 digests and Ed25519 attestations. It was a NANDA hackathon entry.</p>
             <p class="cat-links">
               <a href="https://veritas-attest.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/veritas" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="wins agents" data-search="hydrasentry agent security winner a memory integrity firewall for ai agents catches a poisoned memory before the agent acts and seals a signed certificate hydradb build blitz winner ">
+        <article class="cat-card reveal" data-groups="wins agents" data-search="hydrasentry agent security winner a memory integrity firewall for ai agents it catches a poisoned memory before the agent acts and makes a signed certificate it won the hydradb build blitz ">
           <div class="cat-media" data-clip="/clips/hydrasentry.mp4">
             <img src="/clips/hydrasentry.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/hydrasentry" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">19</span>
+            <span class="cat-num">20</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Agent security · Winner</p>
             <h2 class="cat-name"><a href="/work/hydrasentry">HydraSentry<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A memory-integrity firewall for AI agents. Catches a poisoned memory before the agent acts and seals a signed certificate. HydraDB Build Blitz winner.</p>
+            <p class="cat-desc">A memory-integrity firewall for AI agents. It catches a poisoned memory before the agent acts and makes a signed certificate. It won the HydraDB Build Blitz.</p>
             <p class="cat-links">
               <a href="/work/hydrasentry">Case study</a>
             <a href="https://hydrasentry.vercel.app" target="_blank" rel="noopener">Live</a>
@@ -476,18 +495,18 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="apps" data-search="kodro simulation msc an offline robot design and simulation studio build a robot program it and watch it work in a live 3d world all local with no cloud ">
+        <article class="cat-card reveal" data-groups="apps" data-search="kodro simulation msc an offline studio for robot design and simulation you build a robot program it and watch it move in a 3d world it does not need the cloud ">
           <div class="cat-media" data-clip="/clips/kodro.mp4">
             <img src="/clips/kodro.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/kodro" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">20</span>
+            <span class="cat-num">21</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Simulation · MSc</p>
             <h2 class="cat-name"><a href="/work/kodro">Kodro<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">An offline robot design and simulation studio. Build a robot, program it, and watch it work in a live 3D world, all local with no cloud.</p>
+            <p class="cat-desc">An offline studio for robot design and simulation. You build a robot, program it and watch it move in a 3D world. It does not need the cloud.</p>
             <p class="cat-links">
               <a href="/work/kodro">Case study</a>
             <a href="https://vaibhav4046.github.io/kodro/" target="_blank" rel="noopener">Live</a>
@@ -495,36 +514,36 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="memory apps" data-search="own wiki local first ai a desktop second brain powered by a local llm rag chat over your own files a 3d knowledge galaxy and a multi agent research swarm zero cloud ">
+        <article class="cat-card reveal" data-groups="memory apps" data-search="own wiki local first ai a desktop knowledge app with a local llm it has rag chat on your files a 3d knowledge map and a multi agent research group it does not use the cloud ">
           <div class="cat-media" data-clip="/clips/own-wiki.mp4">
             <img src="/clips/own-wiki.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://github.com/vaibhav4046/mnemosyne/releases/latest" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">21</span>
+            <span class="cat-num">22</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Local-first AI</p>
             <h2 class="cat-name"><a href="https://github.com/vaibhav4046/mnemosyne/releases/latest" target="_blank" rel="noopener">Own Wiki<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A desktop second brain powered by a local LLM. RAG chat over your own files, a 3D knowledge galaxy, and a multi-agent research swarm, zero cloud.</p>
+            <p class="cat-desc">A desktop knowledge app with a local LLM. It has RAG chat on your files, a 3D knowledge map and a multi-agent research group. It does not use the cloud.</p>
             <p class="cat-links">
               <a href="https://github.com/vaibhav4046/mnemosyne/releases/latest" target="_blank" rel="noopener">Download</a>
             <a href="https://github.com/vaibhav4046/mnemosyne" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents apps" data-search="drip multi agent commerce an ai sneaker stylist multi agent styling that reasons about fit and taste with live stockx resale prices and buy links per shoe ">
+        <article class="cat-card reveal" data-groups="agents apps" data-search="drip multi agent commerce an ai sneaker stylist with several agents the agents consider fit and style each shoe has a live stockx resale price and a link to buy it ">
           <div class="cat-media" data-clip="/clips/drip.mp4">
             <img src="/clips/drip.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/drip" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">22</span>
+            <span class="cat-num">23</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Multi-agent · Commerce</p>
             <h2 class="cat-name"><a href="/work/drip">DRIP<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">An AI sneaker stylist. Multi-agent styling that reasons about fit and taste, with live StockX resale prices and buy links per shoe.</p>
+            <p class="cat-desc">An AI sneaker stylist with several agents. The agents consider fit and style. Each shoe has a live StockX resale price and a link to buy it.</p>
             <p class="cat-links">
               <a href="/work/drip">Case study</a>
             <a href="https://drip-two-rho.vercel.app" target="_blank" rel="noopener">Live</a>
@@ -532,193 +551,193 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="memory agents" data-search="continuity memory agent a self evolving memory agent on hydradb remembers across sessions supersedes itself on contradiction and warns you when recalled context changes the safe answer ">
+        <article class="cat-card reveal" data-groups="memory agents" data-search="continuity memory agent a memory agent on hydradb it remembers between sessions and replaces facts that conflict it warns you when a recalled fact changes the safe answer ">
           <div class="cat-media" data-clip="/clips/continuity.mp4">
             <img src="/clips/continuity.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://continuity-six.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">23</span>
+            <span class="cat-num">24</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Memory agent</p>
             <h2 class="cat-name"><a href="https://continuity-six.vercel.app" target="_blank" rel="noopener">Continuity<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A self-evolving memory agent on HydraDB. Remembers across sessions, supersedes itself on contradiction, and warns you when recalled context changes the safe answer.</p>
+            <p class="cat-desc">A memory agent on HydraDB. It remembers between sessions and replaces facts that conflict. It warns you when a recalled fact changes the safe answer.</p>
             <p class="cat-links">
               <a href="https://continuity-six.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/continuity" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="tools" data-search="keystone code review graph governed change review on the gitlab orbit code knowledge graph deterministic blast radius precedent at the moment of decision and a tamper evident audit ledger gitlab transcend hackathon entry ">
+        <article class="cat-card reveal" data-groups="tools" data-search="keystone code review graph a code review tool on the gitlab orbit knowledge graph it shows what a change affects and past decisions and keeps a tamper evident audit log it was a gitlab transcend hackathon entry ">
           <div class="cat-media" data-clip="/clips/keystone.mp4">
             <img src="/clips/keystone.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://vaibhav4046.github.io/keystone/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">24</span>
+            <span class="cat-num">25</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Code review · Graph</p>
             <h2 class="cat-name"><a href="https://vaibhav4046.github.io/keystone/" target="_blank" rel="noopener">Keystone<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Governed change review on the GitLab Orbit code knowledge graph: deterministic blast radius, precedent at the moment of decision and a tamper-evident audit ledger. GitLab Transcend Hackathon entry.</p>
+            <p class="cat-desc">A code review tool on the GitLab Orbit knowledge graph. It shows what a change affects and past decisions, and keeps a tamper-evident audit log. It was a GitLab Transcend Hackathon entry.</p>
             <p class="cat-links">
               <a href="https://vaibhav4046.github.io/keystone/" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/keystone" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents" data-search="pitchcraft agents trust and safety an agent that flags ticket resale scams gemini and google adk grounded in mongodb atlas vector search and the mongodb mcp server google cloud rapid agent hackathon mongodb track ">
+        <article class="cat-card reveal" data-groups="agents" data-search="pitchcraft agents trust and safety an agent that flags scams in ticket resale it uses gemini google adk mongodb atlas vector search and the mongodb mcp server google cloud rapid agent hackathon mongodb track ">
           <div class="cat-media" data-clip="/clips/pitchcraft.mp4">
             <img src="/clips/pitchcraft.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://frontend-nu-ochre.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">25</span>
+            <span class="cat-num">26</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Agents · Trust and safety</p>
             <h2 class="cat-name"><a href="https://frontend-nu-ochre.vercel.app" target="_blank" rel="noopener">PitchCraft<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">An agent that flags ticket-resale scams. Gemini and Google ADK grounded in MongoDB Atlas Vector Search and the MongoDB MCP server. Google Cloud Rapid Agent Hackathon, MongoDB track.</p>
+            <p class="cat-desc">An agent that flags scams in ticket resale. It uses Gemini, Google ADK, MongoDB Atlas Vector Search and the MongoDB MCP server. Google Cloud Rapid Agent Hackathon, MongoDB track.</p>
             <p class="cat-links">
               <a href="https://frontend-nu-ochre.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/PitchCraft-Agent" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents" data-search="recallops cortex agents sre a recall containment command center a live openfda recall scoped across bigquery into a blast radius with drafted actions behind an audit chain ">
+        <article class="cat-card reveal" data-groups="agents" data-search="recallops cortex agents sre a dashboard for product recalls it reads a live openfda recall finds the affected records in bigquery and drafts actions with an audit chain ">
           <div class="cat-media" data-clip="/clips/recallops-cortex.mp4">
             <img src="/clips/recallops-cortex.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://github.com/vaibhav4046/RecallOps" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">26</span>
+            <span class="cat-num">27</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Agents · SRE</p>
             <h2 class="cat-name"><a href="https://github.com/vaibhav4046/RecallOps" target="_blank" rel="noopener">RecallOps Cortex<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A recall-containment command center. A live openFDA recall scoped across BigQuery into a blast radius, with drafted actions behind an audit chain.</p>
+            <p class="cat-desc">A dashboard for product recalls. It reads a live openFDA recall, finds the affected records in BigQuery and drafts actions with an audit chain.</p>
             <p class="cat-links">
               <a href="https://github.com/vaibhav4046/RecallOps" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents" data-search="civictas multi agent civic a multi agent civic decision copilot gemini and groq providers with a mock mode so the demo runs offline usaii global ai hackathon 2026 entry ">
+        <article class="cat-card reveal" data-groups="agents" data-search="civictas multi agent civic a multi agent assistant for civic decisions it uses gemini and groq a mock mode runs the demo offline it was a usaii global ai hackathon 2026 entry ">
           <div class="cat-media" data-clip="/clips/civictas.mp4">
             <img src="/clips/civictas.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://civictas.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">27</span>
+            <span class="cat-num">28</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Multi-agent · Civic</p>
             <h2 class="cat-name"><a href="https://civictas.vercel.app" target="_blank" rel="noopener">CIVICTAS<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A multi-agent civic decision copilot. Gemini and Groq providers with a mock mode so the demo runs offline. USAII Global AI Hackathon 2026 entry.</p>
+            <p class="cat-desc">A multi-agent assistant for civic decisions. It uses Gemini and Groq. A mock mode runs the demo offline. It was a USAII Global AI Hackathon 2026 entry.</p>
             <p class="cat-links">
               <a href="https://civictas.vercel.app" target="_blank" rel="noopener">Live</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents tools" data-search="praxon agents platform open source ai agent platform a multi llm router over free providers mcp native local first deployable on vercel and supabase ">
+        <article class="cat-card reveal" data-groups="agents tools" data-search="praxon agents platform an open source ai agent platform it routes requests between free llm providers supports mcp and runs local first you can deploy it on vercel and supabase ">
           <div class="cat-media" data-clip="/clips/praxon.mp4">
             <img src="/clips/praxon.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://praxon-hazel.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">28</span>
+            <span class="cat-num">29</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Agents · Platform</p>
             <h2 class="cat-name"><a href="https://praxon-hazel.vercel.app" target="_blank" rel="noopener">Praxon<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Open-source AI agent platform: a multi-LLM router over free providers, MCP-native, local-first, deployable on Vercel and Supabase.</p>
+            <p class="cat-desc">An open-source AI agent platform. It routes requests between free LLM providers, supports MCP and runs local-first. You can deploy it on Vercel and Supabase.</p>
             <p class="cat-links">
               <a href="https://praxon-hazel.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/praxon" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="apps" data-search="satonic sales chatbot open source ai lead generation chatbot a free alternative to apollo ">
+        <article class="cat-card reveal" data-groups="apps" data-search="satonic sales chatbot an open source ai chatbot that finds sales leads it is a free alternative to apollo ">
           <div class="cat-media" data-clip="/clips/satonic.mp4">
             <img src="/clips/satonic.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://github.com/vaibhav4046/satonic" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">29</span>
+            <span class="cat-num">30</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Sales · Chatbot</p>
             <h2 class="cat-name"><a href="https://github.com/vaibhav4046/satonic" target="_blank" rel="noopener">Satonic<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Open-source AI lead-generation chatbot, a free alternative to Apollo.</p>
+            <p class="cat-desc">An open-source AI chatbot that finds sales leads. It is a free alternative to Apollo.</p>
             <p class="cat-links">
               <a href="https://github.com/vaibhav4046/satonic" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="memory" data-search="recallos memory productivity an ai memory and execution system for the things you keep saving and never use stop saving start building ">
+        <article class="cat-card reveal" data-groups="memory" data-search="recallos memory productivity an ai memory app for saved items that you never use it helps you to act on them ">
           <div class="cat-media" data-clip="/clips/recallos.mp4">
             <img src="/clips/recallos.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://recallos-nine.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">30</span>
+            <span class="cat-num">31</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Memory · Productivity</p>
             <h2 class="cat-name"><a href="https://recallos-nine.vercel.app" target="_blank" rel="noopener">RecallOS<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">An AI memory and execution system for the things you keep saving and never use. Stop saving, start building.</p>
+            <p class="cat-desc">An AI memory app for saved items that you never use. It helps you to act on them.</p>
             <p class="cat-links">
               <a href="https://recallos-nine.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/recallos" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents tools" data-search="releaserail content mcp an ai content engine with an mcp surface 27 tools resume tokens and 138 tests ai content engine hacks entry ">
+        <article class="cat-card reveal" data-groups="agents tools" data-search="releaserail content mcp an ai content tool with mcp support it has 27 tools resume tokens and 138 tests it was an ai content engine hacks entry ">
           <div class="cat-media" data-clip="/clips/releaserail.mp4">
             <img src="/clips/releaserail.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://releaserail.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">31</span>
+            <span class="cat-num">32</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Content · MCP</p>
             <h2 class="cat-name"><a href="https://releaserail.vercel.app" target="_blank" rel="noopener">ReleaseRail<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">An AI content engine with an MCP surface: 27 tools, resume tokens and 138 tests. AI Content Engine Hacks entry.</p>
+            <p class="cat-desc">An AI content tool with MCP support. It has 27 tools, resume tokens and 138 tests. It was an AI Content Engine Hacks entry.</p>
             <p class="cat-links">
               <a href="https://releaserail.vercel.app" target="_blank" rel="noopener">Live</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="tools" data-search="glassbox dashboard llm ops a live dashboard of ai conversations built as a working product for a full stack exercise simulated data by default or bring your own groq or openrouter key ">
+        <article class="cat-card reveal" data-groups="tools" data-search="glassbox dashboard llm ops a dashboard that shows ai conversations i built it for a full stack exercise it uses simulated data or your groq or openrouter key ">
           <div class="cat-media" data-clip="/clips/glassbox.mp4">
             <img src="/clips/glassbox.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://glassbox-gules.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">32</span>
+            <span class="cat-num">33</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Dashboard · LLM ops</p>
             <h2 class="cat-name"><a href="https://glassbox-gules.vercel.app" target="_blank" rel="noopener">GLASSBOX<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A live dashboard of AI conversations, built as a working product for a full-stack exercise. Simulated data by default, or bring your own Groq or OpenRouter key.</p>
+            <p class="cat-desc">A dashboard that shows AI conversations. I built it for a full-stack exercise. It uses simulated data or your Groq or OpenRouter key.</p>
             <p class="cat-links">
               <a href="https://glassbox-gules.vercel.app" target="_blank" rel="noopener">Live</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="wins memory" data-search="qyntra retrieval runner-up a personal knowledge os ingest your files explore them as a 3d galaxy and ask questions answered from your own material wikithon 26 runner-up ">
+        <article class="cat-card reveal" data-groups="memory" data-search="qyntra retrieval finalist a personal knowledge app you add files view them in a 3d galaxy and ask questions about them it was a finalist in wikithon 26 ">
           <div class="cat-media" data-clip="/clips/qyntra.mp4">
             <img src="/clips/qyntra.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/qyntra" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">33</span>
+            <span class="cat-num">34</span>
           </div>
           <div class="cat-body">
-            <p class="cat-tag">Retrieval · Runner-up</p>
+            <p class="cat-tag">Retrieval · Finalist</p>
             <h2 class="cat-name"><a href="/work/qyntra">Qyntra<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A personal knowledge OS. Ingest your files, explore them as a 3D galaxy, and ask questions answered from your own material. Wikithon '26 runner-up.</p>
+            <p class="cat-desc">A personal knowledge app. You add files, view them in a 3D galaxy and ask questions about them. It was a finalist in Wikithon '26.</p>
             <p class="cat-links">
               <a href="/work/qyntra">Case study</a>
             <a href="https://qyntra-app.vercel.app" target="_blank" rel="noopener">Live</a>
@@ -726,18 +745,18 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="agents" data-search="delos multi agent os a browser os where agents flow under pressure an xterm agent fleet on isolated hydradb tenants coordinated so agents don t collide under load ">
+        <article class="cat-card reveal" data-groups="agents" data-search="delos multi agent os a browser operating system for many agents each agent has a terminal and an isolated hydradb tenant so agents do not collide under load ">
           <div class="cat-media" data-clip="/clips/delos.mp4">
             <img src="/clips/delos.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="/work/delos" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">34</span>
+            <span class="cat-num">35</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Multi-agent · OS</p>
             <h2 class="cat-name"><a href="/work/delos">DelOS<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A browser-OS where agents flow under pressure. An xterm agent fleet on isolated HydraDB tenants, coordinated so agents don't collide under load.</p>
+            <p class="cat-desc">A browser operating system for many agents. Each agent has a terminal and an isolated HydraDB tenant, so agents do not collide under load.</p>
             <p class="cat-links">
               <a href="/work/delos">Case study</a>
             <a href="https://delrio.vercel.app" target="_blank" rel="noopener">Live</a>
@@ -745,89 +764,89 @@
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="apps" data-search="cogniloop ai edtech a socratic study system grades free form answers against a rubric and tracks concept mastery sub second on groq llama 3 3 70b ">
+        <article class="cat-card reveal" data-groups="apps" data-search="cogniloop ai edtech a study app that grades free text answers against a rubric and tracks each concept groq llama 3 3 70b replies in less than one second ">
           <div class="cat-media" data-clip="/clips/cogniloop.mp4">
             <img src="/clips/cogniloop.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://cogniloop-vaibhav4046s-projects.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">35</span>
+            <span class="cat-num">36</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">AI · EdTech</p>
             <h2 class="cat-name"><a href="https://cogniloop-vaibhav4046s-projects.vercel.app" target="_blank" rel="noopener">Cogniloop<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A Socratic study system. Grades free-form answers against a rubric and tracks concept mastery, sub-second on Groq Llama 3.3 70B.</p>
+            <p class="cat-desc">A study app that grades free-text answers against a rubric and tracks each concept. Groq Llama 3.3 70B replies in less than one second.</p>
             <p class="cat-links">
               <a href="https://cogniloop-vaibhav4046s-projects.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/cogniloop" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="memory apps" data-search="medreviewai medical ai rag a grounded medical paper analyzer searches 13 academic sources extracts pico fields and keeps generated claims tied to verbatim source evidence ">
+        <article class="cat-card reveal" data-groups="memory apps" data-search="medreviewai medical ai rag a tool that analyses medical papers it searches 13 academic sources extracts pico fields and links each claim to the source text ">
           <div class="cat-media" data-clip="/clips/medreviewai.mp4">
             <img src="/clips/medreviewai.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://medai-deploy.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">36</span>
+            <span class="cat-num">37</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Medical AI · RAG</p>
             <h2 class="cat-name"><a href="https://medai-deploy.vercel.app" target="_blank" rel="noopener">MedReviewAI<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A grounded medical paper analyzer. Searches 13 academic sources, extracts PICO fields, and keeps generated claims tied to verbatim source evidence.</p>
+            <p class="cat-desc">A tool that analyses medical papers. It searches 13 academic sources, extracts PICO fields and links each claim to the source text.</p>
             <p class="cat-links">
               <a href="https://medai-deploy.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/MedReviewAI" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="apps" data-search="scholarai research extension a chrome extension that turns research papers into interactive ai sessions with summaries extracted claims and q a over the paper ">
+        <article class="cat-card reveal" data-groups="apps" data-search="scholarai research extension a chrome extension for research papers it makes summaries extracts claims and answers questions about the paper ">
           <div class="cat-media" data-clip="/clips/scholarai.mp4">
             <img src="/clips/scholarai.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://github.com/vaibhav4046/Scholar.AI-Chrome-Extension" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">37</span>
+            <span class="cat-num">38</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Research · Extension</p>
             <h2 class="cat-name"><a href="https://github.com/vaibhav4046/Scholar.AI-Chrome-Extension" target="_blank" rel="noopener">ScholarAI<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A Chrome extension that turns research papers into interactive AI sessions with summaries, extracted claims, and Q&A over the paper.</p>
+            <p class="cat-desc">A Chrome extension for research papers. It makes summaries, extracts claims and answers questions about the paper.</p>
             <p class="cat-links">
               <a href="https://github.com/vaibhav4046/Scholar.AI-Chrome-Extension" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="tools" data-search="mcp marketplace mcp registry a searchable registry of model context protocol servers with one line install snippets for claude desktop cursor and claude code synced daily ">
+        <article class="cat-card reveal" data-groups="tools" data-search="mcp marketplace mcp registry a searchable list of model context protocol servers each server has a one line install command for claude desktop cursor and claude code the list syncs daily ">
           <div class="cat-media" data-clip="/clips/mcp-marketplace.mp4">
             <img src="/clips/mcp-marketplace.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://mcp-hub-registry.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">38</span>
+            <span class="cat-num">39</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">MCP · Registry</p>
             <h2 class="cat-name"><a href="https://mcp-hub-registry.vercel.app" target="_blank" rel="noopener">MCP Marketplace<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">A searchable registry of Model Context Protocol servers with one-line install snippets for Claude Desktop, Cursor and Claude Code, synced daily.</p>
+            <p class="cat-desc">A searchable list of Model Context Protocol servers. Each server has a one-line install command for Claude Desktop, Cursor and Claude Code. The list syncs daily.</p>
             <p class="cat-links">
               <a href="https://mcp-hub-registry.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/mcp-marketplace" target="_blank" rel="noopener">Source</a>
             </p>
           </div>
         </article>
-        <article class="cat-card reveal" data-groups="apps" data-search="the film theory vault web just for fun search any movie and the page regenerates in a cinematic style auto themed to the film s colours with ai written fan theories behind a spoiler gate ">
+        <article class="cat-card reveal" data-groups="apps" data-search="the film theory vault web just for fun a movie search site each result page uses the colours of the film ai writes fan theories that stay hidden until you open them ">
           <div class="cat-media" data-clip="/clips/the-film-theory-vault.mp4">
             <img src="/clips/the-film-theory-vault.webp" alt="" width="1280" height="800" loading="lazy" decoding="async" />
             <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1280" height="800"></video>
             <span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>
             <a class="cat-media-link" href="https://film-theory-vault.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
-            <span class="cat-num">39</span>
+            <span class="cat-num">40</span>
           </div>
           <div class="cat-body">
             <p class="cat-tag">Web · Just for fun</p>
             <h2 class="cat-name"><a href="https://film-theory-vault.vercel.app" target="_blank" rel="noopener">The Film Theory Vault<span class="cat-go" aria-hidden="true">&#8599;</span></a></h2>
-            <p class="cat-desc">Search any movie and the page regenerates in a cinematic style, auto-themed to the film's colours, with AI-written fan theories behind a spoiler gate.</p>
+            <p class="cat-desc">A movie search site. Each result page uses the colours of the film. AI writes fan theories that stay hidden until you open them.</p>
             <p class="cat-links">
               <a href="https://film-theory-vault.vercel.app" target="_blank" rel="noopener">Live</a>
             <a href="https://github.com/vaibhav4046/film-theory-vault" target="_blank" rel="noopener">Source</a>
@@ -837,38 +856,152 @@
       </div>
 
       <section class="fresh" id="fresh" aria-labelledby="fresh-heading">
-        <h2 class="fresh-title" id="fresh-heading">On GitHub, not written up yet</h2>
-        <p class="fresh-note">27 more public repositories, pulled from GitHub automatically and listed by most recent push. Descriptions are the repositories' own.</p>
+        <h2 class="fresh-title" id="fresh-heading">More GitHub repositories</h2>
+        <p class="fresh-note">34 more public repositories from GitHub, newest push first. Each repository supplies its own description.</p>
         <ol class="live-list">
           <li class="live-row">
-            <time class="live-date" datetime="2026-11-27">27 Nov</time>
+            <time class="live-date" datetime="2026-12-22">22 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/c-worksheet" target="_blank" rel="noopener">c-worksheet</a></h3>
+            <p class="live-desc">One-page C worksheet: selection and iteration</p>
+            <p class="live-meta"><span>HTML</span><a href="https://github.com/vaibhav4046/c-worksheet" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-21">21 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/claimscope" target="_blank" rel="noopener">claimscope</a></h3>
+            <p class="live-desc">Investigation harness for UK motor insurance claims: real STATS19, sanctions and statute data, simulated claims book, LightGBM scorer, verified agent harness.</p>
+            <p class="live-meta"><span>TypeScript</span><a href="https://github.com/vaibhav4046/claimscope" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-15">15 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/provenant" target="_blank" rel="noopener">provenant</a></h3>
+            <p class="live-desc">Zero-key evidence checks and human sign-off for AI answers, on HydraDB and SelfGraph</p>
+            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/provenant" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-13">13 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/campaign-budget-agent" target="_blank" rel="noopener">campaign-budget-agent</a></h3>
+            <p class="live-desc">LLM + deterministic-core agent that allocates ad budgets, with an independent evaluator, validator and autopilot gate</p>
+            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/campaign-budget-agent" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-11">11 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/takt" target="_blank" rel="noopener">takt</a></h3>
+            <p class="live-desc">Takt (/dev/takt0): Deterministic zero-allocation INT8 AI inference &amp; OS-enforced runtime action-guardrail resource manager for QNX OS 8.0</p>
+            <p class="live-meta"><span>TypeScript</span><a href="https://github.com/vaibhav4046/takt" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-07">7 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/ledgerline" target="_blank" rel="noopener">ledgerline</a></h3>
+            <p class="live-desc">Java 21 + Spring Boot double-entry payments ledger: idempotent transfers, Stripe test-mode webhooks, transactional outbox, Testcontainers concurrency tests, k6 load test</p>
+            <p class="live-meta"><span>Java</span><a href="https://github.com/vaibhav4046/ledgerline" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-06">6 Dec</time>
+            <h3 class="live-name"><a href="https://slopgate-ten.vercel.app/" target="_blank" rel="noopener">slopgate</a></h3>
+            <p class="live-desc">Polira (formerly SlopGate): the accessibility harness for AI coding agents. An MCP server that checks agent-built pages against WCAG 2.2 AA, returns exact fixes, lets you hear the page the way a screen reader does, and…</p>
+            <p class="live-meta"><span>HTML</span><a href="https://slopgate-ten.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/slopgate" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://castle-remembers.vercel.app/" target="_blank" rel="noopener">castle-remembers</a></h3>
+            <p class="live-desc">The Castle That Remembers: an explorable hand-painted 3D castle where keepsakes hold your memories. Manycore/Aholo Global AI Hackathon 2026.</p>
+            <p class="live-meta"><span>JavaScript</span><a href="https://castle-remembers.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/castle-remembers" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/counterfactual" target="_blank" rel="noopener">counterfactual</a></h3>
+            <p class="live-desc">Backstop: deterministic agent recovery benchmark with offline policy-fault rehearsals</p>
+            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/counterfactual" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/grounding-reranker" target="_blank" rel="noopener">grounding-reranker</a></h3>
+            <p class="live-desc">PyTorch cross-encoder that checks whether a cited passage supports a claim (VitaminC, 0.908 acc / ECE 0.019 on 55k test pairs)</p>
+            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/grounding-reranker" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/humpty-dumpty" target="_blank" rel="noopener">humpty-dumpty</a></h3>
+            <p class="live-desc">Self-hosted, open-source hiring network: an AI agent for candidates (Humpty) and one for employers (Dumpty). Intros only with the candidate's consent. MCP server, one Node process + SQLite. MIT.</p>
+            <p class="live-meta"><span>TypeScript</span><a href="https://github.com/vaibhav4046/humpty-dumpty" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/mcp-gatekeeper" target="_blank" rel="noopener">mcp-gatekeeper</a></h3>
+            <p class="live-desc">Deterministic, model-free MCP safety proxy for PostgreSQL: AST policy, optimistic concurrency, circuit breakers with compensation, savepoint rollback, hash-chained audit traces.</p>
+            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/mcp-gatekeeper" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/nyc-rideshare-spark" target="_blank" rel="noopener">nyc-rideshare-spark</a></h3>
+            <p class="live-desc">Scala + Spark 3.5 batch pipeline over 115M NYC rideshare trips: data-quality gate, incremental partitioned Parquet, measured join and pruning optimisations</p>
+            <p class="live-meta"><span>Scala</span><a href="https://github.com/vaibhav4046/nyc-rideshare-spark" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
             <h3 class="live-name"><a href="https://github.com/vaibhav4046/onq-even-g2" target="_blank" rel="noopener">onq-even-g2</a></h3>
             <p class="live-desc">OnQ, Proactive AI Copilot for Even Realities G2 Smart Glasses &amp; R1 Ring (Default-NO Ring Confirmation, 4-bit Pixel Avatar, Dual-Track Telegram &amp; Local Computer Bridge)</p>
             <p class="live-meta"><span>TypeScript</span><a href="https://github.com/vaibhav4046/onq-even-g2" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://pocketpack-one.vercel.app/" target="_blank" rel="noopener">pocketpack</a></h3>
+            <p class="live-desc">Any article becomes an offline, accessible study pack: one small HTML file with chunked reading, read-aloud, dyslexia-friendly mode, glossary and quiz. Built for AccessED Hacks.</p>
+            <p class="live-meta"><span>HTML</span><a href="https://pocketpack-one.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/pocketpack" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://scamscreen-sigma.vercel.app/" target="_blank" rel="noopener">scamscreen</a></h3>
+            <p class="live-desc">Paste a suspicious text, email or DM - get plain-English red flags and what to do next. 100% on-device analysis, no account, no tracking. Built for SafeSpace Hacks.</p>
+            <p class="live-meta"><span>JavaScript</span><a href="https://scamscreen-sigma.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/scamscreen" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://shipcheck-eta.vercel.app/" target="_blank" rel="noopener">shipcheck</a></h3>
+            <p class="live-desc">Paste a URL, say what should work. Shipcheck verifies it with Kane CLI, reads the failure, and loops until green. Kane CLI Online Hackathon entry.</p>
+            <p class="live-meta"><span>JavaScript</span><a href="https://shipcheck-eta.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/shipcheck" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/sourced-clocked" target="_blank" rel="noopener">sourced-clocked</a></h3>
+            <p class="live-desc">Sourced: check any answer against the documents it should have come from. Clocked Build Challenge entry using Verify (grounding), Rerank and Compare.</p>
+            <p class="live-meta"><span>TypeScript</span><a href="https://github.com/vaibhav4046/sourced-clocked" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/taubench-reliability" target="_blank" rel="noopener">taubench-reliability</a></h3>
+            <p class="live-desc">Reliability (pass^k) study on tau2-bench retail with a local 4B model: prompt rules help on held-out tasks, a same-model write verifier hurts</p>
+            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/taubench-reliability" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-05">5 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/ts-transformer-ablations" target="_blank" rel="noopener">ts-transformer-ablations</a></h3>
+            <p class="live-desc">Do transformers beat linear models for time-series forecasting? A controlled PyTorch ablation study on ETT (5 seeds, Diebold-Mariano tests).</p>
+            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/ts-transformer-ablations" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-03">3 Dec</time>
+            <h3 class="live-name"><a href="https://github.com/vaibhav4046/mouldergeist" target="_blank" rel="noopener">mouldergeist</a></h3>
+            <p class="live-desc">Mouldergeist: estimate mould risk from public weather and building data. Kiroween 2026, Frankenstein.</p>
+            <p class="live-meta"><span>TypeScript</span><a href="https://github.com/vaibhav4046/mouldergeist" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-12-02">2 Dec</time>
+            <h3 class="live-name"><a href="https://mimir-site-dusky.vercel.app/" target="_blank" rel="noopener">mimir</a></h3>
+            <p class="live-desc">Describe your workflow once. Mimir runs it. Local-first agent workspace with free local models.</p>
+            <p class="live-meta"><span>JavaScript</span><a href="https://mimir-site-dusky.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/mimir" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
+          </li>
+          <li class="live-row">
+            <time class="live-date" datetime="2026-11-29">29 Nov</time>
+            <h3 class="live-name"><a href="https://clearbill-three.vercel.app/" target="_blank" rel="noopener">clearbill</a></h3>
+            <p class="live-desc">Zero-PII local-first US Hospital Charity Care (IRS 501(r)) &amp; CMS 2026 Price-Transparency Bill Audit PWA</p>
+            <p class="live-meta"><span>TypeScript</span><a href="https://clearbill-three.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/clearbill" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
           </li>
           <li class="live-row">
             <time class="live-date" datetime="2026-11-24">24 Nov</time>
             <h3 class="live-name"><a href="https://hardstop-omega.vercel.app/" target="_blank" rel="noopener">hardstop</a></h3>
             <p class="live-desc">HARDSTOP: a spending firewall for AI agents. One Fe policy kernel, enforced on-chain and simulated natively.</p>
             <p class="live-meta"><span>TypeScript</span><a href="https://hardstop-omega.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/hardstop" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-24">24 Nov</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/mcp-gatekeeper" target="_blank" rel="noopener">mcp-gatekeeper</a></h3>
-            <p class="live-desc">Deterministic, model-free MCP safety proxy for PostgreSQL: AST policy, optimistic concurrency, circuit breakers with compensation, savepoint rollback, hash-chained audit traces.</p>
-            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/mcp-gatekeeper" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-23">23 Nov</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/ts-transformer-ablations" target="_blank" rel="noopener">ts-transformer-ablations</a></h3>
-            <p class="live-desc">Do transformers beat linear models for time-series forecasting? A controlled PyTorch ablation study on ETT (5 seeds, Diebold-Mariano tests).</p>
-            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/ts-transformer-ablations" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-22">22 Nov</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/grounding-reranker" target="_blank" rel="noopener">grounding-reranker</a></h3>
-            <p class="live-desc">PyTorch cross-encoder that checks whether a cited passage supports a claim (VitaminC, 0.908 acc / ECE 0.019 on 55k test pairs)</p>
-            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/grounding-reranker" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
           </li>
           <li class="live-row">
             <time class="live-date" datetime="2026-11-22">22 Nov</time>
@@ -881,30 +1014,6 @@
             <h3 class="live-name"><a href="https://github.com/vaibhav4046/langchain-lacuna" target="_blank" rel="noopener">langchain-lacuna</a></h3>
             <p class="live-desc">LangChain retriever with provenance and an abstaining LangGraph agent for Lacuna agent memory</p>
             <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/langchain-lacuna" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-22">22 Nov</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/ledgerline" target="_blank" rel="noopener">ledgerline</a></h3>
-            <p class="live-desc">Java 21 + Spring Boot double-entry payments ledger: idempotent transfers, Stripe test-mode webhooks, transactional outbox, Testcontainers concurrency tests, k6 load test</p>
-            <p class="live-meta"><span>Java</span><a href="https://github.com/vaibhav4046/ledgerline" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-22">22 Nov</time>
-            <h3 class="live-name"><a href="https://mimir-site-dusky.vercel.app/" target="_blank" rel="noopener">mimir</a></h3>
-            <p class="live-desc">Describe your workflow once. Mimir runs it. Local-first agent workspace with free local models.</p>
-            <p class="live-meta"><span>JavaScript</span><a href="https://mimir-site-dusky.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/mimir" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-22">22 Nov</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/nyc-rideshare-spark" target="_blank" rel="noopener">nyc-rideshare-spark</a></h3>
-            <p class="live-desc">Scala + Spark 3.5 batch pipeline over 115M NYC rideshare trips: data-quality gate, incremental partitioned Parquet, measured join and pruning optimisations</p>
-            <p class="live-meta"><span>Scala</span><a href="https://github.com/vaibhav4046/nyc-rideshare-spark" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-22">22 Nov</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/taubench-reliability" target="_blank" rel="noopener">taubench-reliability</a></h3>
-            <p class="live-desc">Reliability (pass^k) study on tau2-bench retail with a local 4B model: prompt rules help on held-out tasks, a same-model write verifier hurts</p>
-            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/taubench-reliability" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
           </li>
           <li class="live-row">
             <time class="live-date" datetime="2026-11-21">21 Nov</time>
@@ -925,40 +1034,10 @@
             <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/Scoping_Review_RAG_Pipeline" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
           </li>
           <li class="live-row">
-            <time class="live-date" datetime="2026-11-17">17 Nov</time>
-            <h3 class="live-name"><a href="https://castle-remembers.vercel.app/" target="_blank" rel="noopener">castle-remembers</a></h3>
-            <p class="live-desc">The Castle That Remembers: an explorable hand-painted 3D castle where keepsakes hold your memories. Manycore/Aholo Global AI Hackathon 2026.</p>
-            <p class="live-meta"><span>JavaScript</span><a href="https://castle-remembers.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/castle-remembers" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-15">15 Nov</time>
-            <h3 class="live-name"><a href="https://pocketpack-one.vercel.app/" target="_blank" rel="noopener">pocketpack</a></h3>
-            <p class="live-desc">Any article becomes an offline, accessible study pack: one small HTML file with chunked reading, read-aloud, dyslexia-friendly mode, glossary and quiz. Built for AccessED Hacks.</p>
-            <p class="live-meta"><span>HTML</span><a href="https://pocketpack-one.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/pocketpack" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-15">15 Nov</time>
-            <h3 class="live-name"><a href="https://scamscreen-sigma.vercel.app/" target="_blank" rel="noopener">scamscreen</a></h3>
-            <p class="live-desc">Paste a suspicious text, email or DM - get plain-English red flags and what to do next. 100% on-device analysis, no account, no tracking. Built for SafeSpace Hacks.</p>
-            <p class="live-meta"><span>JavaScript</span><a href="https://scamscreen-sigma.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/scamscreen" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-14">14 Nov</time>
-            <h3 class="live-name"><a href="https://shipcheck-eta.vercel.app/" target="_blank" rel="noopener">shipcheck</a></h3>
-            <p class="live-desc">Paste a URL, say what should work. Shipcheck verifies it with Kane CLI, reads the failure, and loops until green. Kane CLI Online Hackathon entry.</p>
-            <p class="live-meta"><span>JavaScript</span><a href="https://shipcheck-eta.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/shipcheck" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
             <time class="live-date" datetime="2026-11-12">12 Nov</time>
             <h3 class="live-name"><a href="https://oweleaf.vercel.app/" target="_blank" rel="noopener">oweleaf</a></h3>
             <p class="live-desc">The invoice chaser that knows when not to chase. Reads overdue PayPal invoices, remembers client promises, prepares a follow-up only when one breaks. You approve every send. MCP tools for Claude and ChatGPT. Sandbox…</p>
             <p class="live-meta"><span>JavaScript</span><a href="https://oweleaf.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/oweleaf" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-11-10">10 Nov</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/sourced-clocked" target="_blank" rel="noopener">sourced-clocked</a></h3>
-            <p class="live-desc">Sourced: check any answer against the documents it should have come from. Clocked Build Challenge entry using Verify (grounding), Rerank and Compare.</p>
-            <p class="live-meta"><span>TypeScript</span><a href="https://github.com/vaibhav4046/sourced-clocked" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
           </li>
           <li class="live-row">
             <time class="live-date" datetime="2026-11-09">9 Nov</time>
@@ -973,34 +1052,16 @@
             <p class="live-meta"><span>Shell</span><a href="https://github.com/vaibhav4046/ricursive-openroad" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
           </li>
           <li class="live-row">
-            <time class="live-date" datetime="2026-10-20">20 Oct</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/counterfactual" target="_blank" rel="noopener">counterfactual</a></h3>
-            <p class="live-desc">Backstop: deterministic agent recovery benchmark with offline policy-fault rehearsals</p>
-            <p class="live-meta"><span>Python</span><a href="https://github.com/vaibhav4046/counterfactual" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
             <time class="live-date" datetime="2026-10-06">6 Oct</time>
             <h3 class="live-name"><a href="https://github.com/vaibhav4046/dolphin-tank" target="_blank" rel="noopener">dolphin-tank</a></h3>
             <p class="live-desc">Dolphin Tank: a five-seat BAND factory that rejects its own work until the evidence holds. WeAreDevelopers x BAND Dark Factory, Pocketful track.</p>
             <p class="live-meta"><span>Go</span><a href="https://github.com/vaibhav4046/dolphin-tank" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
           </li>
           <li class="live-row">
-            <time class="live-date" datetime="2026-09-30">30 Sep</time>
-            <h3 class="live-name"><a href="https://github.com/vaibhav4046/aloud" target="_blank" rel="noopener">aloud</a></h3>
-            <p class="live-desc">Aloud: learn by saying it. Drop your notes, play a voice-first learning run built on the AssemblyAI Voice Agent.</p>
-            <p class="live-meta"><span>TypeScript</span><a href="https://github.com/vaibhav4046/aloud" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
             <time class="live-date" datetime="2026-09-29">29 Sep</time>
             <h3 class="live-name"><a href="https://github.com/vaibhav4046/dogfood-2026" target="_blank" rel="noopener">dogfood-2026</a></h3>
             <p class="live-desc">Self-hosted hackathon and judging platform. One command to start, works offline, official acceptance checker 7/7.</p>
             <p class="live-meta"><span>JavaScript</span><a href="https://github.com/vaibhav4046/dogfood-2026" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
-          </li>
-          <li class="live-row">
-            <time class="live-date" datetime="2026-09-01">1 Sep</time>
-            <h3 class="live-name"><a href="https://atkin-ochre.vercel.app/" target="_blank" rel="noopener">atkin-academic-screening</a></h3>
-            <p class="live-desc">Atkin reads the pile so you can decide. Screening, evidence extraction and clean exports for anyone facing a stack of documents and a deadline.</p>
-            <p class="live-meta"><span>TypeScript</span><a href="https://atkin-ochre.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">&#8599;</span></a><a href="https://github.com/vaibhav4046/atkin-academic-screening" target="_blank" rel="noopener">Source <span aria-hidden="true">&#8599;</span></a></p>
           </li>
         </ol>
       </section>
@@ -1021,11 +1082,11 @@
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
           <a href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn</a>
         </nav>
-        <p class="foot-note">Open to work · Liverpool, UK · <span id="year">2026</span></p>
+        <p class="foot-note">Available full-time from February 2027 · Liverpool, UK · <span id="year">2026</span></p>
       </div>
     </div>
     <div class="foot-legal">
-      <p>Hand-built with plain HTML, CSS and JavaScript. No framework, no tracker.</p>
+      <p>This site uses plain HTML, CSS and JavaScript. It has no framework and no tracker.</p>
       <p>© <span id="year-2">2026</span> Vaibhav Lalwani</p>
     </div>
   </footer>
@@ -1035,5 +1096,6 @@
   </button>
 
   <script src="/script.js" defer></script>
+  <script src="/live.js" defer></script>
 </body>
 </html>

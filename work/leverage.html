@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leverage · Vaibhav Lalwani</title>
-  <meta name="description" content="The intelligence resource manager under the model you already pay for. Cheaper models do the work, a checkpoint survives every failure, and the repository's own tests decide what counts." />
+  <meta name="description" content="A resource manager for AI models. Cheaper models do the tasks, checkpoints survive failures, and repository tests verify the work." />
   <meta name="author" content="Vaibhav Lalwani" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work/leverage" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Leverage · case study" />
-  <meta property="og:description" content="The intelligence resource manager under the model you already pay for. Cheaper models do the work, a checkpoint survives every failure, and the repository's own tests decide what counts." />
+  <meta property="og:description" content="A resource manager for AI models. Cheaper models do the tasks, checkpoints survive failures, and repository tests verify the work." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work/leverage" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/img/leverage.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,6 +22,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
 
   <script type="application/ld+json">
@@ -37,6 +38,7 @@
   </script>
 </head>
 <body>
+  <canvas class="net-page" data-net="page" data-density=".35" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -48,9 +50,9 @@
       </linearGradient>
       <symbol id="i-logo" viewBox="0 0 64 64">
         <rect width="64" height="64" rx="15" fill="url(#vl-tile)" />
-        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#ff6a1a" stroke-opacity=".6" stroke-width="2.5" />
+        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#0b0b0b" stroke-width="2.5" />
         <path d="M7 18h9l5.5 19L27 18h9L26 46h-9z" fill="#f7f7f5" />
-        <path d="M40 18h9v19h8v9H40z" fill="#ff6a1a" />
+        <path d="M40 18h9v19h8v9H40z" fill="#8a8a8a" />
       </symbol>
       <symbol id="i-github" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -85,9 +87,8 @@
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
-      <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#i-logo" /></svg>
-      <span class="brand-text">Vaibhav&nbsp;Lalwani</span>
-      <span class="brand-index">/ SYSTEMS·26</span>
+      <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
+      <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
@@ -120,7 +121,7 @@
     <header class="detail-hero wrap">
       <p class="detail-kicker">RocketRide × SCU Buildathon · 2026</p>
       <h1 class="detail-title">Leverage</h1>
-      <p class="detail-sub">The intelligence resource manager under the model you already pay for. Cheaper models do the work, a checkpoint survives every failure, and the repository's own tests decide what counts.</p>
+      <p class="detail-sub">A resource manager for AI models. Cheaper models do the tasks, checkpoints survive failures, and repository tests verify the work.</p>
       <div class="detail-cta">
         <a class="btn btn-primary" href="https://useleverage.vercel.app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Live site →</span></a>
         <a class="btn" href="https://github.com/vaibhav4046/leverage" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>Source →</span></a>
@@ -129,7 +130,7 @@
       <figure class="detail-figure" data-clip="/clips/leverage.mp4" data-autoplay>
         <picture>
           <source srcset="/img/leverage.webp" type="image/webp" />
-          <img src="/img/leverage.png" alt="Leverage Mission Control: a five-task billing SaaS mission completed by five hired workers in 41.6 seconds, every task green, paid spend zero." width="1440" height="900" loading="eager" decoding="async" />
+          <img src="/img/leverage.png" alt="Leverage Mission Control. Five hired workers completed five billing SaaS tasks in 41.6 seconds. All tasks are green and paid spend is zero." width="1440" height="900" loading="eager" decoding="async" />
         </picture>
         <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1440" height="900"></video>
       </figure>
@@ -140,22 +141,22 @@
         <aside class="detail-aside">
         <dl class="meta-block"><dt>Role</dt><dd>Solo build</dd></dl>
         <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
-        <dl class="meta-block"><dt>Recognition</dt><dd>RocketRide × SCU Buildathon entry</dd></dl>
+        <dl class="meta-block"><dt>Recognition</dt><dd>RocketRide × SCU Buildathon, Winner</dd></dl>
         <dl class="meta-block"><dt>Stack</dt><dd>Next.js 16 · TypeScript · MCP · RocketRide pipelines</dd></dl>
         <dl class="meta-block"><dt>Status</dt><dd>Live, 97 tests green</dd></dl>
         </aside>
         <div class="prose">
         <h2>The <span class="em">problem</span></h2>
-        <p>Shipping with a frontier model in the loop means paying frontier prices for boilerplate, and losing the whole thread when a rate limit lands. The expensive model is asked to do everything, including the fortieth test, and when it fails mid-task the next attempt starts from zero.</p>
+        <p>A frontier model costs a lot for simple code. When it hits a rate limit, you lose the context. The next attempt starts from zero.</p>
         <h2>How it <span class="em">works</span></h2>
-        <p>Leverage sits under the model you already pay for and turns a repository plus a goal into a task graph, each task held to the tests that define it. An auction scores every model it can reach, local runtime, free routes or a subscription seat, on task fit, verified history and cost, then hires the winner for that one task.</p>
-        <p>When a worker hits a limit or fails a test, Leverage writes down what it understood, decisions, files touched, checks already passing, what is left, and hands that checkpoint to a replacement. Nothing counts until the suite is green. Every hire, handoff and proof is on the console, and the same control plane is exposed over MCP to Claude, Codex or Cursor.</p>
+        <p>Leverage turns a repository and a goal into a task graph. Tests define each task. An auction scores each available model on task fit, past results and cost. The winner does that one task.</p>
+        <p>When a worker fails, Leverage writes a checkpoint with decisions, changed files, passed checks and remaining work. A new worker continues from it. A task is complete only when the tests pass. Claude, Codex or Cursor can use Leverage over MCP.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
-          <li><b>Tests as the boss</b><span>A task is finished when the test runner says so, then the whole suite runs once more and a proof pack is written.</span></li>
-          <li><b>Per-task auction</b><span>Local, free and subscription models compete on fit, verified success and cost; a zero budget removes paid routes before the auction starts.</span></li>
-          <li><b>Cognitive handoff</b><span>A failed worker leaves a compact checkpoint, 76 to 91 percent smaller than its context, and the replacement resumes instead of restarting.</span></li>
-          <li><b>Receipts on screen</b><span>Five modules of a billing SaaS by five workers in 41.6 seconds, whole suite green, paid inference zero, all of it in the execution log.</span></li>
+          <li><b>Tests decide</b><span>A task is complete when the test runner passes. Then the full suite runs again and writes a proof pack.</span></li>
+          <li><b>Auction for each task</b><span>Local, free and subscription models compete on fit, past success and cost. A zero budget removes paid models.</span></li>
+          <li><b>Checkpoints</b><span>A checkpoint is 76 to 91 percent smaller than the worker context. The new worker continues and does not restart.</span></li>
+          <li><b>Execution log</b><span>Five workers built five billing SaaS modules in 41.6 seconds. All tests passed and paid inference was zero.</span></li>
         </ul>
         </div>
       </div>
@@ -186,11 +187,11 @@
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
           <a href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn</a>
         </nav>
-        <p class="foot-note">Open to work · Liverpool, UK · <span id="year">2026</span></p>
+        <p class="foot-note">Available full-time from February 2027 · Liverpool, UK · <span id="year">2026</span></p>
       </div>
     </div>
     <div class="foot-legal">
-      <p>Hand-built with plain HTML, CSS and JavaScript. No framework, no tracker.</p>
+      <p>This site uses plain HTML, CSS and JavaScript. It has no framework and no tracker.</p>
       <p>© <span id="year-2">2026</span> Vaibhav Lalwani</p>
     </div>
   </footer>
@@ -200,5 +201,6 @@
   </button>
 
   <script src="/script.js" defer></script>
+  <script src="/live.js" defer></script>
 </body>
 </html>

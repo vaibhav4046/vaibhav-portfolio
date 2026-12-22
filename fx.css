@@ -10,14 +10,14 @@
 #gargantua-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
 .hero-stage.has-gargantua #gargantua-canvas { opacity: 1; }
 .hero-stage.has-gargantua::before { display: none; }
-.hero-stage.has-gargantua { background: #030303; }
+.hero-stage.has-gargantua { background: #0b0b0b; }
 
 /* ===== Interlude: the wave rises with the scroll ===== */
 .interlude { position: relative; height: 260vh; margin-top: var(--section-y); border-top: 1px solid var(--rule); }
-.interlude-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #050505; }
+.interlude-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fbfbf9; }
 #wave-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* The swell runs bright behind the headline, so the copy gets its own ground. */
-.interlude-sticky::after { content: ""; position: absolute; inset: 38% 0 0 0; pointer-events: none; background: linear-gradient(to top, rgba(4,4,4,.92) 6%, rgba(4,4,4,.62) 42%, transparent); }
+.interlude-sticky::after { content: ""; position: absolute; inset: 38% 0 0 0; pointer-events: none; background: linear-gradient(to top, rgba(243,243,240,0.92) 6%, rgba(243,243,240,0.62) 42%, transparent); }
 .interlude-copy { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(3rem, 9vh, 7rem); display: grid; gap: .9rem; pointer-events: none; }
 .interlude-title { max-width: 14ch; margin: 0; font-size: clamp(2.6rem, 7vw, 7.2rem); font-weight: 780; line-height: .94; letter-spacing: -.06em; }
 .interlude-title span { display: block; opacity: 0; transform: translateY(44px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -27,7 +27,7 @@
 .interlude.is-live .interlude-lede { opacity: 1; transform: none; }
 .interlude-meter { position: absolute; z-index: 2; top: 1.3rem; right: var(--pad); display: flex; gap: .7rem; color: var(--faint); font: 650 .62rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 .interlude-meter b { min-width: 3.2ch; color: var(--accent); }
-.interlude-fallback { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(255,255,255,.08), transparent 60%), #050505; }
+.interlude-fallback { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(11,11,11,0.136), transparent 60%), #fbfbf9; }
 @media (max-width: 760px) { .interlude { height: 190vh; } }
 
 /* ===== Split-word title reveals ===== */
@@ -41,7 +41,7 @@
 .hero-stats dt { font-variant-numeric: tabular-nums; }
 
 /* ===== Cursor glow ===== */
-.cursor-glow { position: fixed; z-index: 1; top: 0; left: 0; width: 560px; height: 560px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255,106,26,.12), transparent 60%); transform: translate3d(calc(var(--mx, -2000px) - 280px), calc(var(--my, -2000px) - 280px), 0); mix-blend-mode: screen; opacity: 0; transition: opacity .8s ease; }
+.cursor-glow { position: fixed; z-index: 1; top: 0; left: 0; width: 560px; height: 560px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(11,11,11,0.072), transparent 60%); transform: translate3d(calc(var(--mx, -2000px) - 280px), calc(var(--my, -2000px) - 280px), 0); mix-blend-mode: screen; opacity: 0; transition: opacity .8s ease; }
 .cursor-glow.is-on { opacity: 1; }
 
 /* ===== Intro veil and page transitions ===== */

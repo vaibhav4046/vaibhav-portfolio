@@ -35,9 +35,9 @@ const SPRITE = `  <svg class="sprite" aria-hidden="true" focusable="false">
       </linearGradient>
       <symbol id="i-logo" viewBox="0 0 64 64">
         <rect width="64" height="64" rx="15" fill="url(#vl-tile)" />
-        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#ff6a1a" stroke-opacity=".6" stroke-width="2.5" />
+        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#0b0b0b" stroke-width="2.5" />
         <path d="M7 18h9l5.5 19L27 18h9L26 46h-9z" fill="#f7f7f5" />
-        <path d="M40 18h9v19h8v9H40z" fill="#ff6a1a" />
+        <path d="M40 18h9v19h8v9H40z" fill="#8a8a8a" />
       </symbol>
       <symbol id="i-github" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -84,7 +84,7 @@ function head(opts) {
   <title>${opts.title}</title>
   <meta name="description" content="${opts.desc}" />
   <meta name="author" content="Vaibhav Lalwani" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="${canonical}" />
 
   <meta property="og:type" content="website" />
@@ -99,18 +99,19 @@ function head(opts) {
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
 ${opts.extraLD ? "\n  " + opts.extraLD + "\n" : ""}</head>
 <body>
+  <canvas class="net-page" data-net="page" data-density=".35" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 ${SPRITE}
   <header class="topbar">
     <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
-      <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#i-logo" /></svg>
-      <span class="brand-text">Vaibhav&nbsp;Lalwani</span>
-      <span class="brand-index">/ SYSTEMS·26</span>
+      <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
+      <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
@@ -148,11 +149,11 @@ function foot() {
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
           <a href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn</a>
         </nav>
-        <p class="foot-note">Open to work · Liverpool, UK · <span id="year">${YEAR}</span></p>
+        <p class="foot-note">Available full-time from February 2027 · Liverpool, UK · <span id="year">${YEAR}</span></p>
       </div>
     </div>
     <div class="foot-legal">
-      <p>Hand-built with plain HTML, CSS and JavaScript. No framework, no tracker.</p>
+      <p>This site uses plain HTML, CSS and JavaScript. It has no framework and no tracker.</p>
       <p>© <span id="year-2">${YEAR}</span> Vaibhav Lalwani</p>
     </div>
   </footer>
@@ -162,6 +163,7 @@ function foot() {
   </button>
 
   <script src="/script.js" defer></script>
+  <script src="/live.js" defer></script>
 </body>
 </html>
 `;
@@ -183,199 +185,204 @@ function linkRow(links) {
 const ARCHIVE = [
   {
     num: "00", name: "Yuzu", tag: "Agent commerce · Judges' Pick",
-    desc: "The market where agents hire agents. Give Yuzu a goal and a budget: agents discover sellers, bid, prove capability, negotiate, contract, execute, verify and settle, with Ed25519-signed receipts recording what happened and which permissions were used. SharedOS 2026 Judges' Pick, 446 Vitest tests.",
+    desc: "A market where AI agents hire other agents. Agents bid for a task, agree a contract, do the task, verify it and pay. Ed25519-signed receipts record each action and permission. It won Judges' Pick at SharedOS 2026 and has 446 Vitest tests.",
     live: "https://yuzu-market.vercel.app/", source: "https://github.com/vaibhav4046/yuzu",
   },
   {
+    num: "00", name: "Blue Moon", tag: "Windows voice agent · Rust",
+    desc: "A voice agent for Windows. It types your words and does your tasks with on-device speech and your own AI models. It uses Rust and has a one-line installer.",
+    live: "https://windfall-nine.vercel.app/", source: "https://github.com/vaibhav4046/bluemoon",
+  },
+  {
     num: "00", name: "Koda", tag: "Research agent · Agentware",
-    desc: "An autonomous research and study agent. Cited answers under a fixed token budget, 17 MCP tools, a 9/9 trap pack and 240/240 tests, with Obsidian memory, a compiled wiki, a kill switch and a hash-chained audit. Agentware 2026, Research and Study track.",
+    desc: "A research and study agent. It cites its answers and keeps to a fixed token budget. It has 17 MCP tools, 240/240 tests and a 9/9 trap pack. It uses Obsidian memory, a wiki, a kill switch and a hash-chained audit log. Agentware 2026, Research and Study track.",
     live: "https://youtu.be/BdnPPS0LXpU", liveLabel: "Watch demo",
     source: "https://github.com/vaibhav4046/koda",
   },
   {
     num: "00", name: "sounds-right", tag: "AI literacy · Game",
-    desc: "Be the AI for six minutes. Then catch it. A pixel-art AI literacy game for ages 11-16, built as a hackathon product in November 2026.",
+    desc: "A pixel-art game about AI literacy for ages 11-16. You act as the AI for six minutes, then you try to catch it. I built it for a hackathon in November 2026.",
     live: "https://sounds-right-pip.vercel.app/", source: "https://github.com/vaibhav4046/sounds-right",
   },
   {
-    num: "00", name: "Stay", slug: "stay", tag: "Voice AI · AssemblyAI",
-    desc: "A voice companion for adults with ADHD. One small first step, a wait through every pause, and a message the moment a focus block ends, even with the app closed. Submitted to AssemblyAI Voice Hackathon Week.",
+    num: "00", name: "Stay", slug: "stay", tag: "Voice AI · Winner",
+    desc: "A voice app for adults with ADHD. It gives one small first step, waits through pauses and sends a message when a focus block ends. It was one of 9 project winners at AssemblyAI's Hack into Speech, from 112 submissions.",
     live: "https://stay-two-swart.vercel.app", source: "https://github.com/vaibhav4046/stay",
   },
   {
     num: "00", name: "Avanti", tag: "Assistant · Groq",
-    desc: "A proactive AI assistant on Next.js and Groq: agent orchestration, hybrid retrieval, a semantic cache, guardrailed text-to-SQL, evals and a daily brief on a schedule.",
+    desc: "An AI assistant on Next.js and Groq that acts before you ask. It uses agent orchestration, hybrid retrieval, a semantic cache, guarded text-to-SQL, evals and a scheduled daily brief.",
     live: "https://avanti-ebon.vercel.app", // Source omitted: avanti-ai is a private repository, the link 404s for visitors.
   },
   {
     num: "00", name: "Last Light", tag: "Retrieval · Hackathon",
-    desc: "A browser-local passage finder for remembered stories. It returns exact quotes and source spans, not answers, and keeps nothing durable. AI-assisted hackathon prototype.",
+    desc: "A tool that finds story passages that you remember. It runs in the browser and returns exact quotes and sources, not answers. It saves nothing. It is an AI-assisted hackathon prototype.",
     live: "https://last-light-eight.vercel.app", source: "https://github.com/vaibhav4046/last-light",
   },
   {
     num: "00", name: "STILL", tag: "Agents · GitLab Duo",
-    desc: "Supervised closed-loop continuity for GitLab Duo Agent Platform repairs. When a journey breaks, a plain route keeps people going, and an agent's fix is trusted only once GitLab's own records back it.",
+    desc: "A supervised repair loop for GitLab Duo Agent Platform. If a user journey breaks, users get a plain fallback route. The system trusts an agent fix only after GitLab records confirm it.",
     live: "https://still-continuity.vercel.app", source: "https://github.com/vaibhav4046/still",
   },
   {
-    num: "01", name: "Leverage", slug: "leverage", tag: "Agents · Buildathon",
-    desc: "An intelligence resource manager. Your best model keeps the plan, an auction hires cheaper models per task, a checkpoint survives every worker failure, and the repository's own tests decide what counts. RocketRide × SCU Buildathon entry.",
+    num: "01", name: "Leverage", slug: "leverage", tag: "Agents · Winner",
+    desc: "A resource manager for AI models. Your best model keeps the plan, and an auction gives each task to a cheaper model. Checkpoints survive worker failures. Repository tests verify the work. It won the RocketRide × SCU Buildathon.",
     live: "https://useleverage.vercel.app", source: "https://github.com/vaibhav4046/leverage",
   },
   {
     num: "02", name: "Cherry", tag: "Agents · WebMCP",
-    desc: "The user-owned apprenticeship, memory, mission and verification layer for AI agents: skills a person can inspect, receipts a person can verify. WebMCP Challenge 2026 entry.",
+    desc: "A layer for AI agents that keeps skills, memory, tasks and verification under user control. You can inspect the skills and verify the receipts. It was a WebMCP Challenge 2026 entry.",
     live: "https://cherry-wine.vercel.app", source: "https://github.com/vaibhav4046/cherry",
   },
   {
     num: "03", name: "Atkin", tag: "Documents · Buildathon",
-    desc: "The document decision desk. Screening, evidence extraction with quote verification and clean exports for anyone facing a stack of documents and a deadline. RocketRide × SCU Buildathon entry.",
+    desc: "A tool for document review. It screens documents, extracts evidence, verifies quotes and exports clean results. It was a RocketRide × SCU Buildathon entry.",
     live: "https://atkin-app.vercel.app", source: "https://github.com/vaibhav4046/atkin",
   },
   {
     num: "04", name: "XACT", tag: "Evals · Release gate",
-    desc: "Prove the fix. Turns one bad AI response into a regression test that never fails twice: a complaint-to-regression release gate for AI agents, built on RocketRide.",
+    desc: "A release gate for AI agents on RocketRide. It turns one bad AI response into a regression test, so the same error cannot return.",
     live: "https://vaibhav4046.github.io/xact/", source: "https://github.com/vaibhav4046/xact",
   },
   {
     num: "05", name: "Lacuna", slug: "lacuna", tag: "Agent memory · HydraDB",
-    desc: "Temporal, provenance-first memory for AI agents on HydraDB. What is true now, what changed, which sources disagree and where the evidence is, over web, CLI, API and seven read-only MCP tools. Hack Hydra 2026, Track 3.",
+    desc: "Memory for AI agents on HydraDB. It shows what is true now, what changed, which sources disagree and where the evidence is. It has a web app, CLI, API and seven read-only MCP tools. Hack Hydra 2026, Track 3.",
     live: "https://lacuna-five.vercel.app", source: "https://github.com/vaibhav4046/lacuna",
   },
   {
     num: "06", name: "QueueProof", slug: "queueproof", tag: "Retrieval · Winner",
-    desc: "Evidence-backed cross-source retrieval. Ask one question across your tools and every claim in the answer opens back to the record it came from. HydraDB × Connectors Hackathon winner.",
+    desc: "Ask one question across your work tools. Each claim in the answer links to its source record. It won the HydraDB × Connectors Hackathon.",
     live: "https://queueproof.vercel.app", source: "https://github.com/vaibhav4046/queueproof",
   },
   {
     num: "07", name: "skillister", tag: "Developer tools · Agents",
-    desc: "Find, route and install agent skills across any agent CLI. One index of about 1,200 skills serving five hosts, with an audit that says what a skill actually does.",
+    desc: "A tool that finds, routes and installs agent skills for any agent CLI. One index of about 1,200 skills serves five hosts. An audit shows what each skill does.",
     live: "https://skillister.vercel.app", source: "https://github.com/vaibhav4046/skillister",
   },
   {
     num: "08", name: "FinalTab", tag: "Fintech · Onchain",
-    desc: "Receipt to verified on-chain settlement. Groq vision reads the receipt, a deterministic money engine splits it, and an EIP-3009 batch settlement is executed and chain-verified on Base Sepolia.",
+    desc: "It turns a receipt into a verified on-chain payment. Groq vision reads the receipt, fixed rules split the money, and an EIP-3009 batch settles on Base Sepolia.",
     live: "https://finaltab.vercel.app", source: "https://github.com/vaibhav4046/finaltab",
   },
   {
     num: "09", name: "BhashaFix", tag: "i18n · Verification",
-    desc: "Open-source localisation release engine: real browser evidence, bounded repair and identical-test verification across web, CLI, MCP and CI.",
+    desc: "An open-source tool for software translation releases. It records real browser evidence, repairs errors within limits and runs the same tests again. It works with web, CLI, MCP and CI.",
     live: "https://bhashafix.vercel.app", source: "https://github.com/vaibhav4046/bhashafix",
   },
   {
     num: "10", name: "Firebreak", tag: "Data · SRE agent",
-    desc: "A data-incident SRE agent on DataHub. Finds the blast radius of a bad dataset, drafts the fix and keeps the receipts for the review.",
+    desc: "An agent on DataHub for data incidents. It finds what a bad dataset affects, drafts a fix and saves records for review.",
     live: "https://datahub-firebreak.vercel.app", source: "https://github.com/vaibhav4046/firebreak",
   },
   {
     num: "11", name: "Veritas", tag: "Integrity · Agents",
-    desc: "An integrity agent for agent outputs: SHA-256 digests and Ed25519 attestations anyone can verify. NANDA hackathon entry.",
+    desc: "An agent that checks the integrity of agent outputs. Anyone can verify its SHA-256 digests and Ed25519 attestations. It was a NANDA hackathon entry.",
     live: "https://veritas-attest.vercel.app", source: "https://github.com/vaibhav4046/veritas",
   },
   {
     num: "12", name: "HydraSentry", slug: "hydrasentry", tag: "Agent security · Winner",
-    desc: "A memory-integrity firewall for AI agents. Catches a poisoned memory before the agent acts and seals a signed certificate. HydraDB Build Blitz winner.",
+    desc: "A memory-integrity firewall for AI agents. It catches a poisoned memory before the agent acts and makes a signed certificate. It won the HydraDB Build Blitz.",
     live: "https://hydrasentry.vercel.app", source: "https://github.com/vaibhav4046/hydrasentry",
   },
   {
     num: "13", name: "Kodro", slug: "kodro", tag: "Simulation · MSc",
-    desc: "An offline robot design and simulation studio. Build a robot, program it, and watch it work in a live 3D world, all local with no cloud.",
+    desc: "An offline studio for robot design and simulation. You build a robot, program it and watch it move in a 3D world. It does not need the cloud.",
     live: "https://vaibhav4046.github.io/kodro/", source: "https://github.com/vaibhav4046/kodro",
   },
   {
     num: "14", name: "Own Wiki", tag: "Local-first AI",
-    desc: "A desktop second brain powered by a local LLM. RAG chat over your own files, a 3D knowledge galaxy, and a multi-agent research swarm, zero cloud.",
+    desc: "A desktop knowledge app with a local LLM. It has RAG chat on your files, a 3D knowledge map and a multi-agent research group. It does not use the cloud.",
     live: "https://github.com/vaibhav4046/mnemosyne/releases/latest", liveLabel: "Download",
     source: "https://github.com/vaibhav4046/mnemosyne",
   },
   {
     num: "15", name: "DRIP", slug: "drip", tag: "Multi-agent · Commerce",
-    desc: "An AI sneaker stylist. Multi-agent styling that reasons about fit and taste, with live StockX resale prices and buy links per shoe.",
+    desc: "An AI sneaker stylist with several agents. The agents consider fit and style. Each shoe has a live StockX resale price and a link to buy it.",
     live: "https://drip-two-rho.vercel.app", source: "https://github.com/vaibhav4046/drip-ai-sneaker-stylist",
   },
   {
     num: "16", name: "Continuity", tag: "Memory agent",
-    desc: "A self-evolving memory agent on HydraDB. Remembers across sessions, supersedes itself on contradiction, and warns you when recalled context changes the safe answer.",
+    desc: "A memory agent on HydraDB. It remembers between sessions and replaces facts that conflict. It warns you when a recalled fact changes the safe answer.",
     live: "https://continuity-six.vercel.app", source: "https://github.com/vaibhav4046/continuity",
   },
   {
     num: "18", name: "Keystone", tag: "Code review · Graph",
-    desc: "Governed change review on the GitLab Orbit code knowledge graph: deterministic blast radius, precedent at the moment of decision and a tamper-evident audit ledger. GitLab Transcend Hackathon entry.",
+    desc: "A code review tool on the GitLab Orbit knowledge graph. It shows what a change affects and past decisions, and keeps a tamper-evident audit log. It was a GitLab Transcend Hackathon entry.",
     live: "https://vaibhav4046.github.io/keystone/", source: "https://github.com/vaibhav4046/keystone",
   },
   {
     num: "19", name: "PitchCraft", tag: "Agents · Trust and safety",
-    desc: "An agent that flags ticket-resale scams. Gemini and Google ADK grounded in MongoDB Atlas Vector Search and the MongoDB MCP server. Google Cloud Rapid Agent Hackathon, MongoDB track.",
+    desc: "An agent that flags scams in ticket resale. It uses Gemini, Google ADK, MongoDB Atlas Vector Search and the MongoDB MCP server. Google Cloud Rapid Agent Hackathon, MongoDB track.",
     live: "https://frontend-nu-ochre.vercel.app", source: "https://github.com/vaibhav4046/PitchCraft-Agent",
   },
   {
     num: "20", name: "RecallOps Cortex", tag: "Agents · SRE",
-    desc: "A recall-containment command center. A live openFDA recall scoped across BigQuery into a blast radius, with drafted actions behind an audit chain.",
+    desc: "A dashboard for product recalls. It reads a live openFDA recall, finds the affected records in BigQuery and drafts actions with an audit chain.",
     source: "https://github.com/vaibhav4046/RecallOps",
   },
   {
     num: "21", name: "CIVICTAS", tag: "Multi-agent · Civic",
-    desc: "A multi-agent civic decision copilot. Gemini and Groq providers with a mock mode so the demo runs offline. USAII Global AI Hackathon 2026 entry.",
+    desc: "A multi-agent assistant for civic decisions. It uses Gemini and Groq. A mock mode runs the demo offline. It was a USAII Global AI Hackathon 2026 entry.",
     live: "https://civictas.vercel.app", // Source omitted: CAVICTUS is a private repository, the link 404s for visitors.
   },
   {
     num: "22", name: "Praxon", tag: "Agents · Platform",
-    desc: "Open-source AI agent platform: a multi-LLM router over free providers, MCP-native, local-first, deployable on Vercel and Supabase.",
+    desc: "An open-source AI agent platform. It routes requests between free LLM providers, supports MCP and runs local-first. You can deploy it on Vercel and Supabase.",
     live: "https://praxon-hazel.vercel.app", source: "https://github.com/vaibhav4046/praxon",
   },
   {
     num: "23", name: "Satonic", tag: "Sales · Chatbot",
-    desc: "Open-source AI lead-generation chatbot, a free alternative to Apollo.",
+    desc: "An open-source AI chatbot that finds sales leads. It is a free alternative to Apollo.",
     source: "https://github.com/vaibhav4046/satonic",
   },
   {
     num: "24", name: "RecallOS", tag: "Memory · Productivity",
-    desc: "An AI memory and execution system for the things you keep saving and never use. Stop saving, start building.",
+    desc: "An AI memory app for saved items that you never use. It helps you to act on them.",
     live: "https://recallos-nine.vercel.app", source: "https://github.com/vaibhav4046/recallos",
   },
   {
     num: "25", name: "ReleaseRail", tag: "Content · MCP",
-    desc: "An AI content engine with an MCP surface: 27 tools, resume tokens and 138 tests. AI Content Engine Hacks entry.",
+    desc: "An AI content tool with MCP support. It has 27 tools, resume tokens and 138 tests. It was an AI Content Engine Hacks entry.",
     live: "https://releaserail.vercel.app",
   },
   {
     num: "26", name: "GLASSBOX", tag: "Dashboard · LLM ops",
-    desc: "A live dashboard of AI conversations, built as a working product for a full-stack exercise. Simulated data by default, or bring your own Groq or OpenRouter key.",
+    desc: "A dashboard that shows AI conversations. I built it for a full-stack exercise. It uses simulated data or your Groq or OpenRouter key.",
     live: "https://glassbox-gules.vercel.app",
   },
   {
-    num: "27", name: "Qyntra", slug: "qyntra", tag: "Retrieval · Runner-up",
-    desc: "A personal knowledge OS. Ingest your files, explore them as a 3D galaxy, and ask questions answered from your own material. Wikithon '26 runner-up.",
+    num: "27", name: "Qyntra", slug: "qyntra", tag: "Retrieval · Finalist",
+    desc: "A personal knowledge app. You add files, view them in a 3D galaxy and ask questions about them. It was a finalist in Wikithon '26.",
     live: "https://qyntra-app.vercel.app", source: "https://github.com/vaibhav4046/qyntra-app",
   },
   {
     num: "28", name: "DelOS", slug: "delos", tag: "Multi-agent · OS",
-    desc: "A browser-OS where agents flow under pressure. An xterm agent fleet on isolated HydraDB tenants, coordinated so agents don't collide under load.",
+    desc: "A browser operating system for many agents. Each agent has a terminal and an isolated HydraDB tenant, so agents do not collide under load.",
     live: "https://delrio.vercel.app", source: "https://github.com/vaibhav4046/delos",
   },
   {
     num: "29", name: "Cogniloop", tag: "AI · EdTech",
-    desc: "A Socratic study system. Grades free-form answers against a rubric and tracks concept mastery, sub-second on Groq Llama 3.3 70B.",
+    desc: "A study app that grades free-text answers against a rubric and tracks each concept. Groq Llama 3.3 70B replies in less than one second.",
     live: "https://cogniloop-vaibhav4046s-projects.vercel.app", source: "https://github.com/vaibhav4046/cogniloop",
   },
   {
     num: "30", name: "MedReviewAI", tag: "Medical AI · RAG",
-    desc: "A grounded medical paper analyzer. Searches 13 academic sources, extracts PICO fields, and keeps generated claims tied to verbatim source evidence.",
+    desc: "A tool that analyses medical papers. It searches 13 academic sources, extracts PICO fields and links each claim to the source text.",
     live: "https://medai-deploy.vercel.app", source: "https://github.com/vaibhav4046/MedReviewAI",
   },
   {
     num: "31", name: "ScholarAI", tag: "Research · Extension",
-    desc: "A Chrome extension that turns research papers into interactive AI sessions with summaries, extracted claims, and Q&A over the paper.",
+    desc: "A Chrome extension for research papers. It makes summaries, extracts claims and answers questions about the paper.",
     source: "https://github.com/vaibhav4046/Scholar.AI-Chrome-Extension",
   },
   {
     num: "32", name: "MCP Marketplace", tag: "MCP · Registry",
-    desc: "A searchable registry of Model Context Protocol servers with one-line install snippets for Claude Desktop, Cursor and Claude Code, synced daily.",
+    desc: "A searchable list of Model Context Protocol servers. Each server has a one-line install command for Claude Desktop, Cursor and Claude Code. The list syncs daily.",
     live: "https://mcp-hub-registry.vercel.app", source: "https://github.com/vaibhav4046/mcp-marketplace",
   },
   {
     num: "33", name: "The Film Theory Vault", tag: "Web · Just for fun",
-    desc: "Search any movie and the page regenerates in a cinematic style, auto-themed to the film's colours, with AI-written fan theories behind a spoiler gate.",
+    desc: "A movie search site. Each result page uses the colours of the film. AI writes fan theories that stay hidden until you open them.",
     live: "https://film-theory-vault.vercel.app", source: "https://github.com/vaibhav4046/film-theory-vault",
   },
 ];
@@ -388,13 +395,13 @@ ARCHIVE.forEach(function (p, i) {
 const DETAILS = {
   stay: {
     name: "Stay",
-    kicker: "AssemblyAI Voice Hackathon Week · 2026",
+    kicker: "AssemblyAI Hack into Speech · Winner · 2026",
     title: "Stay",
-    sub: "A voice companion for adults with ADHD who keep putting things off. You say the thing you are avoiding, Stay gives you one small first step, waits through your pauses, and speaks first when the time is up.",
+    sub: "A voice app for adults with ADHD. You say the task that you delay. Stay gives you one small first step and speaks first when the time ends.",
     img: "/img/stay-app.webp",
     imgWidth: 1600,
     imgHeight: 1000,
-    imgAlt: "Stay's Today screen after typing that someone keeps putting off an email to their landlord: a card gives one first step, a 10-minute timer and a Make it smaller button.",
+    imgAlt: "Stay Today screen. The user delays an email to their landlord. A card gives one first step, a 10-minute timer and a Make it smaller button.",
     cta: [
       { label: "Open Stay →", href: "https://stay-two-swart.vercel.app/app/today", primary: true },
       { label: "Watch the film →", href: "https://youtu.be/a6J9K-XrTSQ" },
@@ -403,27 +410,31 @@ const DETAILS = {
     meta: [
       ["Role", "Solo build"],
       ["Year", "2026"],
-      ["Recognition", "Submitted to AssemblyAI Voice Hackathon Week"],
+      ["Recognition", "Winner: one of 9 project winners from 112 submissions"],
       ["Stack", "Next.js 15 · React 19 · TypeScript · AssemblyAI speech-to-text and text-to-speech · Groq · Web Push"],
-      ["Status", "Live, 1,774 unit tests, 270 browser tests, push path checked against the live site"],
+      ["Status", "Live, 1,774 unit tests, 270 browser tests, push path tested on the live site"],
     ],
     prose: [
       { h: "The problem", em: "problem", p: [
-        "People with ADHD often know exactly what to do and still cannot start. A task list does not help with starting, and a voice assistant that answers everything does not either. The first step has to be small enough to begin, offered at the moment it is needed, by something that waits instead of interrupting.",
+        "People with ADHD often know what to do but cannot start. A task list does not help them start. The first step must be small, and it must arrive at the correct moment.",
       ]},
       { h: "How it works", em: "works", p: [
-        "Stay listens in the browser with AssemblyAI streaming speech-to-text and answers in a voice from AssemblyAI text-to-speech. It waits through pauses and learns, on the device, how long this person usually pauses. It gives one small first step, starts a timer if asked, and when the time is up it speaks first and asks whether they started.",
-        "With the person's permission it also speaks first when the app is closed: at most two calm messages a day in their own morning and evening windows, and a ping at the moment a focus block ends. The sentence is written on the phone from the person's own list, so the server never sees what they are avoiding.",
+        "Stay listens in the browser with AssemblyAI streaming speech-to-text. It replies with AssemblyAI text-to-speech. It waits through pauses and learns the usual pause length on the device.",
+        "Stay gives one small first step and starts a timer if you ask. When the time ends, it speaks first and asks if you started.",
+        "With your permission, Stay also sends messages when the app is closed. It sends a maximum of two calm messages a day, and one when a focus block ends. Your phone writes each message, so the server never sees the task.",
       ]},
-      { h: "What is not claimed", em: "claimed", p: [
-        "Every speech test so far used synthetic speakers, and no human voice has been tried in a real room yet. Stay is not a crisis service and gives no medication advice. It was submitted to the hackathon on 5 November 2026; no result is claimed.",
+      { h: "Limits", em: "Limits", p: [
+        "All speech tests used synthetic speakers. No human has tested the voice in a real room yet. Stay is not a crisis service and gives no medication advice.",
+      ]},
+      { h: "Result", em: "Result", p: [
+        "I submitted Stay on 5 November 2026. It was one of 9 project winners at AssemblyAI's Hack into Speech, from 112 submissions.",
       ]},
     ],
     features: [
-      ["Waits through pauses", "A turn that trails off is held open, and how long it is held is learned from whether this person picks the sentence up again."],
-      ["Speaks first", "When a focus block ends it asks whether you started, then what helped, one question at a time."],
-      ["Private by construction", "History, memory and the sentence of every check-in stay on the device. The server holds a notification address and a time zone."],
-      ["Checked against real services", "A real Chrome, the real push service and the real store, run against the live site, plus Safari's engine and Firefox smoke tests."],
+      ["Waits through pauses", "Stay keeps your turn open when you stop. It learns how long to wait."],
+      ["Speaks first", "When a focus block ends, it asks if you started and what helped. It asks one question at a time."],
+      ["Private data", "History, memory and message text stay on the device. The server holds only a notification address and a time zone."],
+      ["Tested with real services", "Tests use real Chrome, the real push service and the real store on the live site. Safari and Firefox have smoke tests."],
     ],
     prev: null,
     next: { slug: "leverage", name: "Leverage" },
@@ -433,11 +444,11 @@ const DETAILS = {
     name: "Leverage",
     kicker: "RocketRide × SCU Buildathon · 2026",
     title: "Leverage",
-    sub: "The intelligence resource manager under the model you already pay for. Cheaper models do the work, a checkpoint survives every failure, and the repository's own tests decide what counts.",
+    sub: "A resource manager for AI models. Cheaper models do the tasks, checkpoints survive failures, and repository tests verify the work.",
     img: "/img/leverage.png",
     imgWidth: 1440,
     imgHeight: 900,
-    imgAlt: "Leverage Mission Control: a five-task billing SaaS mission completed by five hired workers in 41.6 seconds, every task green, paid spend zero.",
+    imgAlt: "Leverage Mission Control. Five hired workers completed five billing SaaS tasks in 41.6 seconds. All tasks are green and paid spend is zero.",
     cta: [
       { label: "Live site →", href: "https://useleverage.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/leverage" },
@@ -446,24 +457,24 @@ const DETAILS = {
     meta: [
       ["Role", "Solo build"],
       ["Year", "2026"],
-      ["Recognition", "RocketRide × SCU Buildathon entry"],
+      ["Recognition", "RocketRide × SCU Buildathon, Winner"],
       ["Stack", "Next.js 16 · TypeScript · MCP · RocketRide pipelines"],
       ["Status", "Live, 97 tests green"],
     ],
     prose: [
       { h: "The problem", em: "problem", p: [
-        "Shipping with a frontier model in the loop means paying frontier prices for boilerplate, and losing the whole thread when a rate limit lands. The expensive model is asked to do everything, including the fortieth test, and when it fails mid-task the next attempt starts from zero.",
+        "A frontier model costs a lot for simple code. When it hits a rate limit, you lose the context. The next attempt starts from zero.",
       ]},
       { h: "How it works", em: "works", p: [
-        "Leverage sits under the model you already pay for and turns a repository plus a goal into a task graph, each task held to the tests that define it. An auction scores every model it can reach, local runtime, free routes or a subscription seat, on task fit, verified history and cost, then hires the winner for that one task.",
-        "When a worker hits a limit or fails a test, Leverage writes down what it understood, decisions, files touched, checks already passing, what is left, and hands that checkpoint to a replacement. Nothing counts until the suite is green. Every hire, handoff and proof is on the console, and the same control plane is exposed over MCP to Claude, Codex or Cursor.",
+        "Leverage turns a repository and a goal into a task graph. Tests define each task. An auction scores each available model on task fit, past results and cost. The winner does that one task.",
+        "When a worker fails, Leverage writes a checkpoint with decisions, changed files, passed checks and remaining work. A new worker continues from it. A task is complete only when the tests pass. Claude, Codex or Cursor can use Leverage over MCP.",
       ]},
     ],
     features: [
-      ["Tests as the boss", "A task is finished when the test runner says so, then the whole suite runs once more and a proof pack is written."],
-      ["Per-task auction", "Local, free and subscription models compete on fit, verified success and cost; a zero budget removes paid routes before the auction starts."],
-      ["Cognitive handoff", "A failed worker leaves a compact checkpoint, 76 to 91 percent smaller than its context, and the replacement resumes instead of restarting."],
-      ["Receipts on screen", "Five modules of a billing SaaS by five workers in 41.6 seconds, whole suite green, paid inference zero, all of it in the execution log."],
+      ["Tests decide", "A task is complete when the test runner passes. Then the full suite runs again and writes a proof pack."],
+      ["Auction for each task", "Local, free and subscription models compete on fit, past success and cost. A zero budget removes paid models."],
+      ["Checkpoints", "A checkpoint is 76 to 91 percent smaller than the worker context. The new worker continues and does not restart."],
+      ["Execution log", "Five workers built five billing SaaS modules in 41.6 seconds. All tests passed and paid inference was zero."],
     ],
     prev: { slug: "stay", name: "Stay" },
     next: { slug: "lacuna", name: "Lacuna" },
@@ -473,11 +484,11 @@ const DETAILS = {
     name: "Lacuna",
     kicker: "Hack Hydra 2026 · Track 3, memory and context retrieval",
     title: "Lacuna",
-    sub: "Temporal, provenance-first memory for AI agents. It remembers what changed, preserves what was true, exposes disagreements and refuses to invent an answer when the evidence is missing.",
+    sub: "Memory for AI agents. It records what changed, keeps old facts, shows disagreements and does not answer without evidence.",
     img: "/img/lacuna.png",
     imgWidth: 1200,
     imgHeight: 630,
-    imgAlt: "Lacuna: memory fragments reorganising into current facts, superseded facts, contradictions and evidence on a HydraDB graph.",
+    imgAlt: "Lacuna sorts memory into current facts, old facts, contradictions and evidence on a HydraDB graph.",
     cta: [
       { label: "Live workspace →", href: "https://lacuna-five.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/lacuna" },
@@ -492,18 +503,19 @@ const DETAILS = {
     ],
     prose: [
       { h: "The problem", em: "problem", p: [
-        "Long-running agents fail when memory goes stale, contradicts itself or loses the evidence it came from. A model can reason correctly from a premise that stopped being true months ago, and four agents that each keep their own memory slowly become four versions of reality.",
+        "Agents that run for a long time fail when memory is old, conflicting or without evidence. A model can reason correctly from a fact that is no longer true.",
       ]},
       { h: "How it works", em: "works", p: [
-        "Lacuna is an evidence-bearing memory layer on HydraDB. Every claim stays tied to the sentence it came from; a correction is linked to what it replaced instead of overwriting it; sources that disagree are shown as a disagreement; and when the evidence is missing, the answer says so.",
-        "Ask in plain English and it returns the current answer, its source, its timeline and any conflicts. The same shared memory is exposed through the web workspace, a CLI, an API and seven public read-only MCP tools, so a compatible AI client gets a focused evidence pack instead of the whole history. The final release carried 453 graph nodes and 682 relationships with no orphan edge, a 64-question evaluation that answered identically over MCP stdio, MCP over HTTP and the CLI, and a verified product film.",
+        "Lacuna is a memory layer on HydraDB. It links each claim to its source sentence. It links a correction to the old fact and does not overwrite it. It shows disagreements between sources.",
+        "You ask in plain English. Lacuna returns the current answer, the source, the timeline and any conflicts. You can use it from a web app, a CLI, an API or seven read-only MCP tools.",
+        "The final release had 453 graph nodes, 682 relationships and no orphan edge. A 64-question evaluation gave the same answers over MCP stdio, MCP HTTP and the CLI.",
       ]},
     ],
     features: [
-      ["Temporal claims", "New information links to what it superseded; the history stays queryable."],
-      ["Exact provenance", "Every answer opens to the sentence it was drawn from."],
-      ["Contradictions surfaced", "Sources that disagree are shown as a disagreement, never averaged away."],
-      ["Abstention", "No evidence, no answer: the system says what was never stated."],
+      ["Facts over time", "A new fact links to the fact that it replaces. You can query the history."],
+      ["Exact sources", "Each answer links to its source sentence."],
+      ["Conflicts", "Lacuna shows sources that disagree. It does not average them."],
+      ["No guess", "If there is no evidence, Lacuna says so."],
     ],
     prev: { slug: "leverage", name: "Leverage" },
     next: { slug: "queueproof", name: "QueueProof" },
@@ -513,11 +525,11 @@ const DETAILS = {
     name: "QueueProof",
     kicker: "HydraDB × Connectors Hackathon · Winner",
     title: "QueueProof",
-    sub: "Ask one plain-language question across every source you own and get an answer where each claim opens back to the record it came from.",
+    sub: "Ask one question across all your sources. Each claim in the answer links to its source record.",
     img: "/img/queueproof.png",
     imgWidth: 1440,
     imgHeight: 900,
-    imgAlt: "QueueProof workspace: a cross-source question answered with numbered claim citations back to their original source records.",
+    imgAlt: "QueueProof workspace. An answer to a cross-source question has a numbered citation for each claim.",
     cta: [
       { label: "Live demo →", href: "https://queueproof.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/queueproof" },
@@ -532,18 +544,18 @@ const DETAILS = {
     ],
     prose: [
       { h: "The problem", em: "problem", p: [
-        "Answers that cross tools lose their evidence. Ask a question that touches GitHub, Linear, Slack, Gmail and a folder of documents, and most tools hand you a confident paragraph with no way to check where any of it came from. When the sources disagree, the disagreement gets smoothed over instead of surfaced.",
+        "An answer from many tools often loses its evidence. You cannot check which part came from GitHub, Linear, Slack, Gmail or a document. Many tools also hide disagreements.",
       ]},
       { h: "How it works", em: "works", p: [
-        "QueueProof retrieves through HydraDB's cross-source evidence layer and returns a concise answer whose every claim opens to the original source record behind it. Connectors are verified against attributable records rather than saved credentials, and evidence is merged without collapsing distinct entities into one.",
-        "A degraded connector or a contradiction between sources stays visible instead of being hidden. The same read contract compiles into a deterministic priority queue and is exposed through MCP so AI clients can consume it directly. Writes stay behind an explicit approval boundary and only count as executed once a provider response ID has been stored.",
+        "QueueProof searches through the HydraDB cross-source layer. Each claim in the answer opens its source record. QueueProof verifies connectors against records, not only saved credentials.",
+        "It shows failed connectors and conflicts between sources. It also builds a priority queue and offers it through MCP. It writes data only after you approve. A write counts only after QueueProof stores the provider response ID.",
       ]},
     ],
     features: [
-      ["Claim-level citations", "Every sentence in the answer links to the exact record it was drawn from."],
-      ["Connector receipts", "Sources are verified against attributable records, not against stored credentials."],
-      ["Deterministic queue", "The read contract compiles into a repeatable priority queue and an MCP surface."],
-      ["Approval-gated writes", "Nothing is written until you approve it, and a write only counts once its response ID is stored."],
+      ["Citation for each claim", "Each sentence in the answer links to its source record."],
+      ["Connector checks", "QueueProof verifies each source against real records."],
+      ["Fixed queue order", "The same data gives the same priority queue. MCP clients can read it."],
+      ["Approval before writes", "QueueProof writes nothing until you approve."],
     ],
     prev: { slug: "lacuna", name: "Lacuna" },
     next: { slug: "hydrasentry", name: "HydraSentry" },
@@ -553,11 +565,11 @@ const DETAILS = {
     name: "HydraSentry",
     kicker: "HydraDB Build Blitz · Winner",
     title: "HydraSentry",
-    sub: "A memory-integrity firewall for AI agents. When a poisoned memory tries to make an agent act, it catches it and seals a signed certificate.",
+    sub: "A memory-integrity firewall for AI agents. It catches a poisoned memory before an agent acts and makes a signed certificate.",
     img: "/img/hydrasentry.png",
     imgWidth: 3200,
     imgHeight: 1800,
-    imgAlt: "HydraSentry live console: a poisoned memory makes an AI refund agent auto-approve a payment, then the firewall blocks it and a signed Memory Integrity Certificate is issued.",
+    imgAlt: "HydraSentry console. A poisoned memory makes a refund agent approve a payment. The firewall blocks it and issues a signed certificate.",
     cta: [
       { label: "Live demo →", href: "https://hydrasentry.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/hydrasentry" },
@@ -571,18 +583,18 @@ const DETAILS = {
     ],
     prose: [
       { h: "The problem", em: "problem", p: [
-        "Agents that run on persistent memory can be poisoned. A single bad memory in a vector store or RAG index can silently override an agent's policy on every future run. Prompt firewalls never see it, because the poison lives in what the agent retrieves, not in the prompt it was given.",
+        "An attacker can poison the memory of an agent. One bad entry in a vector store can change each future run. Prompt firewalls do not see it, because the poison is in retrieved data.",
       ]},
       { h: "How it works", em: "works", p: [
-        "HydraSentry replays the agent on clean versus poisoned context and scores the difference in behaviour. It traces the exact taint path through the real HydraDB query_paths graph, blocks the unsafe action through an MCP firewall before the agent acts, and seals each incident into a signed, offline-verifiable Memory Integrity Certificate.",
-        "It runs multi-tenant on Supabase Postgres, detects semantic paraphrase attacks through embeddings, and ships a self-verifying map against the OWASP Agentic Top 10. The demo is public with no login.",
+        "HydraSentry runs the agent with clean context and with poisoned context, then scores the difference. It traces the bad data through the HydraDB query_paths graph. An MCP firewall blocks the unsafe action.",
+        "It saves each incident in a signed Memory Integrity Certificate that you can verify offline. It runs on Supabase Postgres for many tenants. It detects paraphrase attacks with embeddings. It maps its controls to the OWASP Agentic Top 10.",
       ]},
     ],
     features: [
-      ["Behaviour replay", "The agent runs on clean and poisoned context, and the behaviour diff is scored."],
-      ["Graph taint trace", "The exact poison path is traced through the real HydraDB query_paths graph."],
-      ["MCP firewall", "The unsafe action is blocked before the agent acts, not flagged afterward."],
-      ["Signed certificate", "Each incident seals into an offline-verifiable Memory Integrity Certificate."],
+      ["Behaviour replay", "It compares the agent behaviour on clean and poisoned context."],
+      ["Graph trace", "It traces the poisoned path through the HydraDB query_paths graph."],
+      ["MCP firewall", "It blocks the unsafe action before the agent acts."],
+      ["Signed certificate", "You can verify each certificate offline."],
     ],
     prev: { slug: "queueproof", name: "QueueProof" },
     next: { slug: "kodro", name: "Kodro" },
@@ -592,11 +604,11 @@ const DETAILS = {
     name: "Kodro",
     kicker: "Offline robot design and simulation · MSc COMP702",
     title: "Kodro",
-    sub: "An offline studio for the whole loop: design a robot, program it, and watch it work in a live 3D world. No account, no cloud.",
+    sub: "An offline studio where you design a robot, program it and watch it work in a 3D world. It needs no account or cloud.",
     img: "/img/kodro.png",
     imgWidth: 1280,
     imgHeight: 800,
-    imgAlt: "Kodro studio: a code editor on the left, the City world with traffic and a pedestrian crossing and the robot in the middle, and live telemetry on the right.",
+    imgAlt: "Kodro studio. A code editor is on the left, a city with a robot is in the middle, and live telemetry is on the right.",
     cta: [
       { label: "Source →", href: "https://github.com/vaibhav4046/robolearn", primary: true },
     ],
@@ -609,18 +621,19 @@ const DETAILS = {
     ],
     prose: [
       { h: "The idea", em: "idea", p: [
-        "Kodro is a desktop studio for the loop of design a robot, program it, watch it work, running entirely offline with no account and no cloud. You assemble a custom robot in the Robot Lab from a board, sensors, actuators and a chassis, and Kodro derives its mass, speed and runtime from what you built.",
+        "Kodro is a desktop studio for robot design and programming. You build a robot from a board, sensors, actuators and a chassis. Kodro calculates its mass, speed and runtime.",
       ]},
-      { h: "Program it three ways", em: "three ways", p: [
-        "You program the robot with a Python subset interpreter, a blocks editor that compiles to the same Python, or an optional local AI assistant running on Ollama with a deterministic rule-based fallback. Then Kodro validates the behaviour in a 3D world chosen to fit the robot: a self-driving car gets the City with looping one-way traffic, pedestrians and a crossing; a home or arm robot gets a furnished Room; a rover gets planetary terrain.",
-        "Movement reads correctly per type, with weight transfer, banking and suspension rather than props sliding across the floor. A localStorage memory layer reflects on each run and keeps saved skills, so the studio refines from your own verified work at the system level, with no model retraining. It is built with vendored React and Three.js, pre-compiled to a single offline bundle and packaged as a Windows executable.",
+      { h: "How to program it", em: "program", p: [
+        "You can use a Python subset, a blocks editor that makes the same Python, or a local AI assistant on Ollama. The assistant has a rule-based fallback.",
+        "Kodro then tests the robot in a suitable 3D world. A car gets a city with traffic, a home robot gets a room, and a rover gets planet terrain.",
+        "Kodro saves skills in localStorage and improves them after each run without model training. It uses React and Three.js and ships as a Windows executable.",
       ]},
     ],
     features: [
-      ["Robot Lab", "Assemble the robot and its mass, speed and runtime are derived from the parts."],
-      ["Three ways to code", "A Python subset, a blocks editor that compiles to it, or an optional local Ollama assistant."],
-      ["Worlds that fit", "A City with traffic and a crossing, a furnished Room, or planetary terrain, chosen per robot."],
-      ["Self-refining", "A localStorage memory reflects on each run and keeps skills, with no retraining."],
+      ["Robot Lab", "Kodro calculates mass, speed and runtime from the parts that you select."],
+      ["Three ways to code", "Use Python, blocks or a local Ollama assistant."],
+      ["Test worlds", "Choose a city, a furnished room or planet terrain."],
+      ["Saved skills", "A localStorage memory keeps skills from each run."],
     ],
     prev: { slug: "hydrasentry", name: "HydraSentry" },
     next: { slug: "drip", name: "DRIP" },
@@ -630,11 +643,11 @@ const DETAILS = {
     name: "DRIP",
     kicker: "Multi-agent AI · Live StockX data",
     title: "DRIP",
-    sub: "An AI sneaker stylist that reasons about fit and taste instead of just returning search results, with live resale prices per shoe.",
+    sub: "An AI sneaker stylist that considers fit and style. It shows the live resale price of each shoe.",
     img: "/img/drip.png",
     imgWidth: 1440,
     imgHeight: 810,
-    imgAlt: "DRIP AI sneaker stylist: a For You feed, a shoe detail with live StockX resale price and buy link, and the multi-agent AI stylist chat.",
+    imgAlt: "DRIP stylist app with a For You feed, a shoe page with a live StockX price and buy link, and a stylist chat.",
     cta: [
       { label: "Live demo →", href: "https://drip-two-rho.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/drip-ai-sneaker-stylist" },
@@ -647,18 +660,18 @@ const DETAILS = {
     ],
     prose: [
       { h: "The idea", em: "idea", p: [
-        "DRIP builds outfits around your sneaker collection, like Nike SNKRS meeting a personal stylist. A multi-agent LLM does the styling: a Stylist agent drafts a look and a Critic agent refines it, so the advice is honest and weather- and material-aware. It will tell you not to wear suede in the rain rather than hype every pick.",
+        "DRIP builds outfits around your sneakers. A Stylist agent drafts a look, and a Critic agent improves it. The advice considers weather and material.",
       ]},
-      { h: "Real data underneath", em: "Real data", p: [
-        "Live StockX resale prices, buy links and product images stream in per shoe through KicksDB, and search hits the entire real catalog rather than a static list. A camera scanner extracts dominant colours with k-means and auto-captures when you hold a shoe steady, then an AI writes the fit verdict.",
-        "Under the surface it runs a content-based recommendation engine with taste vectors and MMR diversity, a weather-aware outfit engine grounded in colour theory, a community feed, a saved-fit lookbook, a voice stylist and a multi-currency shop. The core browsing and deterministic styling flow works key-free; provider keys enable live AI and market data. It installs as a mobile-first PWA.",
+      { h: "Real data", em: "Real data", p: [
+        "KicksDB supplies live StockX resale prices, buy links and images. Search uses the full catalogue. A camera scanner finds shoe colours with k-means, then the AI gives a verdict.",
+        "DRIP also has recommendations, weather-aware outfits, a community feed, a lookbook, a voice stylist and a shop with many currencies. Basic browsing and styling work without API keys. You can install it as a mobile PWA.",
       ]},
     ],
     features: [
-      ["Stylist and Critic", "One agent drafts the look, a second refines it into honest, wearable advice."],
-      ["Live resale prices", "StockX prices, buy links and images stream per shoe through KicksDB."],
-      ["Camera colour scan", "k-means extracts a shoe's colours and auto-captures, then the AI writes a verdict."],
-      ["Key-free core", "Core browsing and deterministic styling work without keys; provider keys enable live AI and market data."],
+      ["Stylist and Critic", "One agent drafts the look. A second agent improves it."],
+      ["Live resale prices", "KicksDB supplies StockX prices, buy links and images."],
+      ["Camera colour scan", "It finds the shoe colours with k-means, then the AI gives a verdict."],
+      ["Works without keys", "Provider keys add live AI and market data."],
     ],
     prev: { slug: "kodro", name: "Kodro" },
     next: { slug: "qyntra", name: "Qyntra" },
@@ -666,13 +679,13 @@ const DETAILS = {
 
   qyntra: {
     name: "Qyntra",
-    kicker: "Wikithon '26 Runner-up · Personal Knowledge OS",
+    kicker: "Wikithon '26 Finalist · Personal knowledge app",
     title: "Qyntra",
-    sub: "A private Wikipedia compiled from your own files. Ask a question and it answers straight from your material, every claim clickable.",
+    sub: "A private wiki from your own files. You ask a question, and each claim in the answer links to a source.",
     img: "/img/qyntra.png",
     imgWidth: 1568,
     imgHeight: 974,
-    imgAlt: "Qyntra Personal Knowledge OS dashboard with a 3D galaxy view of ingested files.",
+    imgAlt: "Qyntra dashboard with a 3D galaxy view of your files.",
     cta: [
       { label: "Live demo →", href: "https://qyntra-app.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/qyntra-app" },
@@ -681,24 +694,24 @@ const DETAILS = {
     meta: [
       ["Role", "Solo build"],
       ["Year", "2026"],
-      ["Recognition", "Wikithon '26 Runner-up"],
+      ["Recognition", "Wikithon '26 Finalist"],
       ["Stack", "Next.js 16 · Supabase · Groq Llama 3.3 70B · react-three-fiber"],
       ["Status", "Live"],
     ],
     prose: [
       { h: "The idea", em: "idea", p: [
-        "Qyntra is a private Wikipedia compiled from your own files. Connect Notion, Google Drive, Gmail, GitHub or a desktop folder, and it ingests every supported file, from markdown and PDF to DOCX, code, email bodies, Notion blocks and READMEs, into one searchable corpus on Supabase.",
+        "Qyntra builds a private wiki from your files. It reads Notion, Google Drive, Gmail, GitHub or a desktop folder. It puts markdown, PDF, DOCX, code and email text into one search index on Supabase.",
       ]},
-      { h: "Ask, and see the source", em: "see the source", p: [
-        "Ask a question and Groq Llama 3.3 70B answers with numbered citations back to the exact file it pulled from, so each claim can be inspected against its source. A react-three-fiber 3D galaxy lays out every file as a star, clustered by type, with bezier knowledge-graph edges between them.",
-        "WEB mode falls back to live DuckDuckGo search, and DEEP mode reframes the query as a three-step research pass. It was built solo in about a day between exam revision sessions, and took a place in the Wikithon '26 finals.",
+      { h: "Answers with sources", em: "sources", p: [
+        "Groq Llama 3.3 70B answers with numbered citations to the exact file. A react-three-fiber 3D view shows each file as a star, grouped by type.",
+        "WEB mode searches DuckDuckGo. DEEP mode runs a three-step research pass. I built Qyntra alone in about one day, and it was a finalist in Wikithon '26.",
       ]},
     ],
     features: [
-      ["Ingest anything", "Notion, Drive, Gmail, GitHub or a folder, all into one searchable corpus."],
-      ["Cited answers", "Groq answers with numbered citations back to the exact source file."],
-      ["3D galaxy", "Every file is a star clustered by type, with knowledge-graph edges."],
-      ["Web and deep modes", "Fall back to live search, or run a multi-step research pass."],
+      ["Many sources", "Notion, Drive, Gmail, GitHub or a folder go into one index."],
+      ["Cited answers", "Each answer has numbered citations to source files."],
+      ["3D galaxy", "Each file is a star, grouped by type and linked in a graph."],
+      ["Web and deep modes", "Search the web, or run a research pass with several steps."],
     ],
     prev: { slug: "drip", name: "DRIP" },
     next: { slug: "delos", name: "DelOS" },
@@ -708,11 +721,11 @@ const DETAILS = {
     name: "DelOS",
     kicker: "Agents Under Pressure '26 · Browser-OS",
     title: "DelOS",
-    sub: "A browser-OS where multi-agent orchestration is wired in by default, so agents keep flowing instead of colliding under load.",
+    sub: "A browser operating system for many agents. Agent coordination is built in, so agents do not collide under load.",
     img: "/img/delos.png",
     imgWidth: 2880,
     imgHeight: 1800,
-    imgAlt: "DelOS browser-OS with multi-agent orchestration, an xterm Agent Fleet, a force-directed memory graph and a HydraDB-backed knowledge layer.",
+    imgAlt: "DelOS in a browser with agent terminals, a memory graph and a HydraDB knowledge layer.",
     cta: [
       { label: "Live demo →", href: "https://delrio.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/delos" },
@@ -727,18 +740,18 @@ const DETAILS = {
     ],
     prose: [
       { h: "The idea", em: "idea", p: [
-        "DelOS is a browser-OS where multi-agent orchestration is a default, not a feature bolted on later. Memory, Tools, Recovery and Adaptation are first-class primitives, and agents build the apps live in front of you.",
+        "DelOS runs many agents in one browser desktop. Memory, tools, recovery and adaptation are built in. You watch the agents build apps live.",
       ]},
-      { h: "Agents that flow under load", em: "flow under load", p: [
-        "Real xterm.js terminal panes drive an Agent Fleet of parallel agents, each on an isolated HydraDB tenant subnamespace, which is the serverless answer to git worktrees. A seven-provider LLM cascade across Groq, Mistral, Gemini, NIM, Cerebras, Bytez and OpenRouter keeps the OS responsive when any single provider rate-limits.",
-        "A Memory Browser renders a force-directed knowledge graph over HydraDB graph and vector storage with a three-tier write-guard, and SSE streams every phase, from plan to tool calls to recoveries to usage, into the terminal so you watch the agent think. It was built solo across a 48-hour sprint, with 79 endpoints and a clean regression pass.",
+      { h: "Agent fleet", em: "fleet", p: [
+        "Each agent runs in an xterm.js terminal with its own HydraDB tenant. This gives the isolation that git worktrees give on a local machine. If one LLM provider hits a rate limit, DelOS uses another of seven providers.",
+        "A memory browser shows a knowledge graph on HydraDB with a write guard. SSE streams plans, tool calls, recoveries and usage to the terminal. I built DelOS alone in 48 hours, with 79 endpoints.",
       ]},
     ],
     features: [
-      ["Agent Fleet", "Parallel agents in real xterm.js panes, each on its own isolated HydraDB tenant."],
-      ["Seven-provider cascade", "The OS stays responsive by falling across seven providers when one rate-limits."],
-      ["Memory Browser", "A force-directed graph over HydraDB graph and vector storage, write-guarded."],
-      ["Watch it think", "SSE streams plan, tool calls, recoveries and usage straight into the terminal."],
+      ["Agent fleet", "Agents run in parallel, each with an isolated HydraDB tenant."],
+      ["Seven providers", "DelOS changes provider when one hits a rate limit."],
+      ["Memory browser", "A graph view of HydraDB storage with a write guard."],
+      ["Live log", "SSE shows plans, tool calls, recoveries and usage in the terminal."],
     ],
     prev: { slug: "qyntra", name: "Qyntra" },
     next: null,
@@ -781,15 +794,15 @@ const FILTERS = [
   ["apps", "Apps"],
 ];
 const GROUPS = {
-  "Stay": "voice apps", "Avanti": "agents apps", "Last Light": "memory", "STILL": "agents tools",
+  "Stay": "wins voice apps", "Avanti": "agents apps", "Last Light": "memory", "STILL": "agents tools",
   "Leverage": "wins agents", "Cherry": "agents", "Atkin": "memory apps", "XACT": "tools", "Lacuna": "memory agents",
   "QueueProof": "wins memory", "skillister": "tools agents", "FinalTab": "apps", "BhashaFix": "tools",
   "Firebreak": "agents tools", "Veritas": "agents", "HydraSentry": "wins agents", "Kodro": "apps",
   "Own Wiki": "memory apps", "DRIP": "agents apps", "Continuity": "memory agents",
   "Keystone": "tools", "PitchCraft": "agents", "RecallOps Cortex": "agents", "CIVICTAS": "agents",
   "Praxon": "agents tools", "Satonic": "apps", "RecallOS": "memory", "ReleaseRail": "agents tools",
-  "GLASSBOX": "tools", "Qyntra": "wins memory", "DelOS": "agents", "Cogniloop": "apps",
-  "Yuzu": "wins agents", "Koda": "agents", "sounds-right": "apps",
+  "GLASSBOX": "tools", "Qyntra": "memory", "DelOS": "agents", "Cogniloop": "apps",
+  "Blue Moon": "voice apps", "Yuzu": "wins agents", "Koda": "agents", "sounds-right": "apps",
   "MedReviewAI": "memory apps", "ScholarAI": "apps", "MCP Marketplace": "tools", "The Film Theory Vault": "apps",
 };
 function groupsOf(p) { return GROUPS[p.name] || "apps"; }
@@ -807,7 +820,7 @@ function renderFilterBar() {
         </div>
         <p class="cat-status" id="cat-status" role="status" aria-live="polite"></p>
       </div>
-      <p class="cat-empty" id="cat-empty" hidden>Nothing matches that. <button type="button" class="chip" id="cat-reset">Show all projects</button></p>`;
+      <p class="cat-empty" id="cat-empty" hidden>No project matches your search. <button type="button" class="chip" id="cat-reset">Show all projects</button></p>`;
 }
 
 function renderArchiveCard(p, index) {
@@ -853,7 +866,7 @@ function buildArchive(freshSection) {
   var page = head({
     title: "Work archive · Vaibhav Lalwani",
     ogTitle: "Work archive · Vaibhav Lalwani",
-    desc: "Everything Vaibhav Lalwani has shipped: production LLM systems, autonomous agents, retrieval and full-stack apps, with live demos or reproducible repositories.",
+    desc: "All projects by Vaibhav Lalwani: LLM applications, agents, retrieval and full-stack apps, with live demos or public repositories.",
     canonical: "/work",
     ogImage: "/og.png",
     extraLD: ld,
@@ -869,8 +882,8 @@ function buildArchive(freshSection) {
 
     <section class="section wrap" aria-labelledby="archive-heading">
       <div class="section-head">
-        <h1 class="section-title" id="archive-heading">Everything <span class="em">shipped</span>.</h1>
-        <p class="section-lede">${ARCHIVE.length} builds, newest first: production systems, hackathon entries and open source. ${Object.keys(DETAILS).length} have a full case study; the rest link to the strongest available demo, release or repository.</p>
+        <h1 class="section-title" id="archive-heading">All <span class="em">projects</span></h1>
+        <p class="section-lede">${ARCHIVE.length} projects, newest first. ${Object.keys(DETAILS).length} projects have a case study. The others link to a demo, release or repository.</p>
       </div>
 
 ${renderFilterBar()}
@@ -949,7 +962,7 @@ function renderPager(d) {
     </a>`
     : `    <a class="next" href="/#contact">
       <span class="p-dir">Next</span>
-      <span class="p-name">Get in touch</span>
+      <span class="p-name">Contact</span>
     </a>`;
   return `  <nav class="pager wrap" aria-label="More work">\n${prev}\n${next}\n  </nav>`;
 }
@@ -1108,9 +1121,11 @@ function renderReelTile(p) {
   var slug = coverSlug(p);
   var href = DETAILS[slug] ? "/work/" + slug : (p.live || p.source || "/work");
   var outside = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
+  var logo = fs.existsSync(path.join(ROOT, "img", "logos", "projects", slug + ".svg"))
+    ? '<img class="proj-logo" src="/img/logos/projects/' + slug + '.svg" width="28" height="28" alt="" />' : "";
   return `            <li><a class="reel-tile" href="${esc(href)}"${outside} data-clip="/clips/${slug}.mp4">
               ${clipLayers(slug, 1280, 800, "", false)}
-              <span class="reel-cap"><b>${esc(p.name)}</b><i>${esc(p.tag)}</i></span>
+              <span class="reel-cap">${logo}<b>${esc(p.name)}</b><i>${esc(p.tag)}</i></span>
             </a></li>`;
 }
 function renderReel() {
@@ -1127,8 +1142,8 @@ ${list.map(renderReelTile).join("\n")}
   }
   return `    <section class="reel" id="reel" aria-labelledby="reel-heading">
       <div class="wrap reel-head">
-        <h2 class="reel-title" id="reel-heading"><span class="dotnum">${withClips.length}</span> products, recorded running.</h2>
-        <p class="reel-note">Silent loops captured from the deployed builds, not mock-ups. Each one plays when you point at it or scroll it into view.</p>
+        <h2 class="reel-title" id="reel-heading"><span class="dotnum">${withClips.length}</span> project previews</h2>
+        <p class="reel-note">These silent videos show the deployed projects. Point at a video or scroll to it to play it.</p>
       </div>
       <div class="reel-rows">
 ${row(picks.slice(0, half), "reel-row-a")}
@@ -1149,7 +1164,7 @@ function renderLiveSection(gh) {
       <div class="wrap">
         <div class="live-head">
           <h2 class="live-title" id="live-heading">${heading}</h2>
-          <p class="live-note">This part of the page rebuilds itself from GitHub every six hours. Latest push: <a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(latest.name)}</a>, <time datetime="${latest.pushedAt}">${niceDate(latest.pushedAt, true)}</time>.</p>
+          <p class="live-note">This section shows data from GitHub. Latest push: <a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(latest.name)}</a>, <time datetime="${latest.pushedAt}">${niceDate(latest.pushedAt, true)}</time>.</p>
         </div>
 ${lattice ? `        <figure class="lattice">
           ${lattice.svg}
@@ -1167,13 +1182,36 @@ function renderFreshSection(gh, curated) {
   var fresh = gh.repos.filter(function (r) { return !curated.has(r.url.toLowerCase()); });
   if (!fresh.length) return "";
   return `      <section class="fresh" id="fresh" aria-labelledby="fresh-heading">
-        <h2 class="fresh-title" id="fresh-heading">On GitHub, not written up yet</h2>
-        <p class="fresh-note">${fresh.length} more public repositories, pulled from GitHub automatically and listed by most recent push. Descriptions are the repositories' own.</p>
+        <h2 class="fresh-title" id="fresh-heading">More GitHub repositories</h2>
+        <p class="fresh-note">${fresh.length} more public repositories from GitHub, newest push first. Each repository supplies its own description.</p>
         <ol class="live-list">
 ${fresh.map(renderRepoRow).join("\n")}
         </ol>
       </section>
 `;
+}
+
+/* The house in the hero draws its windows from this list. */
+function writeProjects() {
+  var list = ARCHIVE.map(function (p) {
+    var slug = coverSlug(p);
+    var icon = [".svg", ".png"].map(function (ext) { return "img/logos/projects/" + slug + ext; })
+      .find(function (file) { return fs.existsSync(path.join(ROOT, file)); });
+    var repo = /github\.com\/[^/]+\/([^/#?]+)/.exec(p.source || "");
+    return {
+      name: p.name,
+      repo: repo ? repo[1].toLowerCase() : slug,
+      url: p.live || p.source || "/work",
+      image: icon ? "/" + icon : null,
+    };
+  });
+  fs.writeFileSync(path.join(ROOT, "data", "projects.json"), JSON.stringify(list, null, 1) + "\n");
+  // Marks for repositories that are not in the archive, keyed by repository name.
+  var marks = {};
+  fs.readdirSync(path.join(ROOT, "img", "logos", "repos")).sort().forEach(function (file) {
+    marks[file.replace(/\.[^.]+$/, "")] = "/img/logos/repos/" + file;
+  });
+  fs.writeFileSync(path.join(ROOT, "data", "repo-icons.json"), JSON.stringify(marks, null, 1) + "\n");
 }
 
 const LIVE_START = "<!-- sync:live:start (generated from data/github.json by scripts/build-pages.cjs; edits inside are overwritten) -->";
@@ -1201,6 +1239,7 @@ function write(rel, content) {
 
 function main() {
   console.log("Building portfolio subpages...");
+  writeProjects();
   var bad = 0;
   var gh = loadGithub();
   var indexPath = path.join(ROOT, "index.html");

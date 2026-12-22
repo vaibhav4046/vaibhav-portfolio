@@ -1,0 +1,190 @@
+/* Ink on paper, the same language as the GitHub README. Loaded last.
+   Black bands reuse every component by swapping the tokens. */
+html { background: var(--bg); }
+body { background: transparent; }
+body::before { display: none; }
+
+/* ---- the one network behind every page ---- */
+.net-page { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--ink); opacity: .32; pointer-events: none; }
+
+/* ---- black ground ---- */
+.band-ink, .live, .section-contact, .foot {
+  --bg: #0b0b0b; --surface: #141413; --surface-2: #1a1a19; --surface-3: #222220;
+  --ink: #f3f3f0; --ink-soft: #d6d6d2; --muted: #a8a8a3; --faint: #8a8a85;
+  --accent: #f3f3f0; --accent-hover: #ffffff; --accent-ink: #0b0b0b;
+  --rule: rgba(243, 243, 240, .14); --rule-strong: rgba(243, 243, 240, .34);
+  position: relative; background: var(--bg); color: var(--ink);
+}
+.section-contact { box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+/* torn brush edge where ink meets paper */
+.live::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26px; background: #0f0b26; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V19l18-7 9 5 22-11 14 9 31-6 12 8 27-15 19 12 25-4 11 7 33-13 16 10 28-2 13-8 21 14 30-9 17 6 22-12 14 9 18-5V26z'/%3E%3C/svg%3E") repeat-x left bottom / 400px 26px;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V19l18-7 9 5 22-11 14 9 31-6 12 8 27-15 19 12 25-4 11 7 33-13 16 10 28-2 13-8 21 14 30-9 17 6 22-12 14 9 18-5V26z'/%3E%3C/svg%3E") repeat-x left bottom / 400px 26px;
+}
+.live .lattice .lv0 { fill: rgba(243, 243, 240, .09); }
+.live .lattice .lv1 { fill: rgba(243, 243, 240, .3); }
+.live .lattice .lv2 { fill: rgba(243, 243, 240, .52); }
+.live .lattice .lv3 { fill: rgba(243, 243, 240, .76); }
+.live .lattice .lv4 { fill: #ffffff; }
+.live .live-note a { border-bottom-color: var(--rule-strong); }
+
+/* ---- hero: text on the left, the house of projects on the right ---- */
+.ink-hero { position: relative; isolation: isolate; min-height: max(680px, calc(100svh - 72px)); display: flex; align-items: center; overflow: hidden; }
+.ink-house { position: absolute; z-index: 0; right: 0; bottom: 0; width: 56%; height: 100%; color: #0b0b0b; touch-action: pan-y; }
+.ink-id { position: relative; z-index: 1; width: 100%; padding-block: 2rem 7rem; }
+.ink-id > * { max-width: min(34rem, 40vw); }
+@media (min-width: 901px) and (max-width: 1200px) { .ink-id > * { max-width: 44vw; } .ink-house { width: 52%; } }
+.ink-avatar { width: clamp(150px, 17vw, 250px); height: auto; margin: 0 0 .4rem -1rem; mix-blend-mode: multiply; }
+.ink-name { margin-bottom: 1.1rem; font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-weight: 850; font-stretch: 125%; letter-spacing: .14em; line-height: 1.1; text-transform: uppercase; }
+.ink-id .hero-title { max-width: none; font-size: clamp(2.3rem, 3.9vw, 4.2rem); }
+.ink-id .hero-title .mark { color: inherit; }
+.ink-id .hero-sub { font-size: clamp(1rem, .95rem + .2vw, 1.14rem); }
+.ink-id .hero-sub, .ink-id .hero-title { text-shadow: 0 0 18px #f9f9f7, 0 0 6px #f9f9f7; }
+.ground { padding-block: 0 clamp(3rem, 6vw, 5rem); }
+.ground .hero-eyebrow { margin: 0; padding-top: 1.4rem; }
+.ground .hero-stats { margin-top: 1.4rem; }
+.ground .hero-stats div { background: var(--surface); }
+
+.ink-id { pointer-events: none; }
+.ink-id > * { pointer-events: auto; }
+@media (max-width: 900px) {
+  .ink-hero { display: block; min-height: 0; }
+  .ink-house { position: relative; display: block; width: 100%; height: 76vw; max-height: 520px; }
+  .ink-id { padding-block: 1.4rem 1.6rem; }
+  .ink-id > * { max-width: none; }
+}
+
+/* ---- project logos ---- */
+.proj-logo { display: inline-block; width: 1.5em; height: 1.5em; margin-right: .5em; vertical-align: -.4em; border-radius: .32em; }
+/* beat the tile rule that stretches the screenshot, so the logo stays a logo */
+.reel-tile .reel-cap img.proj-logo { position: static; flex: none; align-self: center; width: 1.9rem; height: 1.9rem; margin: 0; object-fit: contain; }
+.reel-cap { align-items: center; justify-content: flex-start; gap: .6rem; }
+.reel-cap b { white-space: nowrap; }
+.reel-cap i { margin-left: auto; text-align: right; }
+
+/* ---- brand colour stays on the brand marks ---- */
+a[href*="linkedin.com"] > .ico:first-child { color: #0a66c2; }
+.band-ink a[href*="linkedin.com"] > .ico:first-child { color: #5aa9ee; }
+
+@media (prefers-reduced-motion: reduce) { .net-page { opacity: .2; } }
+.logo-plate--paper, .logo-plate--paper * { color: #111111; }
+
+/* ---- colour: one ink blue for actions, GitHub's colours for GitHub data ---- */
+:root { --blue: #1f4fd8; }
+.btn-primary, .btn-primary:hover { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+.band-ink, .live, .section-contact, .foot { --blue: #7aa2ff; }
+:focus-visible { outline-color: var(--blue); }
+::selection { background: var(--blue); color: #ffffff; }
+main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hover { color: var(--blue); }
+.scroll-progress { background: linear-gradient(90deg, #1f4fd8, #2fd08a, #ffc233, #ff7043); }
+.live .lattice .lv1 { fill: #0e4429; }
+.live .lattice .lv2 { fill: #006d32; }
+.live .lattice .lv3 { fill: #26a641; }
+.live .lattice .lv4 { fill: #39d353; }
+.hero-stats div { border-top: 3px solid #ff7043; }
+.hero-stats div:nth-child(2) { border-top-color: #ffc233; }
+.hero-stats div:nth-child(3) { border-top-color: #4c8dff; }
+.hero-stats div:nth-child(4) { border-top-color: #2fd08a; }
+.ink-role { margin: -.4rem 0 1.2rem; color: var(--blue); font-weight: 700; font-size: clamp(1rem, .9rem + .4vw, 1.25rem); }
+.ink-hire { margin-top: 1rem; padding-left: .9rem; border-left: 3px solid var(--blue); font-weight: 650; }
+.ink-id { padding-top: clamp(2.5rem, 8vh, 6rem); }
+.win-chip { color: var(--ink); border-color: var(--blue); }
+
+/* ---- motion: transform, opacity and clip-path only ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .ink-name { animation: ink-track .9s cubic-bezier(.16, 1, .3, 1) both; }
+  .ink-role, .ink-hire { animation: heroFade .8s var(--ease) .45s both; }
+  .latest-card, .cat-card, .contact-card, .work-figure { transition: transform .4s cubic-bezier(.16, 1, .3, 1), box-shadow .4s ease; }
+  .latest-card:hover, .cat-card:hover, .contact-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0, 0, 0, .16); }
+  .reel-tile > img { transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+  .reel-tile:hover > img { transform: scale(1.04); }
+  @supports (animation-timeline: view()) {
+    .lattice-svg { animation: ink-wipe linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .live-head { animation: ink-up linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes ink-track { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes ink-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ink-up { from { opacity: 0; transform: translateY(48px); } }
+
+
+/* labels that sit on screenshots stay dark, whatever the page colour is */
+.clip-chip { background: rgba(11, 11, 11, .84); border-color: rgba(255, 255, 255, .3); color: #ffffff; }
+.clip-chip svg { fill: #ffffff; }
+.reel-cap, .reel-cap b, .reel-cap i { color: #ffffff; }
+.reel-tile::after { background: linear-gradient(to top, rgba(0, 0, 0, .86) 0%, rgba(0, 0, 0, .5) 26%, transparent 48%); }
+
+/* ================= colour: stained glass on ink ================= */
+.band-ink, .live, .section-contact, .foot {
+  --bg: #0f0b26; --surface: #19133b; --surface-2: #211a4a; --surface-3: #2a2259;
+  --rule: rgba(190, 180, 255, .18); --rule-strong: rgba(190, 180, 255, .36);
+}
+.foot { background: var(--bg); }
+.ground { background: linear-gradient(#000 0, var(--bg) 140px); }
+
+/* header: avatar, name, role, one thin spectrum line */
+.brand-mark { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #7c3aed; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text small { font-size: .72rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.topbar::after { content: ""; position: absolute; right: 0; bottom: -2px; left: 0; height: 2px; background: linear-gradient(90deg, #2463eb, #7c3aed, #e11d74, #f59e0b, #0d9488, #2463eb) 0 0 / 200% 100%; }
+@media (max-width: 1100px) { .brand-text small { display: none; } }
+.ink-id { padding-top: clamp(2.5rem, 7vh, 5rem); }
+
+/* one colour per section, all readable on paper */
+#latest { --accent: #be185d; } #work { --accent: #1d4ed8; } #about { --accent: #6d28d9; }
+#experience { --accent: #0f766e; } #recognition { --accent: #a15c00; } #hackathons { --accent: #c2410c; }
+#research { --accent: #0369a1; } #stack { --accent: #15803d; } #education { --accent: #4338ca; }
+#reel { --accent: #6d28d9; } #stay { --accent: #0f766e; }
+.section-title, .reel-title { color: var(--accent); }
+.section-title .em { color: inherit; }
+.section-title::after { content: ""; display: block; width: 5.5rem; height: 6px; margin-top: .9rem; border-radius: 6px; background: currentColor; }
+
+/* cards take turns around the glass */
+.latest-card, .hack-row, .t-item, .work-row, .contact-card, .card, .skill-col, .hack-cert, .live-row { --tone: #2463eb; }
+:is(.latest-card, .hack-row, .t-item, .work-row, .contact-card, .card, .skill-col, .hack-cert, .live-row):nth-of-type(4n+2) { --tone: #7c3aed; }
+:is(.latest-card, .hack-row, .t-item, .work-row, .contact-card, .card, .skill-col, .hack-cert, .live-row):nth-of-type(4n+3) { --tone: #e11d74; }
+:is(.latest-card, .hack-row, .t-item, .work-row, .contact-card, .card, .skill-col, .hack-cert, .live-row):nth-of-type(4n) { --tone: #0d9488; }
+:is(.latest-card, .work-row, .contact-card, .card, .skill-col, .hack-cert) { border-top: 3px solid var(--tone); }
+:is(.hack-row, .t-item, .live-row):hover { box-shadow: inset 4px 0 0 var(--tone); }
+.chiplist li, .tags li, .chiplist span, .tags span { background: color-mix(in srgb, var(--tone, var(--accent)) 11%, transparent); border-color: color-mix(in srgb, var(--tone, var(--accent)) 38%, transparent); }
+.reel-tile { border-bottom: 3px solid #7c3aed; }
+.reel-row li:nth-child(3n+2) .reel-tile { border-bottom-color: #e11d74; }
+.reel-row li:nth-child(3n) .reel-tile { border-bottom-color: #0d9488; }
+
+/* ================= living background ================= */
+body::before {
+  display: block; content: ""; position: fixed; inset: -25vmax; z-index: -2; pointer-events: none; opacity: 1; mask-image: none;
+  background:
+    radial-gradient(34vmax 30vmax at 22% 28%, rgba(96, 165, 250, .20), transparent 70%),
+    radial-gradient(30vmax 30vmax at 78% 34%, rgba(167, 139, 250, .20), transparent 70%),
+    radial-gradient(32vmax 28vmax at 68% 76%, rgba(244, 114, 182, .16), transparent 70%),
+    radial-gradient(28vmax 26vmax at 28% 74%, rgba(45, 212, 191, .16), transparent 70%);
+}
+.net-page { opacity: .36; }
+
+/* ================= motion ================= */
+@media (prefers-reduced-motion: no-preference) {
+  body::before { animation: aurora 26s ease-in-out infinite alternate; }
+  .topbar::after { animation: spectrum 9s linear infinite; }
+  @supports (animation-timeline: view()) {
+    /* translate and scale stay separate from the transforms of the reveal and hover rules */
+    :is(.latest-card, .work-row, .contact-card, .card, .skill-col, .hack-cert, .hack-row, .t-item, .principles, .latest-hero, .stay-stage) {
+      animation: lift-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+    .section-title::after { animation: brush linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; transform-origin: left; }
+    :is(.latest-shot, .work-figure, .hack-cert-media) img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .ink-house { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+    .ink-id { animation: leave linear both; animation-timeline: scroll(root); animation-range: 30vh 95vh; }
+    .net-page { height: 130%; animation: net-drift linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes aurora { 0% { transform: translate3d(-3vmax, -2vmax, 0) rotate(0deg); } 50% { transform: translate3d(4vmax, 3vmax, 0) rotate(8deg) scale(1.08); } 100% { transform: translate3d(-2vmax, 4vmax, 0) rotate(-6deg); } }
+@keyframes spectrum { to { background-position: 200% 0; } }
+@keyframes lift-in { from { opacity: .12; translate: 0 64px; scale: .95; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes brush { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes settle { from { scale: 1.14; } to { scale: 1; } }
+@keyframes bloom { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
+@keyframes sink { to { translate: 0 14vh; } }
+@keyframes leave { to { opacity: .15; translate: 0 -8vh; } }
+@keyframes net-drift { to { translate: 0 -22%; } }

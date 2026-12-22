@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QueueProof · Vaibhav Lalwani</title>
-  <meta name="description" content="Ask one plain-language question across every source you own and get an answer where each claim opens back to the record it came from." />
+  <meta name="description" content="Ask one question across all your sources. Each claim in the answer links to its source record." />
   <meta name="author" content="Vaibhav Lalwani" />
-  <meta name="theme-color" content="#080808" />
+  <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work/queueproof" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="QueueProof · case study" />
-  <meta property="og:description" content="Ask one plain-language question across every source you own and get an answer where each claim opens back to the record it came from." />
+  <meta property="og:description" content="Ask one question across all your sources. Each claim in the answer links to its source record." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work/queueproof" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/img/queueproof.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,6 +22,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
 
   <script type="application/ld+json">
@@ -37,6 +38,7 @@
   </script>
 </head>
 <body>
+  <canvas class="net-page" data-net="page" data-density=".35" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -48,9 +50,9 @@
       </linearGradient>
       <symbol id="i-logo" viewBox="0 0 64 64">
         <rect width="64" height="64" rx="15" fill="url(#vl-tile)" />
-        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#ff6a1a" stroke-opacity=".6" stroke-width="2.5" />
+        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.75" fill="none" stroke="#0b0b0b" stroke-width="2.5" />
         <path d="M7 18h9l5.5 19L27 18h9L26 46h-9z" fill="#f7f7f5" />
-        <path d="M40 18h9v19h8v9H40z" fill="#ff6a1a" />
+        <path d="M40 18h9v19h8v9H40z" fill="#8a8a8a" />
       </symbol>
       <symbol id="i-github" viewBox="0 0 24 24">
         <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -85,9 +87,8 @@
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
-      <svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#i-logo" /></svg>
-      <span class="brand-text">Vaibhav&nbsp;Lalwani</span>
-      <span class="brand-index">/ SYSTEMS·26</span>
+      <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
+      <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
@@ -120,7 +121,7 @@
     <header class="detail-hero wrap">
       <p class="detail-kicker">HydraDB × Connectors Hackathon · Winner</p>
       <h1 class="detail-title">QueueProof</h1>
-      <p class="detail-sub">Ask one plain-language question across every source you own and get an answer where each claim opens back to the record it came from.</p>
+      <p class="detail-sub">Ask one question across all your sources. Each claim in the answer links to its source record.</p>
       <div class="detail-cta">
         <a class="btn btn-primary" href="https://queueproof.vercel.app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Live demo →</span></a>
         <a class="btn" href="https://github.com/vaibhav4046/queueproof" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>Source →</span></a>
@@ -129,7 +130,7 @@
       <figure class="detail-figure" data-clip="/clips/queueproof.mp4" data-autoplay>
         <picture>
           <source srcset="/img/queueproof.webp" type="image/webp" />
-          <img src="/img/queueproof.png" alt="QueueProof workspace: a cross-source question answered with numbered claim citations back to their original source records." width="1440" height="900" loading="eager" decoding="async" />
+          <img src="/img/queueproof.png" alt="QueueProof workspace. An answer to a cross-source question has a numbered citation for each claim." width="1440" height="900" loading="eager" decoding="async" />
         </picture>
         <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1440" height="900"></video>
       </figure>
@@ -146,16 +147,16 @@
         </aside>
         <div class="prose">
         <h2>The <span class="em">problem</span></h2>
-        <p>Answers that cross tools lose their evidence. Ask a question that touches GitHub, Linear, Slack, Gmail and a folder of documents, and most tools hand you a confident paragraph with no way to check where any of it came from. When the sources disagree, the disagreement gets smoothed over instead of surfaced.</p>
+        <p>An answer from many tools often loses its evidence. You cannot check which part came from GitHub, Linear, Slack, Gmail or a document. Many tools also hide disagreements.</p>
         <h2>How it <span class="em">works</span></h2>
-        <p>QueueProof retrieves through HydraDB's cross-source evidence layer and returns a concise answer whose every claim opens to the original source record behind it. Connectors are verified against attributable records rather than saved credentials, and evidence is merged without collapsing distinct entities into one.</p>
-        <p>A degraded connector or a contradiction between sources stays visible instead of being hidden. The same read contract compiles into a deterministic priority queue and is exposed through MCP so AI clients can consume it directly. Writes stay behind an explicit approval boundary and only count as executed once a provider response ID has been stored.</p>
+        <p>QueueProof searches through the HydraDB cross-source layer. Each claim in the answer opens its source record. QueueProof verifies connectors against records, not only saved credentials.</p>
+        <p>It shows failed connectors and conflicts between sources. It also builds a priority queue and offers it through MCP. It writes data only after you approve. A write counts only after QueueProof stores the provider response ID.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
-          <li><b>Claim-level citations</b><span>Every sentence in the answer links to the exact record it was drawn from.</span></li>
-          <li><b>Connector receipts</b><span>Sources are verified against attributable records, not against stored credentials.</span></li>
-          <li><b>Deterministic queue</b><span>The read contract compiles into a repeatable priority queue and an MCP surface.</span></li>
-          <li><b>Approval-gated writes</b><span>Nothing is written until you approve it, and a write only counts once its response ID is stored.</span></li>
+          <li><b>Citation for each claim</b><span>Each sentence in the answer links to its source record.</span></li>
+          <li><b>Connector checks</b><span>QueueProof verifies each source against real records.</span></li>
+          <li><b>Fixed queue order</b><span>The same data gives the same priority queue. MCP clients can read it.</span></li>
+          <li><b>Approval before writes</b><span>QueueProof writes nothing until you approve.</span></li>
         </ul>
         </div>
       </div>
@@ -186,11 +187,11 @@
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
           <a href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn</a>
         </nav>
-        <p class="foot-note">Open to work · Liverpool, UK · <span id="year">2026</span></p>
+        <p class="foot-note">Available full-time from February 2027 · Liverpool, UK · <span id="year">2026</span></p>
       </div>
     </div>
     <div class="foot-legal">
-      <p>Hand-built with plain HTML, CSS and JavaScript. No framework, no tracker.</p>
+      <p>This site uses plain HTML, CSS and JavaScript. It has no framework and no tracker.</p>
       <p>© <span id="year-2">2026</span> Vaibhav Lalwani</p>
     </div>
   </footer>
@@ -200,5 +201,6 @@
   </button>
 
   <script src="/script.js" defer></script>
+  <script src="/live.js" defer></script>
 </body>
 </html>
