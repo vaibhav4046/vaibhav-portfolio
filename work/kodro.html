@@ -93,19 +93,17 @@
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
       <a href="/#experience">Experience</a>
-      <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
-      <a href="/#about"><span>03</span> About</a>
-      <a href="/#contact"><span>04</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/#contact"><span>03</span> Contact</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -144,12 +142,16 @@
         <dl class="meta-block"><dt>Status</dt><dd>Offline desktop, no cloud</dd></dl>
         </aside>
         <div class="prose">
-        <h2>The <span class="em">idea</span></h2>
-        <p>Kodro is a desktop studio for robot design and programming. You build a robot from a board, sensors, actuators and a chassis. Kodro calculates its mass, speed and runtime.</p>
-        <h2>How to <span class="em">program</span> it</h2>
+        <h2><span class="em">Context</span></h2>
+        <p>Kodro is a desktop studio for robot design and programming. It was my MSc dissertation project.</p>
+        <h2><span class="em">Actions</span></h2>
+        <p>I built a studio where you make a robot from a board, sensors, actuators and a chassis. Kodro calculates its mass, speed and runtime.</p>
         <p>You can use a Python subset, a blocks editor that makes the same Python, or a local AI assistant on Ollama. The assistant has a rule-based fallback.</p>
-        <p>Kodro then tests the robot in a suitable 3D world. A car gets a city with traffic, a home robot gets a room, and a rover gets planet terrain.</p>
-        <p>Kodro saves skills in localStorage and improves them after each run without model training. It uses React and Three.js and ships as a Windows executable.</p>
+        <p>Kodro then tests the robot in a suitable 3D world. A car gets a city with traffic, a home robot gets a room, and a rover gets planet terrain. Kodro saves skills in localStorage and improves them after each run without model training.</p>
+        <h2><span class="em">Results</span></h2>
+        <p>Kodro ships as a Windows executable. It passed 21 of 21 interpreter QA checks and 851 engine tests, with about 86% coverage.</p>
+        <h2><span class="em">Learnings</span></h2>
+        <p>One limit applies: you write code in a subset of Python, not in full Python.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Robot Lab</b><span>Kodro calculates mass, speed and runtime from the parts that you select.</span></li>
@@ -180,7 +182,6 @@
         <nav aria-label="Footer">
           <a href="/#work">Work</a>
           <a href="/work">Archive</a>
-          <a href="/#about">About</a>
           <a href="/#experience">Experience</a>
           <a href="/#contact">Contact</a>
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>

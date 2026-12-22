@@ -116,7 +116,6 @@ ${SPRITE}
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
       <a href="/#experience">Experience</a>
-      <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
     <a class="topbar-cta" href="${RESUME || "/Vaibhav_Lalwani_Resume.pdf?v=2026-08"}" target="_blank" rel="noopener">Résumé</a>
@@ -126,8 +125,7 @@ ${SPRITE}
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
-      <a href="/#about"><span>03</span> About</a>
-      <a href="/#contact"><span>04</span> Contact</a>
+      <a href="/#contact"><span>03</span> Contact</a>
       <a href="${RESUME || "/Vaibhav_Lalwani_Resume.pdf?v=2026-08"}" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
@@ -143,7 +141,6 @@ function foot() {
         <nav aria-label="Footer">
           <a href="/#work">Work</a>
           <a href="/work">Archive</a>
-          <a href="/#about">About</a>
           <a href="/#experience">Experience</a>
           <a href="/#contact">Contact</a>
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
@@ -189,13 +186,28 @@ const ARCHIVE = [
     live: "https://yuzu-market.vercel.app/", source: "https://github.com/vaibhav4046/yuzu",
   },
   {
-    num: "00", name: "Blue Moon", tag: "Windows voice agent · Rust",
+    num: "00", name: "Provenant", tag: "Evidence checks · MCP", textCover: ["MultiHop-RAG · vector RAG 50.6%", "57.6%"],
+    desc: "An MCP server on HydraDB that checks AI answers. It stopped 8 to 9 of 10 cases that needed a stop; plain models stopped 1 to 2. It adds little accuracy on well-known facts.",
+    live: "https://provenant-theta.vercel.app", source: "https://github.com/vaibhav4046/provenant",
+  },
+  {
+    num: "00", name: "ClaimScope", tag: "Fraud detection · Simulation", textCover: ["Simulated PR-AUC · rules 0.709", "0.902"],
+    desc: "A simulator of 240,000 UK motor claims, with no real claimants. A model finds fraud better than 13 rules, but it misses fraud types that it did not see in training.",
+    live: "https://claimscope-eta.vercel.app", source: "https://github.com/vaibhav4046/claimscope",
+  },
+  {
+    num: "00", name: "Blue Moon", slug: "blue-moon", tag: "Windows voice agent · Rust",
     desc: "A voice agent for Windows. It types your words and does your tasks with on-device speech and your own AI models. It uses Rust and has a one-line installer.",
     live: "https://windfall-nine.vercel.app/", source: "https://github.com/vaibhav4046/bluemoon",
   },
   {
+    num: "00", name: "Polira", tag: "MCP · Accessibility",
+    desc: "An MCP server for AI coding agents. It checks pages against WCAG 2.2 AA, returns exact fixes and reads the page as a screen reader does.",
+    live: "https://slopgate-ten.vercel.app", source: "https://github.com/vaibhav4046/slopgate",
+  },
+  {
     num: "00", name: "Koda", tag: "Research agent · Agentware",
-    desc: "A research and study agent. It cites its answers and keeps to a fixed token budget. It has 17 MCP tools, 240/240 tests and a 9/9 trap pack. It uses Obsidian memory, a wiki, a kill switch and a hash-chained audit log. Agentware 2026, Research and Study track.",
+    desc: "A research and study agent. It cites its answers and keeps to a fixed token budget. It has 17 MCP tools, an AG-UI route and 289 tests. It uses Obsidian memory, a wiki, a kill switch and a hash-chained audit log. Agentware 2026, Research and Study track.",
     live: "https://youtu.be/BdnPPS0LXpU", liveLabel: "Watch demo",
     source: "https://github.com/vaibhav4046/koda",
   },
@@ -387,7 +399,7 @@ const ARCHIVE = [
   },
 ];
 
-/* ---------- detail-page content (the 6 case studies) ---------- */
+/* ---------- detail-page content (the case studies) ---------- */
 ARCHIVE.forEach(function (p, i) {
   p.num = String(i + 1).padStart(2, "0");
 });
@@ -415,19 +427,21 @@ const DETAILS = {
       ["Status", "Live, 1,774 unit tests, 270 browser tests, push path tested on the live site"],
     ],
     prose: [
-      { h: "The problem", em: "problem", p: [
+      { h: "Context", em: "Context", p: [
         "People with ADHD often know what to do but cannot start. A task list does not help them start. The first step must be small, and it must arrive at the correct moment.",
       ]},
-      { h: "How it works", em: "works", p: [
-        "Stay listens in the browser with AssemblyAI streaming speech-to-text. It replies with AssemblyAI text-to-speech. It waits through pauses and learns the usual pause length on the device.",
+      { h: "Actions", em: "Actions", p: [
+        "I built Stay alone. Stay listens in the browser with AssemblyAI streaming speech-to-text. It replies with AssemblyAI text-to-speech. It waits through pauses and learns the usual pause length on the device.",
         "Stay gives one small first step and starts a timer if you ask. When the time ends, it speaks first and asks if you started.",
         "With your permission, Stay also sends messages when the app is closed. It sends a maximum of two calm messages a day, and one when a focus block ends. Your phone writes each message, so the server never sees the task.",
       ]},
-      { h: "Limits", em: "Limits", p: [
-        "All speech tests used synthetic speakers. No human has tested the voice in a real room yet. Stay is not a crisis service and gives no medication advice.",
+      { h: "Results", em: "Results", p: [
+        "I submitted Stay on 5 November 2026. It was one of 9 project winners at Hack into Speech by AssemblyAI, from 112 submissions.",
+        "Stay has 1,774 unit tests and 270 browser tests. I tested the push path on the live site.",
       ]},
-      { h: "Result", em: "Result", p: [
-        "I submitted Stay on 5 November 2026. It was one of 9 project winners at AssemblyAI's Hack into Speech, from 112 submissions.",
+      { h: "Learnings", em: "Learnings", p: [
+        "All speech tests used synthetic speakers. No person has tested the voice in a real room, so a test with people is still necessary.",
+        "Stay is not a crisis service and gives no medication advice.",
       ]},
     ],
     features: [
@@ -462,12 +476,18 @@ const DETAILS = {
       ["Status", "Live, 97 tests green"],
     ],
     prose: [
-      { h: "The problem", em: "problem", p: [
+      { h: "Context", em: "Context", p: [
         "A frontier model costs a lot for simple code. When it hits a rate limit, you lose the context. The next attempt starts from zero.",
       ]},
-      { h: "How it works", em: "works", p: [
-        "Leverage turns a repository and a goal into a task graph. Tests define each task. An auction scores each available model on task fit, past results and cost. The winner does that one task.",
-        "When a worker fails, Leverage writes a checkpoint with decisions, changed files, passed checks and remaining work. A new worker continues from it. A task is complete only when the tests pass. Claude, Codex or Cursor can use Leverage over MCP.",
+      { h: "Actions", em: "Actions", p: [
+        "I built Leverage to turn a repository and a goal into a task graph. Tests define each task. An auction scores each available model on task fit, past results and cost. The winner does that one task.",
+        "When a worker fails, Leverage writes a checkpoint with decisions, changed files, passed checks and remaining work. A new worker continues from it. Claude, Codex or Cursor can use Leverage over MCP.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "Leverage won the RocketRide × SCU Buildathon. In the execution log, five workers built five billing modules in 41.6 seconds. All tests passed and paid inference was zero.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "A new worker does not need the full context. A checkpoint that is 76 to 91 percent smaller lets the new worker continue.",
       ]},
     ],
     features: [
@@ -499,16 +519,22 @@ const DETAILS = {
       ["Year", "2026"],
       ["Recognition", "Hack Hydra 2026 entry, Track 3"],
       ["Stack", "HydraDB · TypeScript · Node.js · MCP · Vitest"],
-      ["Status", "Live, 2,348 Vitest tests, 30 of 30 live gates"],
+      ["Status", "Live, 2,408 Vitest tests, 30 of 30 live gates"],
     ],
     prose: [
-      { h: "The problem", em: "problem", p: [
+      { h: "Context", em: "Context", p: [
         "Agents that run for a long time fail when memory is old, conflicting or without evidence. A model can reason correctly from a fact that is no longer true.",
       ]},
-      { h: "How it works", em: "works", p: [
-        "Lacuna is a memory layer on HydraDB. It links each claim to its source sentence. It links a correction to the old fact and does not overwrite it. It shows disagreements between sources.",
+      { h: "Actions", em: "Actions", p: [
+        "I built Lacuna, a memory layer on HydraDB. It links each claim to its source sentence. It links a correction to the old fact and does not overwrite it. It shows disagreements between sources.",
         "You ask in plain English. Lacuna returns the current answer, the source, the timeline and any conflicts. You can use it from a web app, a CLI, an API or seven read-only MCP tools.",
+      ]},
+      { h: "Results", em: "Results", p: [
         "The final release had 453 graph nodes, 682 relationships and no orphan edge. A 64-question evaluation gave the same answers over MCP stdio, MCP HTTP and the CLI.",
+        "The release passed 30 of 30 live gates.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "Correct reasoning is not enough when a fact is old. The memory must link each new fact to the fact that it replaces.",
       ]},
     ],
     features: [
@@ -531,7 +557,7 @@ const DETAILS = {
     imgHeight: 900,
     imgAlt: "QueueProof workspace. An answer to a cross-source question has a numbered citation for each claim.",
     cta: [
-      { label: "Live demo →", href: "https://queueproof.vercel.app", primary: true },
+      { label: "Live site →", href: "https://queueproof.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/queueproof" },
       { label: "Method →", href: "https://queueproof.vercel.app/method" },
     ],
@@ -543,12 +569,18 @@ const DETAILS = {
       ["Status", "Live, no login"],
     ],
     prose: [
-      { h: "The problem", em: "problem", p: [
+      { h: "Context", em: "Context", p: [
         "An answer from many tools often loses its evidence. You cannot check which part came from GitHub, Linear, Slack, Gmail or a document. Many tools also hide disagreements.",
       ]},
-      { h: "How it works", em: "works", p: [
-        "QueueProof searches through the HydraDB cross-source layer. Each claim in the answer opens its source record. QueueProof verifies connectors against records, not only saved credentials.",
-        "It shows failed connectors and conflicts between sources. It also builds a priority queue and offers it through MCP. It writes data only after you approve. A write counts only after QueueProof stores the provider response ID.",
+      { h: "Actions", em: "Actions", p: [
+        "I built QueueProof to search through the HydraDB cross-source layer. Each claim in the answer opens its source record. It shows failed connectors and conflicts between sources.",
+        "It also builds a priority queue and offers it through MCP. It writes data only after you approve.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "QueueProof won the HydraDB × Connectors Hackathon. The live demo needs a sign-in.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "A saved credential does not show that a connector works, so QueueProof checks real records. A write counts only after QueueProof stores the provider response ID.",
       ]},
     ],
     features: [
@@ -582,12 +614,18 @@ const DETAILS = {
       ["Status", "Live, no login"],
     ],
     prose: [
-      { h: "The problem", em: "problem", p: [
-        "An attacker can poison the memory of an agent. One bad entry in a vector store can change each future run. Prompt firewalls do not see it, because the poison is in retrieved data.",
+      { h: "Context", em: "Context", p: [
+        "An attacker can poison the memory of an agent. One bad entry in a vector store can change each future run.",
       ]},
-      { h: "How it works", em: "works", p: [
-        "HydraSentry runs the agent with clean context and with poisoned context, then scores the difference. It traces the bad data through the HydraDB query_paths graph. An MCP firewall blocks the unsafe action.",
-        "It saves each incident in a signed Memory Integrity Certificate that you can verify offline. It runs on Supabase Postgres for many tenants. It detects paraphrase attacks with embeddings. It maps its controls to the OWASP Agentic Top 10.",
+      { h: "Actions", em: "Actions", p: [
+        "I built HydraSentry to run the agent with clean context and with poisoned context, then score the difference. It traces the bad data through the HydraDB query_paths graph. An MCP firewall blocks the unsafe action.",
+        "It saves each incident in a signed Memory Integrity Certificate. It runs on Supabase Postgres for many tenants. It detects paraphrase attacks with embeddings. It maps its controls to the OWASP Agentic Top 10.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "HydraSentry won the HydraDB Build Blitz. The live demo needs a sign-in. You can verify each certificate offline.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "Prompt firewalls do not see poison in retrieved data. A defence must also check that data and the behaviour of the agent.",
       ]},
     ],
     features: [
@@ -620,13 +658,19 @@ const DETAILS = {
       ["Status", "Offline desktop, no cloud"],
     ],
     prose: [
-      { h: "The idea", em: "idea", p: [
-        "Kodro is a desktop studio for robot design and programming. You build a robot from a board, sensors, actuators and a chassis. Kodro calculates its mass, speed and runtime.",
+      { h: "Context", em: "Context", p: [
+        "Kodro is a desktop studio for robot design and programming. It was my MSc dissertation project.",
       ]},
-      { h: "How to program it", em: "program", p: [
+      { h: "Actions", em: "Actions", p: [
+        "I built a studio where you make a robot from a board, sensors, actuators and a chassis. Kodro calculates its mass, speed and runtime.",
         "You can use a Python subset, a blocks editor that makes the same Python, or a local AI assistant on Ollama. The assistant has a rule-based fallback.",
-        "Kodro then tests the robot in a suitable 3D world. A car gets a city with traffic, a home robot gets a room, and a rover gets planet terrain.",
-        "Kodro saves skills in localStorage and improves them after each run without model training. It uses React and Three.js and ships as a Windows executable.",
+        "Kodro then tests the robot in a suitable 3D world. A car gets a city with traffic, a home robot gets a room, and a rover gets planet terrain. Kodro saves skills in localStorage and improves them after each run without model training.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "Kodro ships as a Windows executable. It passed 21 of 21 interpreter QA checks and 851 engine tests, with about 86% coverage.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "One limit applies: you write code in a subset of Python, not in full Python.",
       ]},
     ],
     features: [
@@ -659,12 +703,18 @@ const DETAILS = {
       ["Status", "Live, installable PWA"],
     ],
     prose: [
-      { h: "The idea", em: "idea", p: [
-        "DRIP builds outfits around your sneakers. A Stylist agent drafts a look, and a Critic agent improves it. The advice considers weather and material.",
+      { h: "Context", em: "Context", p: [
+        "DRIP builds outfits around your sneakers. The advice considers weather and material.",
       ]},
-      { h: "Real data", em: "Real data", p: [
-        "KicksDB supplies live StockX resale prices, buy links and images. Search uses the full catalogue. A camera scanner finds shoe colours with k-means, then the AI gives a verdict.",
-        "DRIP also has recommendations, weather-aware outfits, a community feed, a lookbook, a voice stylist and a shop with many currencies. Basic browsing and styling work without API keys. You can install it as a mobile PWA.",
+      { h: "Actions", em: "Actions", p: [
+        "I built two agents: a Stylist drafts a look, and a Critic improves it. KicksDB supplies live StockX resale prices, buy links and images. Search uses the full catalogue.",
+        "A camera scanner finds shoe colours with k-means, then the AI gives a verdict. I also added recommendations, a community feed, a lookbook, a voice stylist and a shop with many currencies.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "DRIP is live, and you can install it as a mobile PWA.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "One limit applies: basic browsing and styling work without API keys, but live AI and market data need provider keys.",
       ]},
     ],
     features: [
@@ -699,12 +749,18 @@ const DETAILS = {
       ["Status", "Live"],
     ],
     prose: [
-      { h: "The idea", em: "idea", p: [
-        "Qyntra builds a private wiki from your files. It reads Notion, Google Drive, Gmail, GitHub or a desktop folder. It puts markdown, PDF, DOCX, code and email text into one search index on Supabase.",
+      { h: "Context", em: "Context", p: [
+        "Qyntra builds a private wiki from your files. It reads Notion, Google Drive, Gmail, GitHub or a desktop folder.",
       ]},
-      { h: "Answers with sources", em: "sources", p: [
-        "Groq Llama 3.3 70B answers with numbered citations to the exact file. A react-three-fiber 3D view shows each file as a star, grouped by type.",
-        "WEB mode searches DuckDuckGo. DEEP mode runs a three-step research pass. I built Qyntra alone in about one day, and it was a finalist in Wikithon '26.",
+      { h: "Actions", em: "Actions", p: [
+        "I put markdown, PDF, DOCX, code and email text into one search index on Supabase. Groq Llama 3.3 70B answers with numbered citations to the exact file. A react-three-fiber 3D view shows each file as a star, grouped by type.",
+        "WEB mode searches DuckDuckGo. DEEP mode runs a three-step research pass.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "Qyntra was a finalist in Wikithon 2026. It is live.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "One person can build a cited search over many sources fast: I built Qyntra alone in about one day.",
       ]},
     ],
     features: [
@@ -739,12 +795,18 @@ const DETAILS = {
       ["Verified", "79 endpoints · 14 / 14 regression · 0 console errors"],
     ],
     prose: [
-      { h: "The idea", em: "idea", p: [
-        "DelOS runs many agents in one browser desktop. Memory, tools, recovery and adaptation are built in. You watch the agents build apps live.",
+      { h: "Context", em: "Context", p: [
+        "DelOS runs many agents in one browser desktop. You watch the agents build apps live.",
       ]},
-      { h: "Agent fleet", em: "fleet", p: [
-        "Each agent runs in an xterm.js terminal with its own HydraDB tenant. This gives the isolation that git worktrees give on a local machine. If one LLM provider hits a rate limit, DelOS uses another of seven providers.",
-        "A memory browser shows a knowledge graph on HydraDB with a write guard. SSE streams plans, tool calls, recoveries and usage to the terminal. I built DelOS alone in 48 hours, with 79 endpoints.",
+      { h: "Actions", em: "Actions", p: [
+        "I ran each agent in an xterm.js terminal with its own HydraDB tenant. If one LLM provider hits a rate limit, DelOS uses another of seven providers.",
+        "I added a memory browser that shows a knowledge graph on HydraDB with a write guard. SSE streams plans, tool calls, recoveries and usage to the terminal.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "I built DelOS alone in 48 hours, with 79 endpoints. It passed 14 of 14 regression checks with 0 console errors.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "Agents that run in parallel need isolation. A separate HydraDB tenant for each agent gives the isolation that git worktrees give on a local machine.",
       ]},
     ],
     features: [
@@ -754,6 +816,132 @@ const DETAILS = {
       ["Live log", "SSE shows plans, tool calls, recoveries and usage in the terminal."],
     ],
     prev: { slug: "qyntra", name: "Qyntra" },
+    next: { slug: "blue-moon", name: "Blue Moon" },
+  },
+
+  "blue-moon": {
+    name: "Blue Moon",
+    kicker: "Windows voice agent · Rust · 2026",
+    title: "Blue Moon",
+    sub: "A voice agent for Windows. It types your words and does your tasks. Its former name was Windfall.",
+    img: "/clips/blue-moon.webp",
+    imgWidth: 1280,
+    imgHeight: 800,
+    imgAlt: "Two Blue Moon windows. One shows the Ask Blue Moon field. The other shows the control, model and privacy settings.",
+    cta: [
+      { label: "Live site →", href: "https://windfall-nine.vercel.app/", primary: true },
+      { label: "Source →", href: "https://github.com/vaibhav4046/bluemoon" },
+    ],
+    meta: [
+      ["Year", "2026"],
+      ["Stack", "Rust · offline speech · MCP"],
+      ["Version", "0.12.0, one 28.7 MB executable"],
+      ["Verified", "423 tests, 0 failures on the last test PC run"],
+    ],
+    prose: [
+      { h: "Context", em: "Context", p: [
+        "Windows users type and click for many small tasks. Blue Moon is a voice agent for Windows, written in Rust.",
+      ]},
+      { h: "Actions", em: "Actions", p: [
+        "I built dictation that works in all applications, and voice commands. I built a screen agent that clicks and types, with a safety gate.",
+        "I added offline speech and an MCP server. A one-line installer checks the SHA-256 value. The user selects the model.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "Version 0.12.0 is one 28.7 MB executable. The last run on the test PC passed 423 tests with 0 failures.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "A voice agent must not act on sound from the PC itself. It must ask before a risky action.",
+      ]},
+    ],
+    features: [
+      ["Dictation", "It types your words in all applications."],
+      ["Screen agent", "It clicks and types for you."],
+      ["Safety gate", "It asks before a risky action."],
+      ["Your model", "You select the model."],
+    ],
+    prev: { slug: "delos", name: "DelOS" },
+    next: { slug: "provenant", name: "Provenant" },
+  },
+  "provenant": {
+    name: "Provenant",
+    kicker: "Evidence checks · MCP · 2026",
+    title: "Provenant",
+    sub: "An MCP server, CLI and agent skill. It checks the evidence for an AI answer and stops a risky answer for a person.",
+    img: "/img/provenant.webp",
+    imgWidth: 1600,
+    imgHeight: 1000,
+    imgAlt: "The home page of the Provenant live site.",
+    cta: [
+      { label: "Live site →", href: "https://provenant-theta.vercel.app/", primary: true },
+      { label: "Source →", href: "https://github.com/vaibhav4046/provenant" },
+    ],
+    meta: [
+      ["Year", "2026"],
+      ["Stack", "HydraDB · SelfGraph · MCP"],
+      ["Verified", "500 held-out MultiHop-RAG questions, 0 citation errors"],
+    ],
+    prose: [
+      { h: "Context", em: "Context", p: [
+        "A language model can give an old fact, or an answer without evidence. In regulated work, a person must check such an answer.",
+      ]},
+      { h: "Actions", em: "Actions", p: [
+        "I built Provenant on HydraDB and SelfGraph. It prepares evidence from a graph, checks each citation, applies 50 risk rules and stops a risky answer for a person. It does not call a language model itself.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "It scored 57.6% against 50.6% for vector RAG on 500 held-out questions. It had 0 citation errors. It stopped 8 to 9 of 10 cases that needed a person; plain models stopped 1 to 2.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "A graph adds little accuracy on well-known facts. It helps with old facts, refusal and checked citations.",
+      ]},
+    ],
+    features: [
+      ["Evidence", "It builds a packet from a graph."],
+      ["Citations", "A program checks each one."],
+      ["Risk rules", "50 rules run without a model."],
+      ["Person in the loop", "A risky answer waits for sign-off."],
+    ],
+    prev: { slug: "blue-moon", name: "Blue Moon" },
+    next: { slug: "claimscope", name: "ClaimScope" },
+  },
+  "claimscope": {
+    name: "ClaimScope",
+    kicker: "Fraud detection · Simulation · 2026",
+    title: "ClaimScope",
+    sub: "A harness that investigates UK motor insurance claims on simulated data.",
+    img: "/img/claimscope.webp",
+    imgWidth: 1600,
+    imgHeight: 1000,
+    imgAlt: "The overview screen of the ClaimScope live site.",
+    cta: [
+      { label: "Live site →", href: "https://claimscope-eta.vercel.app/", primary: true },
+      { label: "Source →", href: "https://github.com/vaibhav4046/claimscope" },
+    ],
+    meta: [
+      ["Year", "2026"],
+      ["Stack", "Python · LightGBM · STATS19"],
+      ["Data", "240,000 simulated claims, no real claimant data"],
+    ],
+    prose: [
+      { h: "Context", em: "Context", p: [
+        "Insurers must find fraud in motor claims, and real claim data is private.",
+      ]},
+      { h: "Actions", em: "Actions", p: [
+        "I built a simulator with 240,000 UK motor claims and seven fraud types, with real STATS19 collision data. I compared a LightGBM model with 13 rules.",
+      ]},
+      { h: "Results", em: "Results", p: [
+        "PR-AUC was 0.902, against 0.709 for the rules, on the simulated 2024 test set. This is a simulated benchmark.",
+      ]},
+      { h: "Learnings", em: "Learnings", p: [
+        "The model does not reliably find a fraud type that it did not see in training.",
+      ]},
+    ],
+    features: [
+      ["Simulator", "It makes claims with seven fraud types."],
+      ["Model", "LightGBM ranks the claims."],
+      ["Rules", "13 rules give a baseline."],
+      ["Limits", "The project states what it cannot do."],
+    ],
+    prev: { slug: "provenant", name: "Provenant" },
     next: null,
   },
 };
@@ -802,7 +990,7 @@ const GROUPS = {
   "Keystone": "tools", "PitchCraft": "agents", "RecallOps Cortex": "agents", "CIVICTAS": "agents",
   "Praxon": "agents tools", "Satonic": "apps", "RecallOS": "memory", "ReleaseRail": "agents tools",
   "GLASSBOX": "tools", "Qyntra": "memory", "DelOS": "agents", "Cogniloop": "apps",
-  "Blue Moon": "voice apps", "Yuzu": "wins agents", "Koda": "agents", "sounds-right": "apps",
+  "Blue Moon": "voice apps", "Provenant": "agents memory tools", "ClaimScope": "apps", "Yuzu": "wins agents", "Koda": "agents", "sounds-right": "apps",
   "MedReviewAI": "memory apps", "ScholarAI": "apps", "MCP Marketplace": "tools", "The Film Theory Vault": "apps",
 };
 function groupsOf(p) { return GROUPS[p.name] || "apps"; }
@@ -832,11 +1020,16 @@ function renderArchiveCard(p, index) {
   if (p.live) links.push({ label: p.liveLabel || "Live", href: p.live });
   if (p.source) links.push({ label: "Source", href: p.source });
 
+  // A project with no screenshot yet shows its main result on a plain panel.
+  var cover = p.textCover ? `<span class="signal-kicker">${p.textCover[0]}</span><span class="signal-word">${p.textCover[1]}</span>`
+    : hasClip(coverSlug(p)) ? clipLayers(coverSlug(p), 1280, 800, "", false)
+    : '<img src="/img/cards/' + coverSlug(p) + coverExt(p) + '" alt="" width="900" height="563" loading="lazy" decoding="async" />';
+
   // The cover sits beside the name and the description it illustrates, so it is
   // decorative in context and announcing it again would only add noise.
   return `        <article class="cat-card reveal${index === 0 ? " cat-lead" : ""}" data-groups="${groupsOf(p)}" data-search="${searchText(p)}">
-          <div class="cat-media"${hasClip(coverSlug(p)) ? ' data-clip="/clips/' + coverSlug(p) + '.mp4"' : ""}>
-            ${hasClip(coverSlug(p)) ? clipLayers(coverSlug(p), 1280, 800, "", false) : '<img src="/img/cards/' + coverSlug(p) + coverExt(p) + '" alt="" width="900" height="563" loading="lazy" decoding="async" />'}
+          <div class="cat-media${p.textCover ? " cat-media-signal" : ""}"${hasClip(coverSlug(p)) ? ' data-clip="/clips/' + coverSlug(p) + '.mp4"' : ""}>
+            ${cover}
             <a class="cat-media-link" href="${nameHref}"${external} tabindex="-1" aria-hidden="true"></a>
             <span class="cat-num">${p.num}</span>
           </div>
@@ -1195,7 +1388,7 @@ ${fresh.map(renderRepoRow).join("\n")}
 function writeProjects() {
   var list = ARCHIVE.map(function (p) {
     var slug = coverSlug(p);
-    var icon = [".svg", ".png"].map(function (ext) { return "img/logos/projects/" + slug + ext; })
+    var icon = ["projects/", "repos/"].flatMap(function (dir) { return [".svg", ".png"].map(function (ext) { return "img/logos/" + dir + slug + ext; }); })
       .find(function (file) { return fs.existsSync(path.join(ROOT, file)); });
     var repo = /github\.com\/[^/]+\/([^/#?]+)/.exec(p.source || "");
     return {
@@ -1220,7 +1413,7 @@ function injectLive(indexHtml, gh) {
   var a = indexHtml.indexOf(LIVE_START);
   var b = indexHtml.indexOf(LIVE_END);
   if (a < 0 || b < a) throw new Error("index.html is missing the sync:live markers");
-  return indexHtml.slice(0, a + LIVE_START.length) + "\n" + renderReel() + renderLiveSection(gh) + "\n    " + indexHtml.slice(b);
+  return indexHtml.slice(0, a + LIVE_START.length) + "\n" + renderLiveSection(gh) + "\n    " + indexHtml.slice(b);
 }
 
 /* ============================================================

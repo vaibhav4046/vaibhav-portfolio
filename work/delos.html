@@ -93,19 +93,17 @@
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
       <a href="/#experience">Experience</a>
-      <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
-      <a href="/#about"><span>03</span> About</a>
-      <a href="/#contact"><span>04</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/#contact"><span>03</span> Contact</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -146,11 +144,15 @@
         <dl class="meta-block"><dt>Verified</dt><dd>79 endpoints · 14 / 14 regression · 0 console errors</dd></dl>
         </aside>
         <div class="prose">
-        <h2>The <span class="em">idea</span></h2>
-        <p>DelOS runs many agents in one browser desktop. Memory, tools, recovery and adaptation are built in. You watch the agents build apps live.</p>
-        <h2>Agent <span class="em">fleet</span></h2>
-        <p>Each agent runs in an xterm.js terminal with its own HydraDB tenant. This gives the isolation that git worktrees give on a local machine. If one LLM provider hits a rate limit, DelOS uses another of seven providers.</p>
-        <p>A memory browser shows a knowledge graph on HydraDB with a write guard. SSE streams plans, tool calls, recoveries and usage to the terminal. I built DelOS alone in 48 hours, with 79 endpoints.</p>
+        <h2><span class="em">Context</span></h2>
+        <p>DelOS runs many agents in one browser desktop. You watch the agents build apps live.</p>
+        <h2><span class="em">Actions</span></h2>
+        <p>I ran each agent in an xterm.js terminal with its own HydraDB tenant. If one LLM provider hits a rate limit, DelOS uses another of seven providers.</p>
+        <p>I added a memory browser that shows a knowledge graph on HydraDB with a write guard. SSE streams plans, tool calls, recoveries and usage to the terminal.</p>
+        <h2><span class="em">Results</span></h2>
+        <p>I built DelOS alone in 48 hours, with 79 endpoints. It passed 14 of 14 regression checks with 0 console errors.</p>
+        <h2><span class="em">Learnings</span></h2>
+        <p>Agents that run in parallel need isolation. A separate HydraDB tenant for each agent gives the isolation that git worktrees give on a local machine.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Agent fleet</b><span>Agents run in parallel, each with an isolated HydraDB tenant.</span></li>
@@ -167,9 +169,9 @@
       <span class="p-dir">Previous</span>
       <span class="p-name">Qyntra</span>
     </a>
-    <a class="next" href="/#contact">
+    <a class="next" href="/work/blue-moon">
       <span class="p-dir">Next</span>
-      <span class="p-name">Contact</span>
+      <span class="p-name">Blue Moon</span>
     </a>
   </nav>
   </main>
@@ -181,7 +183,6 @@
         <nav aria-label="Footer">
           <a href="/#work">Work</a>
           <a href="/work">Archive</a>
-          <a href="/#about">About</a>
           <a href="/#experience">Experience</a>
           <a href="/#contact">Contact</a>
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>

@@ -92,7 +92,7 @@ story = [
     Paragraph("Applied AI Engineer (Python, LLM systems)", role_style),
     Paragraph(
         "Liverpool, UK | +44 7544 537 860 | "
-        "<a href='mailto:vaibhavlalwani26969@gmail.com'>vaibhavlalwani26969@gmail.com</a> | "
+        "<a href='mailto:lalwanivaibhav079@gmail.com'>lalwanivaibhav079@gmail.com</a> | "
         "<a href='https://vaibhavlalwani.vercel.app'>Portfolio</a> | "
         "<a href='https://github.com/vaibhav4046'>GitHub</a> | "
         "<a href='https://linkedin.com/in/vaibhav-lalwani'>LinkedIn</a>",

@@ -6,10 +6,28 @@
   "image": "/img/logos/projects/yuzu.svg"
  },
  {
+  "name": "Provenant",
+  "repo": "provenant",
+  "url": "https://provenant-theta.vercel.app",
+  "image": "/img/logos/repos/provenant.png"
+ },
+ {
+  "name": "ClaimScope",
+  "repo": "claimscope",
+  "url": "https://claimscope-eta.vercel.app",
+  "image": "/img/logos/repos/claimscope.png"
+ },
+ {
   "name": "Blue Moon",
   "repo": "bluemoon",
   "url": "https://windfall-nine.vercel.app/",
   "image": "/img/logos/projects/blue-moon.svg"
+ },
+ {
+  "name": "Polira",
+  "repo": "slopgate",
+  "url": "https://slopgate-ten.vercel.app",
+  "image": "/img/logos/projects/polira.png"
  },
  {
   "name": "Koda",

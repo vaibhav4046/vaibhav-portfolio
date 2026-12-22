@@ -93,19 +93,17 @@
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
       <a href="/#experience">Experience</a>
-      <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
-      <a href="/#about"><span>03</span> About</a>
-      <a href="/#contact"><span>04</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/#contact"><span>03</span> Contact</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -146,11 +144,15 @@
         <dl class="meta-block"><dt>Status</dt><dd>Live, 97 tests green</dd></dl>
         </aside>
         <div class="prose">
-        <h2>The <span class="em">problem</span></h2>
+        <h2><span class="em">Context</span></h2>
         <p>A frontier model costs a lot for simple code. When it hits a rate limit, you lose the context. The next attempt starts from zero.</p>
-        <h2>How it <span class="em">works</span></h2>
-        <p>Leverage turns a repository and a goal into a task graph. Tests define each task. An auction scores each available model on task fit, past results and cost. The winner does that one task.</p>
-        <p>When a worker fails, Leverage writes a checkpoint with decisions, changed files, passed checks and remaining work. A new worker continues from it. A task is complete only when the tests pass. Claude, Codex or Cursor can use Leverage over MCP.</p>
+        <h2><span class="em">Actions</span></h2>
+        <p>I built Leverage to turn a repository and a goal into a task graph. Tests define each task. An auction scores each available model on task fit, past results and cost. The winner does that one task.</p>
+        <p>When a worker fails, Leverage writes a checkpoint with decisions, changed files, passed checks and remaining work. A new worker continues from it. Claude, Codex or Cursor can use Leverage over MCP.</p>
+        <h2><span class="em">Results</span></h2>
+        <p>Leverage won the RocketRide × SCU Buildathon. In the execution log, five workers built five billing modules in 41.6 seconds. All tests passed and paid inference was zero.</p>
+        <h2><span class="em">Learnings</span></h2>
+        <p>A new worker does not need the full context. A checkpoint that is 76 to 91 percent smaller lets the new worker continue.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Tests decide</b><span>A task is complete when the test runner passes. Then the full suite runs again and writes a proof pack.</span></li>
@@ -181,7 +183,6 @@
         <nav aria-label="Footer">
           <a href="/#work">Work</a>
           <a href="/work">Archive</a>
-          <a href="/#about">About</a>
           <a href="/#experience">Experience</a>
           <a href="/#contact">Contact</a>
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
