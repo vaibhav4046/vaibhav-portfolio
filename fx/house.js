@@ -2,23 +2,37 @@
    The newest pushes pulse. 2D canvas, no library. */
 import { W, H, GLASS, houseShape } from "./house-shape.js";
 
-const BUILD_MS = 2200;
+const BUILD_MS = 3000;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const ease = (t) => 1 - (1 - t) ** 3;
+const overshoot = (t) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
+const noise = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
 const LANGS = { TypeScript: "#2463eb", Python: "#f59e0b", Rust: "#ef4444", JavaScript: "#16a34a" };
 const colourOf = (project) => LANGS[project.language] || GLASS[project.name.length % GLASS.length];
 
 export function mountHouse(canvas, { reducedMotion = false } = {}) {
   const ctx = canvas.getContext("2d");
   const shape = houseShape();
+  // Every point of the house is a neuron. It starts somewhere else and flies home.
+  const byKey = new Map();
+  const neuron = ([x, y]) => {
+    const key = `${x | 0},${y | 0}`;
+    if (!byKey.has(key)) {
+      const n = byKey.size;
+      byKey.set(key, { tx: x, ty: y, x, y, sx: noise(n + 1) * W, sy: noise(n + 7) * H, delay: noise(n + 13) * 0.14 + (y / H) * 0.04 });
+    }
+    return byKey.get(key);
+  };
   const edges = [];
   shape.strokes.forEach(({ pts, weight }) => {
-    for (let i = 1; i < pts.length; i++) edges.push({ a: pts[i - 1], b: pts[i], weight, at: (H - (pts[i - 1][1] + pts[i][1]) / 2) / H });
+    for (let i = 1; i < pts.length; i++) edges.push({ a: neuron(pts[i - 1]), b: neuron(pts[i]), weight });
   });
-  const nodes = [...new Map(edges.flatMap((e) => [e.a, e.b]).map((p) => [`${p[0] | 0},${p[1] | 0}`, p])).values()];
-  // A few links across the glass make it a network and not only a drawing.
+  const nodes = [...byKey.values()];
+  // A few links across the glass keep it a network and not only a drawing.
   const links = [];
   nodes.forEach((p, i) => {
     const q = nodes[(i * 37 + 11) % nodes.length];
-    const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
+    const d = Math.hypot(p.tx - q.tx, p.ty - q.ty);
     if (d > 50 && d < 210) links.push([p, q]);
   });
   const signals = Array.from({ length: 34 }, (_, i) => ({ e: (i * 29) % edges.length, t: (i % 10) / 10, v: 0.7 + (i % 5) * 0.22, colour: GLASS[i % GLASS.length] }));
@@ -42,9 +56,6 @@ export function mountHouse(canvas, { reducedMotion = false } = {}) {
       if (img) {
         const side = Math.min(img.naturalWidth, img.naturalHeight) || 128;
         g.drawImage(img, 0, 0, side, side, 8, 8, 112, 112);
-      } else {
-        g.fillStyle = "#ffffff"; g.font = "800 54px Archivo, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-        g.fillText(project.name.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase(), 64, 68);
       }
       g.restore();
       g.lineWidth = 7; g.strokeStyle = colourOf(project);
@@ -80,14 +91,21 @@ export function mountHouse(canvas, { reducedMotion = false } = {}) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
     if (!born && seen) born = now;
-    // The house builds itself from the ground up the first time it is seen.
-    const built = reducedMotion ? 3 : born ? (now - born) / BUILD_MS : 0;
+    // 3 seconds: the scattered network pulls itself into the house, the glass
+    // lights up, then the projects come up into their windows.
+    const t = reducedMotion ? 1 : born ? clamp((now - born) / BUILD_MS) : 0;
     const s = now / 1000;
     ctx.clearRect(0, 0, w, h);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const n of nodes) {
+      const p = ease(clamp((t - n.delay) / 0.45));
+      n.x = n.sx + (n.tx - n.sx) * p;
+      n.y = n.sy + (n.ty - n.sy) * p;
+    }
 
-    shape.panes.forEach((p, i) => {
-      ctx.globalAlpha = p.alpha * Math.max(0, Math.min(1, built * 1.4 - 0.4)) * (0.86 + 0.14 * Math.sin(s * 0.8 + i));
+    const glass = clamp((t - 0.5) / 0.25);
+    if (glass) shape.panes.forEach((p, i) => {
+      ctx.globalAlpha = p.alpha * glass * (0.86 + 0.14 * Math.sin(s * 0.8 + i));
       ctx.fillStyle = p.colour;
       ctx.beginPath();
       p.pts.forEach(([x, y], k) => (k ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
@@ -95,45 +113,43 @@ export function mountHouse(canvas, { reducedMotion = false } = {}) {
     });
 
     ctx.strokeStyle = ink; ctx.fillStyle = ink;
-    ctx.globalAlpha = 0.13; ctx.lineWidth = 1;
+    ctx.globalAlpha = 0.13 + 0.2 * (1 - glass); ctx.lineWidth = 1;
     ctx.beginPath();
-    for (const [p, q] of links) if ((H - (p[1] + q[1]) / 2) / H < built) { ctx.moveTo(X(p[0]), Y(p[1])); ctx.lineTo(X(q[0]), Y(q[1])); }
+    for (const [p, q] of links) { ctx.moveTo(X(p.x), Y(p.y)); ctx.lineTo(X(q.x), Y(q.y)); }
     ctx.stroke();
 
-    ctx.globalAlpha = 0.9;
+    // The synapses are thin while the network moves and firm once it is a house.
+    const firm = ease(clamp((t - 0.25) / 0.35));
+    ctx.globalAlpha = 0.18 + 0.72 * firm;
     for (const e of edges) {
-      const grow = Math.max(0, Math.min(1, (built - e.at) * 4));
-      if (!grow) continue;
-      ctx.lineWidth = Math.max(0.6, e.weight * scale * 1.3);
-      ctx.beginPath();
-      ctx.moveTo(X(e.a[0]), Y(e.a[1]));
-      ctx.lineTo(X(e.a[0] + (e.b[0] - e.a[0]) * grow), Y(e.a[1] + (e.b[1] - e.a[1]) * grow));
-      ctx.stroke();
+      ctx.lineWidth = Math.max(0.6, e.weight * scale * 1.3 * (0.4 + 0.6 * firm));
+      ctx.beginPath(); ctx.moveTo(X(e.a.x), Y(e.a.y)); ctx.lineTo(X(e.b.x), Y(e.b.y)); ctx.stroke();
     }
     ctx.globalAlpha = 1;
     ctx.beginPath();
-    for (const [x, y] of nodes) if ((H - y) / H < built) { ctx.moveTo(X(x) + 3.2 * scale, Y(y)); ctx.arc(X(x), Y(y), 3.2 * scale, 0, 6.2832); }
+    for (const n of nodes) { ctx.moveTo(X(n.x) + 3.2 * scale, Y(n.y)); ctx.arc(X(n.x), Y(n.y), 3.2 * scale, 0, 6.2832); }
     ctx.fill();
 
     ctx.lineWidth = Math.max(2, 4 * scale);
-    if (built > 1) for (const sig of signals) {
+    if (t >= 0.55) for (const sig of signals) {
       sig.t += dt * sig.v;
       if (sig.t > 1) { sig.t = 0; sig.e = (sig.e + 53) % edges.length; }
       const { a, b } = edges[sig.e];
       const from = Math.max(0, sig.t - 0.45);
       ctx.strokeStyle = sig.colour;
       ctx.beginPath();
-      ctx.moveTo(X(a[0] + (b[0] - a[0]) * from), Y(a[1] + (b[1] - a[1]) * from));
-      ctx.lineTo(X(a[0] + (b[0] - a[0]) * sig.t), Y(a[1] + (b[1] - a[1]) * sig.t));
+      ctx.moveTo(X(a.x + (b.x - a.x) * from), Y(a.y + (b.y - a.y) * from));
+      ctx.lineTo(X(a.x + (b.x - a.x) * sig.t), Y(a.y + (b.y - a.y) * sig.t));
       ctx.stroke();
     }
 
     tiles.forEach((tile, i) => {
       const { x, y, r } = shape.slots[i];
-      const pop = Math.max(0, Math.min(1, (built - 0.6 - i * 0.012) * 3));
-      if (!pop) return;
-      const size = r * 2 * scale * pop * (tile === hover ? 1.3 : 1);
-      const bob = reducedMotion ? 0 : Math.sin(s * 1.1 + i * 1.7) * 1.6;
+      // Icons rise into place one after the other; the last one lands at 3 s.
+      const up = clamp((t - 0.55 - (i / tiles.length) * 0.27) / 0.18);
+      if (!up) return;
+      const size = r * 2 * scale * overshoot(up) * (tile === hover ? 1.3 : 1);
+      const bob = (reducedMotion ? 0 : Math.sin(s * 1.1 + i * 1.7) * 1.6) + (1 - ease(up)) * 46 * scale;
       if (tile.fresh && !reducedMotion) {
         const beat = (s * 0.7 + i * 0.23) % 1;
         ctx.globalAlpha = (1 - beat) * 0.7;

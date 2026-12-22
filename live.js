@@ -8,6 +8,7 @@
   var house = null;
   var projects = [];
   var latestRepos = [];
+  var marks = {};
 
   // The archive list, joined with GitHub. A repository that is not in the archive
   // yet gets its own window, so new work shows up by itself. Newest first.
@@ -21,7 +22,7 @@
       return Object.assign({}, p, repo ? { pushedAt: repo.pushedAt, language: repo.language } : {});
     });
     latestRepos.filter(function (r) { return !used.has(r.name.toLowerCase()); }).slice(0, 6).forEach(function (r) {
-      list.push({ name: r.name, url: r.homepage || r.url, image: null, pushedAt: r.pushedAt, language: r.language });
+      list.push({ name: r.name, url: r.homepage || r.url, image: marks[r.name.toLowerCase()] || marks._new || null, pushedAt: r.pushedAt, language: r.language });
     });
     // Projects with their own icon take the best windows, then by last push.
     list.sort(function (a, b) {
@@ -132,7 +133,9 @@
     Promise.all([
       import("/fx/house.js"),
       fetch("/data/projects.json").then(function (res) { return res.ok ? res.json() : []; }),
+      fetch("/data/repo-icons.json").then(function (res) { return res.ok ? res.json() : {}; }),
     ]).then(function (loaded) {
+      marks = loaded[2];
       house = loaded[0].mountHouse(houseCanvas, { reducedMotion: reduceMotion });
       projects = loaded[1];
       showHouse();

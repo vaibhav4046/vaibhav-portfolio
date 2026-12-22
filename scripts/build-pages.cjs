@@ -1206,6 +1206,12 @@ function writeProjects() {
     };
   });
   fs.writeFileSync(path.join(ROOT, "data", "projects.json"), JSON.stringify(list, null, 1) + "\n");
+  // Marks for repositories that are not in the archive, keyed by repository name.
+  var marks = {};
+  fs.readdirSync(path.join(ROOT, "img", "logos", "repos")).sort().forEach(function (file) {
+    marks[file.replace(/\.[^.]+$/, "")] = "/img/logos/repos/" + file;
+  });
+  fs.writeFileSync(path.join(ROOT, "data", "repo-icons.json"), JSON.stringify(marks, null, 1) + "\n");
 }
 
 const LIVE_START = "<!-- sync:live:start (generated from data/github.json by scripts/build-pages.cjs; edits inside are overwritten) -->";

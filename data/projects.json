@@ -15,7 +15,7 @@
   "name": "Koda",
   "repo": "koda",
   "url": "https://youtu.be/BdnPPS0LXpU",
-  "image": null
+  "image": "/img/logos/projects/koda.png"
  },
  {
   "name": "sounds-right",
@@ -33,13 +33,13 @@
   "name": "Avanti",
   "repo": "avanti",
   "url": "https://avanti-ebon.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/avanti.svg"
  },
  {
   "name": "Last Light",
   "repo": "last-light",
   "url": "https://last-light-eight.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/last-light.svg"
  },
  {
   "name": "STILL",
@@ -63,7 +63,7 @@
   "name": "Atkin",
   "repo": "atkin",
   "url": "https://atkin-app.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/atkin.png"
  },
  {
   "name": "XACT",
@@ -87,7 +87,7 @@
   "name": "skillister",
   "repo": "skillister",
   "url": "https://skillister.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/skillister.svg"
  },
  {
   "name": "FinalTab",
@@ -105,13 +105,13 @@
   "name": "Firebreak",
   "repo": "firebreak",
   "url": "https://datahub-firebreak.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/firebreak.svg"
  },
  {
   "name": "Veritas",
   "repo": "veritas",
   "url": "https://veritas-attest.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/veritas.svg"
  },
  {
   "name": "HydraSentry",
@@ -129,7 +129,7 @@
   "name": "Own Wiki",
   "repo": "mnemosyne",
   "url": "https://github.com/vaibhav4046/mnemosyne/releases/latest",
-  "image": null
+  "image": "/img/logos/projects/own-wiki.png"
  },
  {
   "name": "DRIP",
@@ -141,7 +141,7 @@
   "name": "Continuity",
   "repo": "continuity",
   "url": "https://continuity-six.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/continuity.svg"
  },
  {
   "name": "Keystone",
@@ -159,25 +159,25 @@
   "name": "RecallOps Cortex",
   "repo": "recallops",
   "url": "https://github.com/vaibhav4046/RecallOps",
-  "image": null
+  "image": "/img/logos/projects/recallops-cortex.svg"
  },
  {
   "name": "CIVICTAS",
   "repo": "civictas",
   "url": "https://civictas.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/civictas.png"
  },
  {
   "name": "Praxon",
   "repo": "praxon",
   "url": "https://praxon-hazel.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/praxon.png"
  },
  {
   "name": "Satonic",
   "repo": "satonic",
   "url": "https://github.com/vaibhav4046/satonic",
-  "image": null
+  "image": "/img/logos/projects/satonic.png"
  },
  {
   "name": "RecallOS",
@@ -189,13 +189,13 @@
   "name": "ReleaseRail",
   "repo": "releaserail",
   "url": "https://releaserail.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/releaserail.png"
  },
  {
   "name": "GLASSBOX",
   "repo": "glassbox",
   "url": "https://glassbox-gules.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/glassbox.svg"
  },
  {
   "name": "Qyntra",
@@ -225,7 +225,7 @@
   "name": "ScholarAI",
   "repo": "scholar.ai-chrome-extension",
   "url": "https://github.com/vaibhav4046/Scholar.AI-Chrome-Extension",
-  "image": null
+  "image": "/img/logos/projects/scholarai.png"
  },
  {
   "name": "MCP Marketplace",
@@ -237,6 +237,6 @@
   "name": "The Film Theory Vault",
   "repo": "film-theory-vault",
   "url": "https://film-theory-vault.vercel.app",
-  "image": null
+  "image": "/img/logos/projects/the-film-theory-vault.svg"
  }
 ]
