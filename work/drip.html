@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
@@ -95,7 +96,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -103,7 +104,7 @@
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
       <a href="/#contact"><span>03</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -142,15 +143,13 @@
         <dl class="meta-block"><dt>Status</dt><dd>Live, installable PWA</dd></dl>
         </aside>
         <div class="prose">
-        <h2><span class="em">Context</span></h2>
-        <p>DRIP builds outfits around your sneakers. The advice considers weather and material.</p>
-        <h2><span class="em">Actions</span></h2>
-        <p>I built two agents: a Stylist drafts a look, and a Critic improves it. KicksDB supplies live StockX resale prices, buy links and images. Search uses the full catalogue.</p>
-        <p>A camera scanner finds shoe colours with k-means, then the AI gives a verdict. I also added recommendations, a community feed, a lookbook, a voice stylist and a shop with many currencies.</p>
-        <h2><span class="em">Results</span></h2>
-        <p>DRIP is live, and you can install it as a mobile PWA.</p>
-        <h2><span class="em">Learnings</span></h2>
-        <p>One limit applies: basic browsing and styling work without API keys, but live AI and market data need provider keys.</p>
+        <ul class="bullet-list">
+          <li>I built DRIP to make outfits around your sneakers, with advice that considers weather and material.</li>
+          <li>One agent drafts the look and a second agent improves it, with live StockX resale prices from KicksDB.</li>
+          <li>A camera scanner reads the shoe colours, and the app also has a community feed, a voice stylist and a shop.</li>
+          <li>DRIP is live, and you can install it on a phone.</li>
+          <li>Browsing works without API keys, but live AI and market data need provider keys.</li>
+        </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Stylist and Critic</b><span>One agent drafts the look. A second agent improves it.</span></li>

@@ -80,6 +80,7 @@ export function mountNet(canvas, { reducedMotion = false, density = 1 } = {}) {
   }
 
   new ResizeObserver(build).observe(canvas);
+  window.addEventListener("modechange", build);
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(); }).observe(canvas);
   document.addEventListener("visibilitychange", run);
 }

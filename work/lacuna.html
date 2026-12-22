@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
@@ -95,7 +96,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -103,7 +104,7 @@
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
       <a href="/#contact"><span>03</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -144,16 +145,14 @@
         <dl class="meta-block"><dt>Status</dt><dd>Live, 2,408 Vitest tests, 30 of 30 live gates</dd></dl>
         </aside>
         <div class="prose">
-        <h2><span class="em">Context</span></h2>
-        <p>Agents that run for a long time fail when memory is old, conflicting or without evidence. A model can reason correctly from a fact that is no longer true.</p>
-        <h2><span class="em">Actions</span></h2>
-        <p>I built Lacuna, a memory layer on HydraDB. It links each claim to its source sentence. It links a correction to the old fact and does not overwrite it. It shows disagreements between sources.</p>
-        <p>You ask in plain English. Lacuna returns the current answer, the source, the timeline and any conflicts. You can use it from a web app, a CLI, an API or seven read-only MCP tools.</p>
-        <h2><span class="em">Results</span></h2>
-        <p>The final release had 453 graph nodes, 682 relationships and no orphan edge. A 64-question evaluation gave the same answers over MCP stdio, MCP HTTP and the CLI.</p>
-        <p>The release passed 30 of 30 live gates.</p>
-        <h2><span class="em">Learnings</span></h2>
-        <p>Correct reasoning is not enough when a fact is old. The memory must link each new fact to the fact that it replaces.</p>
+        <ul class="bullet-list">
+          <li>Long-running agents fail when their memory is old, conflicting or without evidence.</li>
+          <li>I built Lacuna, a memory layer on HydraDB that links each claim to its source sentence and keeps each old fact next to its correction.</li>
+          <li>You ask in plain English and get the answer, its source, its timeline and any conflicts, from a web app, a CLI, an API or seven read-only MCP tools.</li>
+          <li>The release passed 30 of 30 live gates, and 64 test questions gave the same answers over MCP stdio, MCP HTTP and the CLI.</li>
+          <li>Its graph has 453 nodes, 682 relationships and no orphan edge.</li>
+          <li>Correct reasoning is not enough when a fact is old, so each new fact must link to the fact that it replaces.</li>
+        </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Facts over time</b><span>A new fact links to the fact that it replaces. You can query the history.</span></li>

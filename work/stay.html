@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
@@ -95,7 +96,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -103,7 +104,7 @@
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
       <a href="/#contact"><span>03</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -144,18 +145,13 @@
         <dl class="meta-block"><dt>Status</dt><dd>Live, 1,774 unit tests, 270 browser tests, push path tested on the live site</dd></dl>
         </aside>
         <div class="prose">
-        <h2><span class="em">Context</span></h2>
-        <p>People with ADHD often know what to do but cannot start. A task list does not help them start. The first step must be small, and it must arrive at the correct moment.</p>
-        <h2><span class="em">Actions</span></h2>
-        <p>I built Stay alone. Stay listens in the browser with AssemblyAI streaming speech-to-text. It replies with AssemblyAI text-to-speech. It waits through pauses and learns the usual pause length on the device.</p>
-        <p>Stay gives one small first step and starts a timer if you ask. When the time ends, it speaks first and asks if you started.</p>
-        <p>With your permission, Stay also sends messages when the app is closed. It sends a maximum of two calm messages a day, and one when a focus block ends. Your phone writes each message, so the server never sees the task.</p>
-        <h2><span class="em">Results</span></h2>
-        <p>I submitted Stay on 5 November 2026. It was one of 9 project winners at Hack into Speech by AssemblyAI, from 112 submissions.</p>
-        <p>Stay has 1,774 unit tests and 270 browser tests. I tested the push path on the live site.</p>
-        <h2><span class="em">Learnings</span></h2>
-        <p>All speech tests used synthetic speakers. No person has tested the voice in a real room, so a test with people is still necessary.</p>
-        <p>Stay is not a crisis service and gives no medication advice.</p>
+        <ul class="bullet-list">
+          <li>People with ADHD often know what to do but cannot start, and a task list does not help them.</li>
+          <li>I built Stay alone: it listens with AssemblyAI, gives one small first step and speaks first when the timer ends.</li>
+          <li>With your permission, it sends at most two calm messages a day, and one when a focus block ends. Your phone writes each one, so the server never sees the task.</li>
+          <li>Stay was one of 9 project winners from 112 submissions at Hack into Speech by AssemblyAI, and it has 1,774 unit tests and 270 browser tests.</li>
+          <li>All speech tests used synthetic voices, so a test with people in a real room is still necessary. Stay is not a crisis service and gives no medication advice.</li>
+        </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Waits through pauses</b><span>Stay keeps your turn open when you stop. It learns how long to wait.</span></li>

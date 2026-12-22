@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
   <link rel="stylesheet" href="/live.css" />
@@ -95,7 +96,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -103,7 +104,7 @@
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
       <a href="/#contact"><span>03</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -140,14 +141,12 @@
         <dl class="meta-block"><dt>Data</dt><dd>240,000 simulated claims, no real claimant data</dd></dl>
         </aside>
         <div class="prose">
-        <h2><span class="em">Context</span></h2>
-        <p>Insurers must find fraud in motor claims, and real claim data is private.</p>
-        <h2><span class="em">Actions</span></h2>
-        <p>I built a simulator with 240,000 UK motor claims and seven fraud types, with real STATS19 collision data. I compared a LightGBM model with 13 rules.</p>
-        <h2><span class="em">Results</span></h2>
-        <p>PR-AUC was 0.902, against 0.709 for the rules, on the simulated 2024 test set. This is a simulated benchmark.</p>
-        <h2><span class="em">Learnings</span></h2>
-        <p>The model does not reliably find a fraud type that it did not see in training.</p>
+        <ul class="bullet-list">
+          <li>Insurers must find fraud in motor claims, but real claim data is private.</li>
+          <li>I built a simulator with 240,000 UK motor claims, seven fraud types and real STATS19 collision data.</li>
+          <li>On its simulated 2024 test set, a LightGBM model reached a PR-AUC of 0.902, against 0.709 for 13 rules.</li>
+          <li>The model does not reliably find a fraud type that it did not see in training.</li>
+        </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Simulator</b><span>It makes claims with seven fraud types.</span></li>

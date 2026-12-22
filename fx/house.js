@@ -203,6 +203,7 @@ export function mountHouse(canvas, { reducedMotion = false } = {}) {
   });
 
   new ResizeObserver(resize).observe(canvas);
+  window.addEventListener("modechange", resize);
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(); }).observe(canvas);
   document.addEventListener("visibilitychange", run);
 
