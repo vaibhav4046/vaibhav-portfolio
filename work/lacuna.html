@@ -93,19 +93,17 @@
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
       <a href="/#experience">Experience</a>
-      <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
-      <a href="/#about"><span>03</span> About</a>
-      <a href="/#contact"><span>04</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/#contact"><span>03</span> Contact</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -143,15 +141,19 @@
         <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
         <dl class="meta-block"><dt>Recognition</dt><dd>Hack Hydra 2026 entry, Track 3</dd></dl>
         <dl class="meta-block"><dt>Stack</dt><dd>HydraDB · TypeScript · Node.js · MCP · Vitest</dd></dl>
-        <dl class="meta-block"><dt>Status</dt><dd>Live, 2,348 Vitest tests, 30 of 30 live gates</dd></dl>
+        <dl class="meta-block"><dt>Status</dt><dd>Live, 2,408 Vitest tests, 30 of 30 live gates</dd></dl>
         </aside>
         <div class="prose">
-        <h2>The <span class="em">problem</span></h2>
+        <h2><span class="em">Context</span></h2>
         <p>Agents that run for a long time fail when memory is old, conflicting or without evidence. A model can reason correctly from a fact that is no longer true.</p>
-        <h2>How it <span class="em">works</span></h2>
-        <p>Lacuna is a memory layer on HydraDB. It links each claim to its source sentence. It links a correction to the old fact and does not overwrite it. It shows disagreements between sources.</p>
+        <h2><span class="em">Actions</span></h2>
+        <p>I built Lacuna, a memory layer on HydraDB. It links each claim to its source sentence. It links a correction to the old fact and does not overwrite it. It shows disagreements between sources.</p>
         <p>You ask in plain English. Lacuna returns the current answer, the source, the timeline and any conflicts. You can use it from a web app, a CLI, an API or seven read-only MCP tools.</p>
+        <h2><span class="em">Results</span></h2>
         <p>The final release had 453 graph nodes, 682 relationships and no orphan edge. A 64-question evaluation gave the same answers over MCP stdio, MCP HTTP and the CLI.</p>
+        <p>The release passed 30 of 30 live gates.</p>
+        <h2><span class="em">Learnings</span></h2>
+        <p>Correct reasoning is not enough when a fact is old. The memory must link each new fact to the fact that it replaces.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Facts over time</b><span>A new fact links to the fact that it replaces. You can query the history.</span></li>
@@ -182,7 +184,6 @@
         <nav aria-label="Footer">
           <a href="/#work">Work</a>
           <a href="/work">Archive</a>
-          <a href="/#about">About</a>
           <a href="/#experience">Experience</a>
           <a href="/#contact">Contact</a>
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>

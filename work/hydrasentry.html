@@ -93,19 +93,17 @@
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
       <a href="/#experience">Experience</a>
-      <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
       <a class="is-active" aria-current="page" href="/work"><span>01</span> Work</a>
       <a href="/#experience"><span>02</span> Experience</a>
-      <a href="/#about"><span>03</span> About</a>
-      <a href="/#contact"><span>04</span> Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=744f97ea" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
+      <a href="/#contact"><span>03</span> Contact</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=722fa02c" target="_blank" rel="noopener"><span>PDF</span> Résumé</a>
     </nav>
   </header>
 
@@ -145,11 +143,15 @@
         <dl class="meta-block"><dt>Status</dt><dd>Live, no login</dd></dl>
         </aside>
         <div class="prose">
-        <h2>The <span class="em">problem</span></h2>
-        <p>An attacker can poison the memory of an agent. One bad entry in a vector store can change each future run. Prompt firewalls do not see it, because the poison is in retrieved data.</p>
-        <h2>How it <span class="em">works</span></h2>
-        <p>HydraSentry runs the agent with clean context and with poisoned context, then scores the difference. It traces the bad data through the HydraDB query_paths graph. An MCP firewall blocks the unsafe action.</p>
-        <p>It saves each incident in a signed Memory Integrity Certificate that you can verify offline. It runs on Supabase Postgres for many tenants. It detects paraphrase attacks with embeddings. It maps its controls to the OWASP Agentic Top 10.</p>
+        <h2><span class="em">Context</span></h2>
+        <p>An attacker can poison the memory of an agent. One bad entry in a vector store can change each future run.</p>
+        <h2><span class="em">Actions</span></h2>
+        <p>I built HydraSentry to run the agent with clean context and with poisoned context, then score the difference. It traces the bad data through the HydraDB query_paths graph. An MCP firewall blocks the unsafe action.</p>
+        <p>It saves each incident in a signed Memory Integrity Certificate. It runs on Supabase Postgres for many tenants. It detects paraphrase attacks with embeddings. It maps its controls to the OWASP Agentic Top 10.</p>
+        <h2><span class="em">Results</span></h2>
+        <p>HydraSentry won the HydraDB Build Blitz. The live demo needs a sign-in. You can verify each certificate offline.</p>
+        <h2><span class="em">Learnings</span></h2>
+        <p>Prompt firewalls do not see poison in retrieved data. A defence must also check that data and the behaviour of the agent.</p>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Behaviour replay</b><span>It compares the agent behaviour on clean and poisoned context.</span></li>
@@ -180,7 +182,6 @@
         <nav aria-label="Footer">
           <a href="/#work">Work</a>
           <a href="/work">Archive</a>
-          <a href="/#about">About</a>
           <a href="/#experience">Experience</a>
           <a href="/#contact">Contact</a>
           <a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a>
