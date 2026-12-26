@@ -4,3 +4,4 @@ package-lock.json
 .claude/
 docs/_verify-*
 scripts/auto-deploy.log
+.venv/
