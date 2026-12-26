@@ -213,42 +213,54 @@
 
 
 
-  /* Silent preview clips. Each [data-clip] holds a poster image and an empty <video>; the clip is fetched and played only
-     when the card is hovered or focused (mouse), or when it is mostly on screen (touch, and clips marked data-autoplay).
-     Nothing downloads on load, a visitor who asked for less motion or for saved data keeps the poster, and with no
-     script the poster is simply the picture. */
+  /* Recorded demos. Each [data-clip] card holds a poster; a click or Enter on it fetches and plays the clip, a second
+     one stops it. Clips marked data-autoplay (case study figures) play on screen unless motion or data is reduced. */
   function initClips() {
     var hosts = all("[data-clip]");
-    if (!hosts.length || reduceMotion) return;
-    try { if (navigator.connection && navigator.connection.saveData) return; } catch (error) {}
-    var fine = false;
-    try { fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (error) {}
-    root.classList.add("clips-on");
+    if (!hosts.length) return;
     var current = null;
+    var saveData = false;
+    try { saveData = !!(navigator.connection && navigator.connection.saveData); } catch (error) {}
 
     function videoOf(host) {
       var video = host.querySelector("video");
-      if (video && !video.getAttribute("src")) video.setAttribute("src", host.getAttribute("data-clip"));
+      if (!video) {
+        video = document.createElement("video");
+        video.className = "clip-video";
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute("aria-hidden", "true");
+        host.appendChild(video);
+      }
+      if (!video.getAttribute("src")) video.setAttribute("src", host.getAttribute("data-clip"));
       return video;
+    }
+    function label(host, playing) {
+      var button = host.querySelector(".demo-btn");
+      if (!button) return;
+      button.setAttribute("aria-pressed", playing ? "true" : "false");
+      button.firstChild.textContent = playing ? "Stop demo" : "Play demo";
     }
     function stop(host) {
       var video = host.querySelector("video");
       host.classList.remove("is-playing");
+      label(host, false);
       if (video) { try { video.pause(); video.currentTime = 0; } catch (error) {} }
       if (current === host) current = null;
     }
     function play(host) {
-      if (current && current !== host && !current.hasAttribute("data-autoplay")) stop(current);
+      if (current && current !== host) stop(current);
       var video = videoOf(host);
-      if (!video) return;
       if (!host.hasAttribute("data-autoplay")) current = host;
+      host.classList.add("is-playing");
+      label(host, true);
       var started = video.play();
-      if (started && started.then) started.then(function () { host.classList.add("is-playing"); }).catch(function () {});
-      else host.classList.add("is-playing");
+      if (started && started.catch) started.catch(function () { stop(host); });
     }
 
     var watcher = null;
-    if ("IntersectionObserver" in window) {
+    if (!reduceMotion && !saveData && "IntersectionObserver" in window) {
       watcher = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) play(entry.target);
@@ -258,13 +270,18 @@
     }
 
     hosts.forEach(function (host) {
-      var auto = host.hasAttribute("data-autoplay");
-      if (auto || !fine) { if (watcher) watcher.observe(host); return; }
-      var scope = host.closest("article") || host;
-      scope.addEventListener("pointerenter", function () { play(host); });
-      scope.addEventListener("pointerleave", function () { stop(host); });
-      scope.addEventListener("focusin", function () { play(host); });
-      scope.addEventListener("focusout", function () { stop(host); });
+      if (host.hasAttribute("data-autoplay")) { if (watcher) watcher.observe(host); return; }
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "demo-btn";
+      button.setAttribute("aria-pressed", "false");
+      var text = document.createElement("span");
+      text.textContent = "Play demo";
+      button.appendChild(text);
+      var name = host.getAttribute("data-name") || (host.closest("article") && host.closest("article").querySelector("h2, h3").textContent.replace(/[^\w .-]/g, "").trim());
+      if (name) { var hidden = document.createElement("b"); hidden.className = "sr-only"; hidden.textContent = " of " + name; button.appendChild(hidden); }
+      button.addEventListener("click", function () { if (host.classList.contains("is-playing")) stop(host); else play(host); });
+      host.appendChild(button);
     });
 
     document.addEventListener("visibilitychange", function () { if (document.hidden && current) stop(current); });

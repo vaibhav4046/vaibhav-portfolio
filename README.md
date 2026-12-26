@@ -17,8 +17,8 @@ A fast, proof-first portfolio for LLM applications, retrieval systems and AI age
 
 ## What makes it different
 
-- **Ink on paper:** the same language as the GitHub profile, with a house of projects drawn as a neural network on a 2D canvas, with no library.
-- **Proof over project grids:** five projects lead with the problem, what was built, one measured result, its limit, code and live links.
+- **Ink on paper:** the same language as the GitHub profile, with a globe of the featured projects on a 2D canvas, with no library.
+- **Proof over project grids:** five projects lead with the problem, what was built, one measured result, a recorded demo, code and live links.
 - **Readable by default:** black ink and paper white; restrained motion; visible focus; semantic headings.
 - **Progressive enhancement:** the portfolio content remains usable if JavaScript, animation or the canvas is unavailable.
 - **Mobile-aware:** accessible navigation, compact layouts, capped canvas density and a 30 fps mobile render budget.
@@ -41,7 +41,7 @@ A fast, proof-first portfolio for LLM applications, retrieval systems and AI age
 | `fx.js`, `fx.css` | Motion layer: split titles, magnetic controls |
 | `ink.css` | The ink theme, the hero and the black bands |
 | `fx/neural.js` | The quiet network behind every page |
-| `fx/house.js`, `fx/house-shape.js` | The hero: a house of projects, drawn as a network; `data/projects.json` fills its windows |
+| `fx/globe.js` | The hero globe: places the featured project links on a canvas sphere |
 | `live.js` | Mounts the two canvases |
 | `scripts/build-pages.cjs` | Canonical archive and case-study data/templates |
 | `scripts/build-covers.py` | Archive card covers in `img/cards/` (screenshots plus generated dot-matrix art) |

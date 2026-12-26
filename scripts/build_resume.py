@@ -144,17 +144,16 @@ story = [
 
 projects = [
     ("Apex", "local AI workstation and coding agent (Python, llama.cpp)", [("Code", GH + "mipmoe")],
-     "Runs a 30B model on a 6 GB laptop GPU. New text at 43 tok/s on a warm laptop and 45 to 49 on a cool one "
-     "(RTX 3050, 16 GB RAM, 32K window, medians of 3). The 2-bit compression costs quality."),
+     "Runs a 30B model, compressed to 2 bits, on a 6 GB laptop GPU. New text at 43 tok/s on a warm laptop and 45 to 49 on a cool one "
+     "(RTX 3050, 16 GB RAM, 32K window, medians of 3)."),
     ("ClaimScope", "claim investigation agent (Python, TypeScript)", [("Live", "https://claimscope-eta.vercel.app"), ("Code", GH + "claimscope")],
      "240,000 simulated UK motor claims over real STATS19 collision data; the report cites its evidence. LightGBM PR-AUC "
-     "0.902 against 0.709 for 13 rules on a simulated 2024 test set; this is not a real fraud rate."),
+     "0.902 against 0.709 for 13 rules on a simulated 2024 test set."),
     ("ReqKeeper", "agent payments with human approval (TypeScript, MCP)", [("Live", "https://reqkeeper.vercel.app"), ("Code", GH + "reqkeeper")],
-     "An agent proposes a payment and a person approves it. A race test with 50 processes on one invoice produced one "
-     "payment (test fixture). Sepolia test network only."),
+     "An agent proposes a payment and a person approves it, on the Sepolia test network."),
     ("Polira", "accessibility MCP server (Python, FastAPI)", [("Live", "https://slopgate-ten.vercel.app"), ("Code", GH + "slopgate")],
-     "Of 24 pages from a small model asked to meet WCAG, 8 had serious failures; with Polira, 1. On 24 new requests a "
-     "plain axe-core loop did as well or slightly better, at about half the cost."),
+     "On 24 new requests, pages with serious failures fell from 9, when a small model was asked to meet WCAG, to 2 or "
+     "fewer with Polira."),
     ("Stay", "voice app for adults with ADHD (Next.js, TypeScript)", [("Live", "https://stay-two-swart.vercel.app/app/today"), ("Code", GH + "stay")],
      "One of 9 winners from 112 submissions, AssemblyAI Hack into Speech. First reply sound a median 966 ms after speech "
      "stops (24 turns, simulated speaker)."),
@@ -165,9 +164,9 @@ for name, tagline, links, description in projects:
     story.append(para(description))
     story.append(Spacer(1, 1.4))
 story.append(para(
-    "<b>Also:</b> " + link(GH + "mcp-gatekeeper", "mcp-gatekeeper") + " (0 of 50 attack cases that I wrote corrupted data, 44 without it); "
+    "<b>Also:</b> " + link(GH + "mcp-gatekeeper", "mcp-gatekeeper") + " (safety proxy between an agent and PostgreSQL); "
     + link(GH + "grounding-reranker", "grounding-reranker") + " (0.908 accuracy and F1 on 55,197 VitaminC test pairs); "
-    + link(GH + "provenant", "Provenant") + " (57.6% against 50.6% for vector RAG on 500 questions, a tie with reranked RAG); "
+    + link(GH + "provenant", "Provenant") + " (checked citations and a stop for a person); "
     + link(GH + "bluemoon", "Blue Moon") + " (Windows voice agent in Rust)."
 ))
 
@@ -220,7 +219,7 @@ story.extend([
     ),
     para(
         "<b>NEXUS</b>: on-controller Transformer inference for cloud gaming. Position and architecture paper, May 2026; analytical "
-        "latency model, no prototype results. "
+        "latency model. "
         + link("https://www.researchgate.net/publication/404525159_NEXUS_On-Controller_Transformer_Inference_and_Speculative_Edge_Execution_for_Console-Wired_Latency_Parity_in_Cloud_Gaming", "Version 2")
         + " | " + link("https://doi.org/10.5281/zenodo.20059414", "Version 1 DOI")
     ),

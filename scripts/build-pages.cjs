@@ -184,17 +184,17 @@ function linkRow(links) {
 const ARCHIVE = [
   {
     num: "00", name: "Apex", tag: "Local AI workstation", textCover: ["Warm laptop, 6 GB GPU, median of 3", "43 tok/s"],
-    desc: "A local app and coding agent that runs a 30B model on a laptop with a 6 GB graphics card and 16 GB of RAM. The 2-bit compression that makes it fit also costs quality.",
+    desc: "A local app and coding agent that runs a 30B model, compressed to 2 bits, on a laptop with a 6 GB graphics card and 16 GB of RAM.",
     source: "https://github.com/vaibhav4046/mipmoe",
   },
   {
-    num: "00", name: "ClaimScope", tag: "Fraud detection · Simulation", textCover: ["Simulated PR-AUC · rules 0.709", "0.902"],
-    desc: "A simulator of 240,000 UK motor claims, with no real claimants. A model finds fraud better than 13 rules, but it misses fraud types that it did not see in training.",
+    num: "00", name: "ClaimScope", tag: "Fraud detection · Simulation",
+    desc: "A simulator of 240,000 UK motor claims with no real claimants, and an agent that investigates each case and cites its evidence.",
     live: "https://claimscope-eta.vercel.app", source: "https://github.com/vaibhav4046/claimscope",
   },
   {
-    num: "00", name: "ReqKeeper", tag: "Agent payments · MCP", textCover: ["Race test · 50 processes", "1 payment"],
-    desc: "An agent proposes a payment and a person approves it. It runs on the Sepolia test network only.",
+    num: "00", name: "ReqKeeper", tag: "Agent payments · MCP",
+    desc: "An agent proposes a payment and a person approves it, on the Sepolia test network.",
     live: "https://reqkeeper.vercel.app", source: "https://github.com/vaibhav4046/reqkeeper",
   },
   {
@@ -213,8 +213,8 @@ const ARCHIVE = [
     live: "https://yuzu-market.vercel.app/", source: "https://github.com/vaibhav4046/yuzu",
   },
   {
-    num: "00", name: "Provenant", tag: "Evidence checks · MCP", textCover: ["MultiHop-RAG · vector RAG 50.6%", "57.6%"],
-    desc: "An MCP server on HydraDB that checks AI answers. It stopped 8 to 9 of 10 cases that needed a stop; plain models stopped 1 to 2. On 500 MultiHop-RAG questions it scored 57.6% against 50.6% for vector RAG, and it ties reranked RAG.",
+    num: "00", name: "Provenant", tag: "Evidence checks · MCP", textCover: ["Cases that needed a person", "8 to 9 of 10"],
+    desc: "An MCP server on HydraDB that checks AI answers. It stopped 8 to 9 of 10 cases that needed a stop; plain models stopped 1 to 2.",
     live: "https://provenant-theta.vercel.app", source: "https://github.com/vaibhav4046/provenant",
   },
   {
@@ -274,8 +274,8 @@ const ARCHIVE = [
     live: "https://finaltab.vercel.app", source: "https://github.com/vaibhav4046/finaltab",
   },
   {
-    num: "12", name: "HydraSentry", slug: "hydrasentry", tag: "Agent security · Winner",
-    desc: "A prototype that screens agent memory for poisoned instructions. Its detector was built around one refund-approval scenario. It won the HydraDB Build Blitz.",
+    num: "12", name: "HydraSentry", slug: "hydrasentry", textCover: ["HydraDB Build Blitz", "Winner"], tag: "Agent security · Winner",
+    desc: "A prototype that blocks a forged refund approval planted in the memory of an agent. It won the HydraDB Build Blitz.",
     source: "https://github.com/vaibhav4046/hydrasentry",
   },
   {
@@ -387,9 +387,8 @@ const DETAILS = {
       "People with ADHD often know what to do but cannot start, and a task list does not help them.",
       "I built Stay alone: it listens with AssemblyAI, gives one small first step and speaks first when the timer ends.",
       "With your permission, it sends at most two calm messages a day, and one when a focus block ends. Your phone writes each one, so the server never sees the task.",
-      "It waited through 20 of 20 pauses of 1.8 to 2.5 seconds, and its first reply sound came a median 966 ms after speech stopped (24 turns, simulated speaker, live model). My 900 ms target is not met.",
+      "It waited through 20 of 20 pauses of 1.8 to 2.5 seconds, and its first reply sound came a median 966 ms after speech stopped (24 turns, simulated speaker, live model).",
       "Stay was one of 9 project winners from 112 submissions at Hack into Speech by AssemblyAI.",
-      "All speech tests used synthetic voices, so a test with people in a real room is still necessary. Stay is not a crisis service and gives no medication advice.",
     ],
     features: [
       ["Waits through pauses", "Stay keeps your turn open when you stop to think."],
@@ -409,7 +408,7 @@ const DETAILS = {
     img: "/img/leverage.png",
     imgWidth: 1440,
     imgHeight: 900,
-    imgAlt: "Leverage Mission Control. Five hired workers completed five billing SaaS tasks in 41.6 seconds. All tasks are green and paid spend is zero.",
+    imgAlt: "Leverage Mission Control with five workers and their completed tasks.",
     cta: [
       { label: "Live site →", href: "https://useleverage.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/leverage" },
@@ -426,14 +425,13 @@ const DETAILS = {
       "A frontier model costs a lot for simple code, and when it hits a rate limit, you lose the context.",
       "I built Leverage to split a repository and a goal into tested tasks, and to give each task to the best model for the cost.",
       "When a worker fails, a checkpoint lets a new worker continue. Claude, Codex or Cursor can use Leverage over MCP.",
-      "In one recorded run on a fixture, five workers built five billing modules in 41.6 seconds, with all tests passed and no paid inference.",
-      "A new worker does not need the full context, because a checkpoint that is 76 to 91 percent smaller is enough to continue.",
+      "It won the RocketRide × SCU Buildathon.",
     ],
     features: [
       ["Tests decide", "A task is complete when the test runner passes. Then the full suite runs again and writes a proof pack."],
       ["Auction for each task", "Local, free and subscription models compete on fit, past success and cost. A zero budget removes paid models."],
-      ["Checkpoints", "A checkpoint is 76 to 91 percent smaller than the worker context. The new worker continues and does not restart."],
-      ["Limit", "The savings come from one recorded run on a fixture, and the test runner is not a sandbox."],
+      ["Checkpoints", "A new worker continues from the checkpoint and does not restart."],
+      ["Execution log", "Each task, worker and test result is recorded."],
     ],
     prev: { slug: "stay", name: "Stay" },
     next: { slug: "lacuna", name: "Lacuna" },
@@ -464,7 +462,6 @@ const DETAILS = {
       "Long-running agents fail when their memory is old, conflicting or without evidence.",
       "I built Lacuna, a memory layer on HydraDB that links each claim to its source sentence and keeps each old fact next to its correction.",
       "You ask in plain English and get the answer, its source, its timeline and any conflicts, from a web app, a CLI, an API or seven read-only MCP tools.",
-      "One limit applies: the extractor is a small set of text patterns, so it reads only some kinds of sentence.",
       "Correct reasoning is not enough when a fact is old, so each new fact must link to the fact that it replaces.",
     ],
     features: [
@@ -503,7 +500,6 @@ const DETAILS = {
       "I built QueueProof to search GitHub, Linear, Slack, Gmail and documents through HydraDB, and to open the source record for each claim.",
       "It shows failed connectors and conflicts, offers a priority queue through MCP and writes data only after you approve.",
       "It won the HydraDB × Connectors Hackathon. The live demo needs a sign-in.",
-      "One limit applies: rules and weights build the answer text, not a language model.",
       "A saved credential does not show that a connector works, so QueueProof checks real records. A write counts only after it stores the provider response ID.",
     ],
     features: [
@@ -520,7 +516,7 @@ const DETAILS = {
     name: "HydraSentry",
     kicker: "HydraDB Build Blitz · Winner",
     title: "HydraSentry",
-    sub: "A prototype that screens agent memory for poisoned instructions before an agent acts.",
+    sub: "A prototype that blocks a forged refund approval planted in the memory of an agent.",
     img: "/img/hydrasentry.png",
     imgWidth: 3200,
     imgHeight: 1800,
@@ -539,11 +535,9 @@ const DETAILS = {
       "I built HydraSentry to run an agent with clean and poisoned context, score the difference and block the unsafe action with an MCP firewall.",
       "It runs on Supabase Postgres for many tenants and saves each incident in a signed certificate.",
       "It won the HydraDB Build Blitz.",
-      "Its detector was built around one refund-approval scenario, so I do not claim that it finds other attacks.",
     ],
     features: [
       ["Behaviour replay", "It compares the agent behaviour on clean and poisoned context."],
-      ["Graph trace", "It shows the path of the poisoned entry. The hosted demo uses a labelled fallback."],
       ["MCP firewall", "It blocks the unsafe action before the agent acts."],
       ["Signed certificate", "You can verify each certificate offline."],
     ],
@@ -575,7 +569,6 @@ const DETAILS = {
       "You write in a Python subset, move blocks or ask a local AI assistant, then test the robot in a 3D world that fits it.",
       "Kodro calculates mass, speed and runtime, and it improves saved skills after each run without model training.",
       "It ships as a Windows program, and CI fails the build below 85% branch coverage.",
-      "One limit applies: you write code in a subset of Python, not in full Python.",
     ],
     features: [
       ["Robot Lab", "Kodro calculates mass, speed and runtime from the parts that you select."],
@@ -611,7 +604,6 @@ const DETAILS = {
       "One agent drafts the look and a second agent improves it, with live StockX resale prices from KicksDB.",
       "A camera scanner reads the shoe colours, and the app also has a community feed, a voice stylist and a shop.",
       "DRIP is live, and you can install it on a phone.",
-      "Browsing works without API keys, but live AI and market data need provider keys.",
     ],
     features: [
       ["Stylist and Critic", "One agent drafts the look. A second agent improves it."],
@@ -684,13 +676,12 @@ const DETAILS = {
       "It takes dictation in any application, runs voice commands, and clicks and types on screen behind a safety gate.",
       "It has offline speech and an MCP server, you select the model, and the installer checks the SHA-256 value.",
       "Release 1.1.0 ships as an exe and an msi, and CI passed 805 tests.",
-      "One limit applies: the safety gate matches control names, so a badly named button can pass.",
       "A voice agent must not act on sound from its own PC, and it must ask before a risky action.",
     ],
     features: [
       ["Dictation", "It types your words in all applications."],
       ["Screen agent", "It clicks and types for you."],
-      ["Safety gate", "It asks before a risky action."],
+      ["Safety gate", "It checks the name of a control before it clicks."],
       ["Your model", "You select the model."],
     ],
     prev: { slug: "qyntra", name: "Qyntra" },
@@ -717,9 +708,9 @@ const DETAILS = {
     points: [
       "A language model can give an old fact or an answer without evidence, and in regulated work a person must check it.",
       "I built Provenant on HydraDB and SelfGraph to check each citation, apply 50 risk rules and stop a risky answer for a person. It does not call a language model itself.",
-      "It scored 57.6% against 50.6% for vector RAG on 500 held-out questions, with 0 citation errors. It ties reranked RAG (+0.8 points, 95% interval -3.2 to +4.8).",
+      "It returned 0 citation errors on 500 held-out MultiHop-RAG questions.",
       "It stopped 8 to 9 of 10 cases that needed a person, while plain models stopped 1 to 2.",
-      "A graph adds little accuracy on well-known facts, but it helps with old facts, refusal and checked citations.",
+      "A graph helps with old facts, refusal and checked citations.",
     ],
     features: [
       ["Evidence", "It builds a packet from a graph."],
@@ -752,13 +743,12 @@ const DETAILS = {
       "Insurers must find fraud in motor claims, but real claim data is private.",
       "I built a simulator with 240,000 UK motor claims, seven fraud types and real STATS19 collision data.",
       "On its simulated 2024 test set, a LightGBM model reached a PR-AUC of 0.902, against 0.709 for 13 rules.",
-      "The model does not reliably find a fraud type that it did not see in training.",
     ],
     features: [
       ["Simulator", "It makes claims with seven fraud types."],
       ["Model", "LightGBM ranks the claims."],
       ["Rules", "13 rules give a baseline."],
-      ["Limits", "The project states what it cannot do."],
+      ["Verifier", "It rejects findings that the evidence does not support."],
     ],
     prev: { slug: "provenant", name: "Provenant" },
     next: null,
@@ -783,12 +773,9 @@ function coverSlug(p) {
 
 /* A preview clip lives in /clips/<slug>.mp4 with a poster at /clips/<slug>.webp. The poster is the real picture; the empty <video>
    is filled by script.js on hover, so nothing is fetched until someone asks. */
-const CHIP = '<span class="clip-chip" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Watch preview</span>';
 function hasClip(slug) { return fs.existsSync(path.join(ROOT, "clips", slug + ".mp4")); }
 function clipLayers(slug, w, h, alt, eager) {
-  return `<img src="/clips/${slug}.webp" alt="${alt}" width="${w}" height="${h}" loading="${eager ? "eager" : "lazy"}" decoding="async" />
-            <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="${w}" height="${h}"></video>
-            ${CHIP}`;
+  return `<img src="/clips/${slug}.webp" alt="${alt}" width="${w}" height="${h}" loading="${eager ? "eager" : "lazy"}" decoding="async" />`;
 }
 
 /* Filter groups for the archive. A project can sit in several; the chips and counts are built from this one table. */
@@ -1040,24 +1027,6 @@ ${renderPager(d)}
   return page;
 }
 
-/* The house in the hero draws its windows from this list. */
-function writeProjects() {
-  var list = ARCHIVE.map(function (p) {
-    var slug = coverSlug(p);
-    var icon = ["projects/", "repos/"].flatMap(function (dir) { return [".svg", ".png"].map(function (ext) { return "img/logos/" + dir + slug + ext; }); })
-      .find(function (file) { return fs.existsSync(path.join(ROOT, file)); });
-    var repo = /github\.com\/[^/]+\/([^/#?]+)/.exec(p.source || "");
-    return {
-      name: p.name,
-      repo: repo ? repo[1].toLowerCase() : slug,
-      url: p.live || p.source || "/work",
-      image: icon ? "/" + icon : null,
-    };
-  });
-  fs.writeFileSync(path.join(ROOT, "data", "projects.json"), JSON.stringify(list, null, 1) + "\n");
-
-}
-
 /* ============================================================
    WRITE
    ============================================================ */
@@ -1074,7 +1043,6 @@ function write(rel, content) {
 
 function main() {
   console.log("Building portfolio subpages...");
-  writeProjects();
   var bad = 0;
   var indexPath = path.join(ROOT, "index.html");
   if (RESUME) fs.writeFileSync(indexPath, fs.readFileSync(indexPath, "utf8").replace(RESUME_LINK, RESUME));

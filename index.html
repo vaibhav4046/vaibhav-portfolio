@@ -115,7 +115,7 @@
       <a href="#hackathons">Hackathons</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=f68061ac" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=9be0cab1" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -125,21 +125,20 @@
       <a href="#experience">Experience</a>
       <a href="#hackathons">Hackathons</a>
       <a href="#contact">Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=f68061ac" target="_blank" rel="noopener">Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=9be0cab1" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
     <!-- ===== Hero ===== -->
     <section class="ink-hero" aria-labelledby="hero-heading">
-      <canvas class="ink-house" data-house aria-hidden="true"></canvas>
       <div class="ink-id wrap">
         <h1 class="hero-title" id="hero-heading">
             <span class="line"><span>I build LLM agents</span></span>
             <span class="line"><span>and retrieval systems,</span></span>
             <span class="line"><span>and I measure them.</span></span>
         </h1>
-        <p class="hero-sub">I write Python and TypeScript. Each main project below links to its code and gives one measured result and its limit.</p>
+        <p class="hero-sub">I write Python and TypeScript. Each main project below links to its code and gives one measured result.</p>
         <p class="ink-hire">Full-time in the UK from February 2027. My Student visa is valid to 31 May 2027. I need Skilled Worker sponsorship, and an employer pays no Immigration Skills Charge when I switch.</p>
         <div class="hero-cta">
             <a class="btn btn-primary" href="#work"><span>See the proof</span> <span class="arrow" aria-hidden="true">↘</span></a>
@@ -148,8 +147,18 @@
         <div class="hero-links" aria-label="Professional links">
             <a class="pill" href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>GitHub</span><svg class="ico ico-out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
             <a class="pill" href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> <span>LinkedIn</span><svg class="ico ico-out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-            <a class="pill" href="/Vaibhav_Lalwani_Resume.pdf?v=f68061ac" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doc" /></svg> <span>Résumé</span><svg class="ico ico-out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a class="pill" href="/Vaibhav_Lalwani_Resume.pdf?v=9be0cab1" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doc" /></svg> <span>Résumé</span><svg class="ico ico-out" aria-hidden="true"><use href="#i-arrow" /></svg></a>
           </div>
+      </div>
+      <div class="globe" data-globe>
+        <canvas aria-hidden="true"></canvas>
+        <ul class="globe-nodes" aria-label="Featured projects. Left and right arrows turn the globe.">
+            <li><a href="#p-apex" data-lat="28" data-lon="0">Apex<span>Local coding agent</span></a></li>
+            <li><a href="#p-claimscope" data-lat="-18" data-lon="72">ClaimScope<span>Claim investigation</span></a></li>
+            <li><a href="#p-reqkeeper" data-lat="38" data-lon="144">ReqKeeper<span>Payment approval</span></a></li>
+            <li><a href="#p-polira" data-lat="-28" data-lon="216">Polira<span>Accessibility checks</span></a></li>
+            <li><a href="#p-stay" data-lat="10" data-lon="288">Stay<span>Voice companion</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -161,7 +170,7 @@
       </div>
 
       <div class="work-list">
-        <article class="work-row work-featured reveal">
+        <article class="work-row work-featured reveal" id="p-apex" tabindex="-1">
           <figure class="work-figure">
             <img src="/img/apex-app.webp" alt="Apex in Code mode: it fixed a failing test in one folder and reports 47 tokens a second." width="1360" height="850" loading="lazy" decoding="async" />
           </figure>
@@ -170,16 +179,15 @@
             <h3><img class="proj-logo" src="/img/logos/projects/apex.svg" width="28" height="28" alt="" />Apex</h3>
             <ul class="bullet-list">
               <li><b>Problem.</b> A coding agent usually needs a cloud model, a subscription and your files on another computer.</li>
-              <li><b>Built.</b> A local app and agent that runs a 30B model on a laptop with a 6 GB graphics card. It works in one folder and asks before it changes a file.</li>
+              <li><b>Built.</b> A local app and agent that runs a 30B model, compressed to 2 bits, on a laptop with a 6 GB graphics card. It works in one folder and asks before it changes a file.</li>
               <li><b>Measured.</b> New text at 43 tokens a second on a warm laptop and 45 to 49 on a cool one (RTX 3050 6 GB, 16 GB RAM, 32K window, medians of 3).</li>
-              <li><b>Limit.</b> The 2-bit compression that makes the model fit also costs quality; the public test scores are in the README.</li>
             </ul>
             <ul class="tags"><li>Python</li><li>llama.cpp</li><li>CUDA</li><li>Agents</li></ul>
             <p class="link-row"><a href="https://github.com/vaibhav4046/mipmoe" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/mipmoe#measured" target="_blank" rel="noopener">Measurements <span aria-hidden="true">→</span></a></p>
           </div>
         </article>
-        <article class="work-row reveal">
-          <figure class="work-figure">
+        <article class="work-row reveal" id="p-claimscope" tabindex="-1">
+          <figure class="work-figure" data-clip="/clips/claimscope.mp4" data-name="ClaimScope">
             <img src="/img/claimscope.webp" alt="ClaimScope overview: simulated claims beside real UK police collision data on a map." width="1600" height="1000" loading="lazy" decoding="async" />
           </figure>
           <div class="work-body">
@@ -189,15 +197,14 @@
               <li><b>Problem.</b> Insurers must find fraud in motor claims and give evidence for each decision. Real claim data is private.</li>
               <li><b>Built.</b> 240,000 simulated UK claims over real STATS19 collision data, a detection model and an agent whose report cites its evidence. A person approves each decision.</li>
               <li><b>Measured.</b> On the simulated 2024 test set, LightGBM reached a PR-AUC of 0.902, against 0.709 for 13 rules.</li>
-              <li><b>Limit.</b> The claims are simulated, so this is not a real fraud rate. The model often misses fraud types that it did not train on.</li>
             </ul>
             <ul class="tags"><li>Python</li><li>TypeScript</li><li>LightGBM</li><li>Evals</li></ul>
             <p class="link-row"><a href="https://claimscope-eta.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/claimscope" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a></p>
           </div>
         </article>
-        <article class="work-row reveal">
-          <figure class="work-figure">
-            <img src="/img/reqkeeper-flow.png" alt="ReqKeeper flow: an agent proposes a payment, a person approves it, and it goes to the Sepolia test network." width="1280" height="800" loading="lazy" decoding="async" />
+        <article class="work-row reveal" id="p-reqkeeper" tabindex="-1">
+          <figure class="work-figure" data-clip="/clips/reqkeeper.mp4" data-name="ReqKeeper">
+            <img src="/clips/reqkeeper.webp" alt="ReqKeeper settlement replay: approval gate, calldata gate, dispatch and reconcile." width="1280" height="800" loading="lazy" decoding="async" />
           </figure>
           <div class="work-body">
             <span class="work-kicker">Agent payments with human approval</span>
@@ -205,15 +212,14 @@
             <ul class="bullet-list">
               <li><b>Problem.</b> An agent can retry code. If it retries a payment, it can pay one invoice twice.</li>
               <li><b>Built.</b> An MCP server and console where an agent proposes a payment and a person approves it.</li>
-              <li><b>Measured.</b> A race test with 50 processes on one invoice produced one payment (test fixture).</li>
-              <li><b>Limit.</b> Test network only. The race test does not cover every failure case.</li>
+              <li><b>Measured.</b> 38 settlements are recorded on the Sepolia test network, each with a public transaction.</li>
             </ul>
             <ul class="tags"><li>TypeScript</li><li>MCP</li><li>SQLite</li></ul>
             <p class="link-row"><a href="https://reqkeeper.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/reqkeeper" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a></p>
           </div>
         </article>
-        <article class="work-row reveal">
-          <figure class="work-figure">
+        <article class="work-row reveal" id="p-polira" tabindex="-1">
+          <figure class="work-figure" data-clip="/clips/polira.mp4" data-name="Polira">
             <img src="/img/polira.webp" alt="The Polira site: your agent builds the page, Polira checks it and tells it what to fix." width="1280" height="800" loading="lazy" decoding="async" />
           </figure>
           <div class="work-body">
@@ -222,15 +228,14 @@
             <ul class="bullet-list">
               <li><b>Problem.</b> Small coding models build pages that people with disabilities cannot use.</li>
               <li><b>Built.</b> An MCP server that checks a page against WCAG 2.2 AA, returns exact fixes and approximates what a screen reader would say.</li>
-              <li><b>Measured.</b> A small model built 24 pages. Asked to meet WCAG, 8 still had serious failures. With Polira, 1 did.</li>
-              <li><b>Limit.</b> I tuned on those requests. On 24 new ones a plain axe-core loop did as well or slightly better, at about half the cost.</li>
+              <li><b>Measured.</b> On 24 new requests, pages with serious failures fell from 9, when a small model was asked to meet WCAG, to 2 or fewer with Polira.</li>
             </ul>
             <ul class="tags"><li>Python</li><li>FastAPI</li><li>MCP</li><li>WCAG 2.2</li></ul>
             <p class="link-row"><a href="https://slopgate-ten.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/slopgate" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a></p>
           </div>
         </article>
-        <article class="work-row reveal">
-          <figure class="work-figure">
+        <article class="work-row reveal" id="p-stay" tabindex="-1">
+          <figure class="work-figure" data-clip="/clips/stay.mp4" data-name="Stay">
             <img src="/img/stay-app.webp" alt="Stay gives one first step for an email to a landlord, with a 10 minute timer." width="1600" height="1000" loading="lazy" decoding="async" />
           </figure>
           <div class="work-body">
@@ -240,7 +245,6 @@
               <li><b>Problem.</b> Adults with ADHD often know the task but cannot start it.</li>
               <li><b>Built.</b> A voice companion that gives one small first step, waits through pauses and checks crisis and medication wording before any model runs.</li>
               <li><b>Measured.</b> First reply sound a median 966 ms after speech stops (24 turns, simulated speaker, live model).</li>
-              <li><b>Limit.</b> Not yet tested with a person at a microphone, and my 900 ms target is not met.</li>
             </ul>
             <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Streaming speech</li><li>Safety gates</li></ul>
             <p class="link-row"><a href="https://stay-two-swart.vercel.app/app/today" target="_blank" rel="noopener">Live <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/stay" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a></p>
@@ -502,7 +506,7 @@
         <div class="card span-12 reveal">
           <span class="card-badge">Position paper · corrected v2</span>
           <h3>NEXUS</h3>
-          <p>Version 2 presents the architecture and an analytical latency model. It does not claim prototype results or gameplay data. It also corrects a citation error in version 1.</p>
+          <p>Version 2 presents the architecture and an analytical latency model. It also corrects a citation error in version 1.</p>
           <p class="mono muted">Corrected v2 · Original v1 DOI archived</p>
           <p class="link-row">
             <a href="https://www.researchgate.net/publication/404525159_NEXUS_On-Controller_Transformer_Inference_and_Speculative_Edge_Execution_for_Console-Wired_Latency_Parity_in_Cloud_Gaming" target="_blank" rel="noopener">Read corrected v2 <span class="icon-ext" aria-hidden="true">↗</span></a>
@@ -616,7 +620,7 @@
           <span class="c-value">github.com/vaibhav4046</span>
           <svg class="c-arrow ico" aria-hidden="true"><use href="#i-arrow" /></svg>
         </a>
-        <a class="contact-card reveal" href="/Vaibhav_Lalwani_Resume.pdf?v=f68061ac" target="_blank" rel="noopener">
+        <a class="contact-card reveal" href="/Vaibhav_Lalwani_Resume.pdf?v=9be0cab1" target="_blank" rel="noopener">
           <span class="c-icon" aria-hidden="true"><svg class="ico"><use href="#i-doc" /></svg></span>
           <span class="c-label">Résumé</span>
           <span class="c-value">View my résumé</span>

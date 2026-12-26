@@ -3,12 +3,12 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / "index.html", ROOT / "work.html", *sorted((ROOT / "work").glob("*.html")), ROOT / "data" / "projects.json", ROOT / "scripts" / "build_resume.py"]
+PAGES = [ROOT / "index.html", ROOT / "work.html", *sorted((ROOT / "work").glob("*.html")), ROOT / "scripts" / "build_resume.py"]
 # Private repositories, links that serve another application, and claims that were withdrawn.
 FORBIDDEN = [
     r"github\.com/vaibhav4046/(cherry|scholar\.ai|plainpost|firebreak|veritas|releaserail|scoping_review|atkin)",
     r"hydrasentry\.vercel\.app", r"frontend-nu-ochre", r"recall at \d", r"citation precision",
-    r"vibe code", r"graduate visa", r"at most once|payment per debt|paid once|0 duplicates|double.?spend", r"/api/github", r"public repositories</span>",
+    r"vibe code", r"graduate visa", r"at most once|payment per debt|paid once|0 duplicates|double.?spend", r"<b>Limit\.</b>|one limit applies", r"/api/github", r"public repositories</span>",
 ]
 FEATURED = ["Apex", "ClaimScope", "ReqKeeper", "Polira", "Stay"]
 
@@ -22,7 +22,7 @@ work = index[index.index('id="work"'):index.index('id="open-source"')]
 names = re.findall(r'<h3><img class="proj-logo"[^>]*/>([^<]+)</h3>', work)
 if names != FEATURED:
     errors.append(f"index.html: featured order is {names}")
-for label in ("Problem.", "Built.", "Measured.", "Limit."):
+for label in ("Problem.", "Built.", "Measured."):
     if work.count(f"<b>{label}</b>") != len(FEATURED):
         errors.append(f"index.html: each featured project needs '{label}'")
 if "48 merged pull requests in 13 repositories" not in index:

@@ -16,12 +16,11 @@ body::before { display: none; }
   position: relative; background: var(--bg); color: var(--ink);
 }
 .section-contact { box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
-/* ---- hero: text on the left, the house of projects on the right ---- */
+/* ---- hero: text on the left, the globe of projects on the right ---- */
 .ink-hero { position: relative; isolation: isolate; min-height: max(680px, calc(100svh - 72px)); display: flex; align-items: center; overflow: hidden; }
-.ink-house { position: absolute; z-index: 0; right: 0; bottom: 0; width: 56%; height: 100%; color: #0b0b0b; touch-action: pan-y; }
 .ink-id { position: relative; z-index: 1; width: 100%; padding-block: 2rem 7rem; }
 .ink-id > * { max-width: min(34rem, 40vw); }
-@media (min-width: 901px) and (max-width: 1200px) { .ink-id > * { max-width: 44vw; } .ink-house { width: 52%; } }
+@media (min-width: 901px) and (max-width: 1200px) { .ink-id > * { max-width: 44vw; } }
 .ink-avatar { width: clamp(150px, 17vw, 250px); height: auto; margin: 0 0 .4rem -1rem; mix-blend-mode: multiply; }
 .ink-name { margin-bottom: 1.1rem; font-size: clamp(1.5rem, 2.6vw, 2.5rem); font-weight: 850; font-stretch: 125%; letter-spacing: .14em; line-height: 1.1; text-transform: uppercase; }
 .ink-id .hero-title { max-width: none; font-size: clamp(2.3rem, 3.9vw, 4.2rem); }
@@ -36,9 +35,7 @@ body::before { display: none; }
 .ink-id { pointer-events: none; }
 .ink-id > * { pointer-events: auto; }
 @media (max-width: 900px) {
-  /* text first: the headline and visa line lead the first screen, the art follows */
-  .ink-hero { flex-direction: column; align-items: stretch; min-height: 0; }
-  .ink-house { order: 1; position: relative; display: block; width: 100%; height: 76vw; max-height: 520px; }
+  .ink-hero { display: block; min-height: 0; }
   .ink-id { padding-block: 1.4rem 1.6rem; }
   .ink-id > * { max-width: none; }
 }
@@ -135,7 +132,6 @@ main p a:not([class]):hover, .nav a:hover { color: var(--blue); }
       animation: lift-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
     }
     :is(.latest-shot, .work-figure, .hack-cert-media) img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    .ink-house { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
     .net-page { height: 130%; animation: net-drift linear both; animation-timeline: scroll(root); }
   }
 }
@@ -163,7 +159,6 @@ main p a:not([class]):hover, .nav a:hover { color: var(--blue); }
 :root[data-mode="dark"] *::before,
 :root[data-mode="dark"] *::after { border-radius: 0 !important; }
 :root[data-mode="dark"] .net-page { opacity: .09; }
-:root[data-mode="dark"] .ink-house { color: #ffffff; }
 :root[data-mode="dark"] .ink-id :is(.hero-sub, .hero-title) { text-shadow: 0 0 18px #000000, 0 0 6px #000000; }
 :root[data-mode="dark"] :is(.topbar, .mobile-nav) { background: #000000; }
 :root[data-mode="dark"] :is(.section-contact, .foot) { border-top: 2px solid #ffffff; }
@@ -222,3 +217,29 @@ main p a:not([class]):hover, .nav a:hover { color: var(--blue); }
 .work-body b { color: var(--ink); }
 /* five links do not fit beside the name below this width; the section stays in the scroll order and the phone menu */
 @media (max-width: 1000px) { .nav a[href$="#open-source"] { display: none; } }
+
+/* ---- the globe: real links that fx/globe.js places on a canvas sphere ---- */
+.ink-id .hero-title { width: fit-content; }
+.ink-hero .globe { position: absolute; right: 1vw; top: 50%; translate: 0 -50%; width: min(46vw, 40rem); aspect-ratio: 1; color: var(--ink); --globe-accent: var(--blue); touch-action: pan-y; }
+.globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.globe-nodes { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .5rem; height: 100%; }
+.globe-nodes a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: .25rem .6rem; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); font: 700 .72rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.globe-nodes span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.globe-nodes a:is(:hover, :focus-visible) { background: var(--ink); color: var(--bg); }
+.globe-nodes a:is(:hover, :focus-visible) span { position: static; width: auto; height: auto; clip-path: none; font-size: .62rem; text-transform: none; letter-spacing: 0; }
+.globe.is-live { cursor: grab; }
+.globe.is-live .globe-nodes { position: absolute; inset: 0; display: block; pointer-events: none; }
+.globe.is-live .globe-nodes li { position: absolute; top: 0; left: 0; }
+.globe.is-live .globe-nodes a { pointer-events: auto; }
+.globe.is-live .globe-nodes a.is-back:not(:focus-visible, :hover) { opacity: .5; }
+/* narrower: the globe shrinks beside the text, then drops below it */
+@media (min-width: 901px) and (max-width: 1200px) { .ink-hero .globe { width: 44vw; } }
+@media (max-width: 900px) { .ink-hero .globe { position: relative; right: auto; top: auto; translate: none; width: min(100% - 1.5rem, 30rem); margin: 0 auto 2rem; } }
+.work-row:target, .work-row:focus { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+/* ---- recorded demos: the whole picture is the button ---- */
+.demo-btn { position: absolute; inset: 0; z-index: 4; display: flex; align-items: flex-end; justify-content: flex-end; width: 100%; padding: .7rem; border: 0; background: transparent; cursor: pointer; }
+.demo-btn span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border: 2px solid #ffffff; background: #0b0b0b; color: #ffffff; font: 700 .68rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.demo-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; }
+
+.work-row .work-figure { width: 100%; margin: 0; }
