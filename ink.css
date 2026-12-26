@@ -8,7 +8,7 @@ body::before { display: none; }
 .net-page { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--ink); opacity: .32; pointer-events: none; }
 
 /* ---- black ground ---- */
-.band-ink, .live, .section-contact, .foot {
+.band-ink, .section-contact, .foot {
   --bg: #0b0b0b; --surface: #141413; --surface-2: #1a1a19; --surface-3: #222220;
   --ink: #f3f3f0; --ink-soft: #d6d6d2; --muted: #a8a8a3; --faint: #8a8a85;
   --accent: #f3f3f0; --accent-hover: #ffffff; --accent-ink: #0b0b0b;
@@ -16,19 +16,6 @@ body::before { display: none; }
   position: relative; background: var(--bg); color: var(--ink);
 }
 .section-contact { box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
-/* torn brush edge where ink meets paper */
-.live::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26px; background: #0f0b26; pointer-events: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V19l18-7 9 5 22-11 14 9 31-6 12 8 27-15 19 12 25-4 11 7 33-13 16 10 28-2 13-8 21 14 30-9 17 6 22-12 14 9 18-5V26z'/%3E%3C/svg%3E") repeat-x left bottom / 400px 26px;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V19l18-7 9 5 22-11 14 9 31-6 12 8 27-15 19 12 25-4 11 7 33-13 16 10 28-2 13-8 21 14 30-9 17 6 22-12 14 9 18-5V26z'/%3E%3C/svg%3E") repeat-x left bottom / 400px 26px;
-}
-.live .lattice .lv0 { fill: rgba(243, 243, 240, .09); }
-.live .lattice .lv1 { fill: rgba(243, 243, 240, .3); }
-.live .lattice .lv2 { fill: rgba(243, 243, 240, .52); }
-.live .lattice .lv3 { fill: rgba(243, 243, 240, .76); }
-.live .lattice .lv4 { fill: #ffffff; }
-.live .live-note a { border-bottom-color: var(--rule-strong); }
-
 /* ---- hero: text on the left, the house of projects on the right ---- */
 .ink-hero { position: relative; isolation: isolate; min-height: max(680px, calc(100svh - 72px)); display: flex; align-items: center; overflow: hidden; }
 .ink-house { position: absolute; z-index: 0; right: 0; bottom: 0; width: 56%; height: 100%; color: #0b0b0b; touch-action: pan-y; }
@@ -73,7 +60,7 @@ a[href*="linkedin.com"] > .ico:first-child { color: #0a66c2; }
 /* ---- colour: one ink blue for actions, GitHub's colours for GitHub data ---- */
 :root { --blue: #1f4fd8; }
 .btn-primary, .btn-primary:hover { background: var(--blue); border-color: var(--blue); color: #ffffff; }
-.band-ink, .live, .section-contact, .foot { --blue: #7aa2ff; }
+.band-ink, .section-contact, .foot { --blue: #7aa2ff; }
 :focus-visible { outline-color: var(--blue); }
 /* a light tint, so selected text keeps its own colour; pictures and canvases never tint */
 ::selection { background: rgba(80, 130, 255, .28); color: inherit; }
@@ -81,12 +68,8 @@ img, canvas, svg { -webkit-user-select: none; user-select: none; }
 html { -webkit-tap-highlight-color: transparent; }
 [tabindex="-1"]:focus { outline: none; }
 
-main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hover { color: var(--blue); }
+main p a:not([class]):hover, .nav a:hover { color: var(--blue); }
 .scroll-progress { background: var(--blue); }
-.live .lattice .lv1 { fill: #0e4429; }
-.live .lattice .lv2 { fill: #006d32; }
-.live .lattice .lv3 { fill: #26a641; }
-.live .lattice .lv4 { fill: #39d353; }
 .ink-role { margin: -.4rem 0 1.2rem; color: var(--blue); font-weight: 700; font-size: clamp(1rem, .9rem + .4vw, 1.25rem); }
 .ink-hire { margin-top: 1rem; font-weight: 650; }
 .ink-id { padding-top: clamp(2.5rem, 8vh, 6rem); }
@@ -101,8 +84,6 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
   .reel-tile > img { transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
   .reel-tile:hover > img { transform: scale(1.04); }
   @supports (animation-timeline: view()) {
-    .lattice-svg { animation: ink-wipe linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-    .live-head { animation: ink-up linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
 }
 @keyframes ink-track { from { opacity: 0; transform: translateX(-24px); } }
@@ -117,7 +98,7 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
 .reel-tile::after { background: linear-gradient(to top, rgba(0, 0, 0, .86) 0%, rgba(0, 0, 0, .5) 26%, transparent 48%); }
 
 /* ================= colour: stained glass on ink ================= */
-.band-ink, .live, .section-contact, .foot {
+.band-ink, .section-contact, .foot {
   --bg: #0f0b26; --surface: #19133b; --surface-2: #211a4a; --surface-3: #2a2259;
   --rule: rgba(190, 180, 255, .18); --rule-strong: rgba(190, 180, 255, .36);
 }
@@ -134,7 +115,7 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
  per section, all readable on paper */
 #latest { --accent: #be185d; } #work { --accent: #1d4ed8; } #about { --accent: #6d28d9; }
 #experience { --accent: #0f766e; } #recognition { --accent: #a15c00; } #hackathons { --accent: #c2410c; }
-#research { --accent: #0369a1; } #stack { --accent: #15803d; } #education { --accent: #4338ca; }
+#research { --accent: #0369a1; } #open-source { --accent: #be185d; } #stack { --accent: #15803d; } #education { --accent: #4338ca; }
 #reel { --accent: #6d28d9; } #stay { --accent: #0f766e; }
 .section-title, .reel-title { color: var(--accent); }
 .section-title .em { color: inherit; }
@@ -171,7 +152,7 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
 
 /* ================= dark: black ground, white type, hard edges ================= */
 :root[data-mode="dark"],
-:root[data-mode="dark"] :is(.band-ink, .live, .section-contact, .foot) {
+:root[data-mode="dark"] :is(.band-ink, .section-contact, .foot) {
   color-scheme: dark;
   --bg: #000000; --surface: #0b0b0b; --surface-2: #131313; --surface-3: #1d1d1d;
   --ink: #ffffff; --ink-soft: #ededed; --muted: #c6c6c6; --faint: #a9a9a9;
@@ -185,8 +166,7 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
 :root[data-mode="dark"] .ink-house { color: #ffffff; }
 :root[data-mode="dark"] .ink-id :is(.hero-sub, .hero-title) { text-shadow: 0 0 18px #000000, 0 0 6px #000000; }
 :root[data-mode="dark"] :is(.topbar, .mobile-nav) { background: #000000; }
-:root[data-mode="dark"] .live::before { display: none; }
-:root[data-mode="dark"] :is(.live, .section-contact, .foot) { border-top: 2px solid #ffffff; }
+:root[data-mode="dark"] :is(.section-contact, .foot) { border-top: 2px solid #ffffff; }
 :root[data-mode="dark"] .ground { background: #000000; }
 
 /* one bright colour per section */
@@ -197,6 +177,7 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
 :root[data-mode="dark"] #recognition { --accent: #ffcc33; }
 :root[data-mode="dark"] #hackathons { --accent: #ff9055; }
 :root[data-mode="dark"] #research { --accent: #55d0ff; }
+:root[data-mode="dark"] #open-source { --accent: #ff7ab8; }
 :root[data-mode="dark"] #stack { --accent: #52e68a; }
 :root[data-mode="dark"] #education { --accent: #aeb8ff; }
 
@@ -232,3 +213,12 @@ main p a:not([class]):hover, .nav a:hover, .live-name a:hover, .live-meta a:hove
 .logo-plate--wide img { width: auto; height: 3.6rem; max-width: 100%; object-fit: contain; }
 .logo-plate .logo-dark { display: none; }
 .logo-plate--wide img[src*="recruitpilot"] { height: 4.4rem; }
+
+/* merged pull requests: names link to the list in each repository */
+.oss-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 2rem; margin-top: .4rem; }
+.oss-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; border-top: 1px solid var(--rule); }
+.oss-list a { display: flex; flex: 1; align-items: center; align-self: stretch; color: var(--ink); }
+.oss-list a:hover { color: var(--accent); }
+.work-body b { color: var(--ink); }
+/* five links do not fit beside the name below this width; the section stays in the scroll order and the phone menu */
+@media (max-width: 1000px) { .nav a[href$="#open-source"] { display: none; } }

@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HydraSentry · Vaibhav Lalwani</title>
-  <meta name="description" content="A memory-integrity firewall for AI agents. It catches a poisoned memory before an agent acts and makes a signed certificate." />
+  <meta name="description" content="A prototype that screens agent memory for poisoned instructions before an agent acts." />
   <meta name="author" content="Vaibhav Lalwani" />
   <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work/hydrasentry" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="HydraSentry · case study" />
-  <meta property="og:description" content="A memory-integrity firewall for AI agents. It catches a poisoned memory before an agent acts and makes a signed certificate." />
+  <meta property="og:description" content="A prototype that screens agent memory for poisoned instructions before an agent acts." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work/hydrasentry" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/img/hydrasentry.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -24,7 +24,6 @@
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
-  <link rel="stylesheet" href="/live.css" />
 
   <script type="application/ld+json">
   {
@@ -93,18 +92,20 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=479a37a8" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
       <a class="is-active" aria-current="page" href="/work">Work</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=479a37a8" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
@@ -120,10 +121,9 @@
     <header class="detail-hero wrap">
       <p class="detail-kicker">HydraDB Build Blitz · Winner</p>
       <h1 class="detail-title">HydraSentry</h1>
-      <p class="detail-sub">A memory-integrity firewall for AI agents. It catches a poisoned memory before an agent acts and makes a signed certificate.</p>
+      <p class="detail-sub">A prototype that screens agent memory for poisoned instructions before an agent acts.</p>
       <div class="detail-cta">
-        <a class="btn btn-primary" href="https://hydrasentry.vercel.app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Live demo →</span></a>
-        <a class="btn" href="https://github.com/vaibhav4046/hydrasentry" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>Source →</span></a>
+        <a class="btn btn-primary" href="https://github.com/vaibhav4046/hydrasentry" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>Source →</span></a>
       </div>
       <figure class="detail-figure" data-clip="/clips/hydrasentry.mp4" data-autoplay>
         <picture>
@@ -141,21 +141,19 @@
         <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
         <dl class="meta-block"><dt>Recognition</dt><dd>HydraDB Build Blitz, Winner</dd></dl>
         <dl class="meta-block"><dt>Stack</dt><dd>HydraDB · MCP firewall · FastAPI · Next.js 16 · Supabase</dd></dl>
-        <dl class="meta-block"><dt>Status</dt><dd>Live, no login</dd></dl>
         </aside>
         <div class="prose">
         <ul class="bullet-list">
           <li>One poisoned entry in a vector store can change every future run of an agent.</li>
           <li>I built HydraSentry to run an agent with clean and poisoned context, score the difference and block the unsafe action with an MCP firewall.</li>
-          <li>It traces the bad data through the HydraDB graph, detects paraphrase attacks and saves each incident in a signed certificate that you can verify offline.</li>
-          <li>It runs on Supabase Postgres for many tenants, and its controls map to the OWASP Agentic Top 10.</li>
-          <li>It won the HydraDB Build Blitz. The live demo needs a sign-in.</li>
-          <li>A prompt firewall does not see poison in retrieved data, so a defence must check that data and the behaviour of the agent.</li>
+          <li>It runs on Supabase Postgres for many tenants and saves each incident in a signed certificate.</li>
+          <li>It won the HydraDB Build Blitz.</li>
+          <li>Its detector was built around one refund-approval scenario, so I do not claim that it finds other attacks.</li>
         </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
           <li><b>Behaviour replay</b><span>It compares the agent behaviour on clean and poisoned context.</span></li>
-          <li><b>Graph trace</b><span>It traces the poisoned path through the HydraDB query_paths graph.</span></li>
+          <li><b>Graph trace</b><span>It shows the path of the poisoned entry. The hosted demo uses a labelled fallback.</span></li>
           <li><b>MCP firewall</b><span>It blocks the unsafe action before the agent acts.</span></li>
           <li><b>Signed certificate</b><span>You can verify each certificate offline.</span></li>
         </ul>

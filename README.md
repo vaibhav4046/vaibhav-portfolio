@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://vaibhavlalwani.vercel.app">
-    <img src="og.png" alt="Vaibhav Lalwani — AI systems that hold up in the real world" width="100%" />
+    <img src="og.png" alt="Vaibhav Lalwani: I build LLM agents and retrieval systems, and I measure them" width="100%" />
   </a>
 </p>
 
@@ -13,13 +13,12 @@
   · <a href="https://github.com/vaibhav4046">GitHub</a>
 </p>
 
-A fast, proof-first portfolio for production LLM applications, retrieval systems and AI agents. The site is hand-built with semantic HTML, modern CSS and dependency-free JavaScript, then deployed from `main` to Vercel.
+A fast, proof-first portfolio for LLM applications, retrieval systems and AI agents. The site is hand-built with semantic HTML, modern CSS and dependency-free JavaScript, then deployed from `main` to Vercel.
 
 ## What makes it different
 
 - **Ink on paper:** the same language as the GitHub profile, with a house of projects drawn as a neural network on a 2D canvas, with no library.
-- **Live from GitHub:** `/api/github` reads repositories and the contribution table; the page refreshes while open. Hide a repository with the topic `portfolio-hide`.
-- **Proof over project grids:** three flagship systems lead with the problem, engineering decision, outcome, live product and source.
+- **Proof over project grids:** five projects lead with the problem, what was built, one measured result, its limit, code and live links.
 - **Readable by default:** black ink and paper white; restrained motion; visible focus; semantic headings.
 - **Progressive enhancement:** the portfolio content remains usable if JavaScript, animation or the canvas is unavailable.
 - **Mobile-aware:** accessible navigation, compact layouts, capped canvas density and a 30 fps mobile render budget.
@@ -27,9 +26,9 @@ A fast, proof-first portfolio for production LLM applications, retrieval systems
 
 ## Site map
 
-- `/` — positioning, selected work, about, experience, recognition, research, capabilities, education and contact
-- `/work` — complete work archive
-- `/work/{project}` — six detailed case studies
+- `/` — positioning, five projects, open source, experience, recognition, hackathons, research, skills, education and contact
+- `/work` — archive of projects with public code
+- `/work/{project}` — eleven case studies
 - `/Vaibhav_Lalwani_Resume.pdf` — résumé
 
 ## Architecture
@@ -43,7 +42,7 @@ A fast, proof-first portfolio for production LLM applications, retrieval systems
 | `ink.css` | The ink theme, the hero and the black bands |
 | `fx/neural.js` | The quiet network behind every page |
 | `fx/house.js`, `fx/house-shape.js` | The hero: a house of projects, drawn as a network; `data/projects.json` fills its windows |
-| `live.js`, `api/github.mjs` | Real-time GitHub data |
+| `live.js` | Mounts the two canvases |
 | `scripts/build-pages.cjs` | Canonical archive and case-study data/templates |
 | `scripts/build-covers.py` | Archive card covers in `img/cards/` (screenshots plus generated dot-matrix art) |
 | `scripts/site-audit.mjs` | Static route, metadata, asset and link-integrity checks |
@@ -64,9 +63,11 @@ Open `http://localhost:4173`.
 python scripts/build-covers.py   # only when a project or screenshot changes
 npm run generate
 npm test
+uv run scripts/test-portfolio-refresh.py   # proof-first rules: order, private repositories, withdrawn claims
+uv run scripts/build_resume.py            # rebuild the résumé, then run npm run generate
 ```
 
-The audit checks all eight HTML pages, internal routes and assets, heading structure, canonical metadata, image alternatives, external-link safety, syntax and accidental theme/font regressions.
+The audit checks all HTML pages, internal routes and assets, heading structure, canonical metadata, image alternatives, external-link safety, syntax and accidental theme/font regressions.
 
 ## Performance contract
 

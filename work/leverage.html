@@ -24,7 +24,6 @@
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/ink.css" />
-  <link rel="stylesheet" href="/live.css" />
 
   <script type="application/ld+json">
   {
@@ -93,18 +92,20 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a class="is-active" aria-current="page" href="/work">Work</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=479a37a8" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
       <a class="is-active" aria-current="page" href="/work">Work</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=54f61703" target="_blank" rel="noopener">Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=479a37a8" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
@@ -142,14 +143,14 @@
         <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
         <dl class="meta-block"><dt>Recognition</dt><dd>RocketRide × SCU Buildathon, Winner</dd></dl>
         <dl class="meta-block"><dt>Stack</dt><dd>Next.js 16 · TypeScript · MCP · RocketRide pipelines</dd></dl>
-        <dl class="meta-block"><dt>Status</dt><dd>Live, 97 tests green</dd></dl>
+        <dl class="meta-block"><dt>Status</dt><dd>Live, 97 tests passed in CI</dd></dl>
         </aside>
         <div class="prose">
         <ul class="bullet-list">
           <li>A frontier model costs a lot for simple code, and when it hits a rate limit, you lose the context.</li>
           <li>I built Leverage to split a repository and a goal into tested tasks, and to give each task to the best model for the cost.</li>
           <li>When a worker fails, a checkpoint lets a new worker continue. Claude, Codex or Cursor can use Leverage over MCP.</li>
-          <li>It won the RocketRide × SCU Buildathon: five workers built five billing modules in 41.6 seconds, with all tests passed and no paid inference.</li>
+          <li>In one recorded run on a fixture, five workers built five billing modules in 41.6 seconds, with all tests passed and no paid inference.</li>
           <li>A new worker does not need the full context, because a checkpoint that is 76 to 91 percent smaller is enough to continue.</li>
         </ul>
         <h2>Highlights</h2>
@@ -157,7 +158,7 @@
           <li><b>Tests decide</b><span>A task is complete when the test runner passes. Then the full suite runs again and writes a proof pack.</span></li>
           <li><b>Auction for each task</b><span>Local, free and subscription models compete on fit, past success and cost. A zero budget removes paid models.</span></li>
           <li><b>Checkpoints</b><span>A checkpoint is 76 to 91 percent smaller than the worker context. The new worker continues and does not restart.</span></li>
-          <li><b>Execution log</b><span>Five workers built five billing SaaS modules in 41.6 seconds. All tests passed and paid inference was zero.</span></li>
+          <li><b>Limit</b><span>The savings come from one recorded run on a fixture, and the test runner is not a sandbox.</span></li>
         </ul>
         </div>
       </div>

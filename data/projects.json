@@ -1,5 +1,35 @@
 [
  {
+  "name": "Apex",
+  "repo": "mipmoe",
+  "url": "https://github.com/vaibhav4046/mipmoe",
+  "image": "/img/logos/projects/apex.svg"
+ },
+ {
+  "name": "ClaimScope",
+  "repo": "claimscope",
+  "url": "https://claimscope-eta.vercel.app",
+  "image": "/img/logos/repos/claimscope.svg"
+ },
+ {
+  "name": "ReqKeeper",
+  "repo": "reqkeeper",
+  "url": "https://reqkeeper.vercel.app",
+  "image": "/img/logos/projects/reqkeeper.svg"
+ },
+ {
+  "name": "Polira",
+  "repo": "slopgate",
+  "url": "https://slopgate-ten.vercel.app",
+  "image": "/img/logos/projects/polira.png"
+ },
+ {
+  "name": "Stay",
+  "repo": "stay",
+  "url": "https://stay-two-swart.vercel.app",
+  "image": "/img/logos/projects/stay.svg"
+ },
+ {
   "name": "Yuzu",
   "repo": "yuzu",
   "url": "https://yuzu-market.vercel.app/",
@@ -12,22 +42,10 @@
   "image": "/img/logos/repos/provenant.png"
  },
  {
-  "name": "ClaimScope",
-  "repo": "claimscope",
-  "url": "https://claimscope-eta.vercel.app",
-  "image": "/img/logos/repos/claimscope.svg"
- },
- {
   "name": "Blue Moon",
   "repo": "bluemoon",
   "url": "https://windfall-nine.vercel.app/",
   "image": "/img/logos/projects/blue-moon.svg"
- },
- {
-  "name": "Polira",
-  "repo": "slopgate",
-  "url": "https://slopgate-ten.vercel.app",
-  "image": "/img/logos/projects/polira.png"
  },
  {
   "name": "Koda",
@@ -40,18 +58,6 @@
   "repo": "sounds-right",
   "url": "https://sounds-right-pip.vercel.app/",
   "image": "/img/logos/projects/sounds-right.png"
- },
- {
-  "name": "Stay",
-  "repo": "stay",
-  "url": "https://stay-two-swart.vercel.app",
-  "image": "/img/logos/projects/stay.svg"
- },
- {
-  "name": "Avanti",
-  "repo": "avanti",
-  "url": "https://avanti-ebon.vercel.app",
-  "image": "/img/logos/projects/avanti.svg"
  },
  {
   "name": "Last Light",
@@ -70,18 +76,6 @@
   "repo": "leverage",
   "url": "https://useleverage.vercel.app",
   "image": "/img/logos/projects/leverage.svg"
- },
- {
-  "name": "Cherry",
-  "repo": "cherry",
-  "url": "https://cherry-wine.vercel.app",
-  "image": "/img/logos/projects/cherry.svg"
- },
- {
-  "name": "Atkin",
-  "repo": "atkin",
-  "url": "https://atkin-app.vercel.app",
-  "image": "/img/logos/projects/atkin.png"
  },
  {
   "name": "XACT",
@@ -114,27 +108,9 @@
   "image": "/img/logos/projects/finaltab.png"
  },
  {
-  "name": "BhashaFix",
-  "repo": "bhashafix",
-  "url": "https://bhashafix.vercel.app",
-  "image": "/img/logos/projects/bhashafix.png"
- },
- {
-  "name": "Firebreak",
-  "repo": "firebreak",
-  "url": "https://datahub-firebreak.vercel.app",
-  "image": "/img/logos/projects/firebreak.svg"
- },
- {
-  "name": "Veritas",
-  "repo": "veritas",
-  "url": "https://veritas-attest.vercel.app",
-  "image": "/img/logos/projects/veritas.svg"
- },
- {
   "name": "HydraSentry",
   "repo": "hydrasentry",
-  "url": "https://hydrasentry.vercel.app",
+  "url": "https://github.com/vaibhav4046/hydrasentry",
   "image": "/img/logos/projects/hydrasentry.svg"
  },
  {
@@ -170,7 +146,7 @@
  {
   "name": "PitchCraft",
   "repo": "pitchcraft-agent",
-  "url": "https://frontend-nu-ochre.vercel.app",
+  "url": "https://github.com/vaibhav4046/PitchCraft-Agent",
   "image": "/img/logos/projects/pitchcraft.png"
  },
  {
@@ -178,12 +154,6 @@
   "repo": "recallops",
   "url": "https://github.com/vaibhav4046/RecallOps",
   "image": "/img/logos/projects/recallops-cortex.svg"
- },
- {
-  "name": "CIVICTAS",
-  "repo": "civictas",
-  "url": "https://civictas.vercel.app",
-  "image": "/img/logos/projects/civictas.svg"
  },
  {
   "name": "Praxon",
@@ -204,28 +174,10 @@
   "image": "/img/logos/projects/recallos.png"
  },
  {
-  "name": "ReleaseRail",
-  "repo": "releaserail",
-  "url": "https://releaserail.vercel.app",
-  "image": "/img/logos/projects/releaserail.svg"
- },
- {
-  "name": "GLASSBOX",
-  "repo": "glassbox",
-  "url": "https://glassbox-gules.vercel.app",
-  "image": "/img/logos/projects/glassbox.svg"
- },
- {
   "name": "Qyntra",
   "repo": "qyntra-app",
   "url": "https://qyntra-app.vercel.app",
   "image": "/img/logos/projects/qyntra.png"
- },
- {
-  "name": "DelOS",
-  "repo": "delos",
-  "url": "https://delrio.vercel.app",
-  "image": "/img/logos/projects/delos.png"
  },
  {
   "name": "Cogniloop",
@@ -238,12 +190,6 @@
   "repo": "medreviewai",
   "url": "https://medai-deploy.vercel.app",
   "image": "/img/logos/projects/medreviewai.png"
- },
- {
-  "name": "ScholarAI",
-  "repo": "scholar.ai-chrome-extension",
-  "url": "https://github.com/vaibhav4046/Scholar.AI-Chrome-Extension",
-  "image": "/img/logos/projects/scholarai.png"
  },
  {
   "name": "MCP Marketplace",
