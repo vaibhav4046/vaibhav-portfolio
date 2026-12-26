@@ -155,8 +155,8 @@ projects = [
      "Automated checks for part of WCAG 2.2 AA. On 24 new requests, 0 to 2 pages built with Polira had a serious axe-core "
      "failure; a plain axe loop did as well."),
     ("Stay", "voice app for adults with ADHD (Next.js, TypeScript)", [("Live", "https://stay-two-swart.vercel.app/app/today"), ("Code", GH + "stay")],
-     "One of 9 winners from 112 submissions, AssemblyAI Hack into Speech. First reply sound a median 966 ms after speech "
-     "stops (24 turns, simulated speaker)."),
+     "One of 9 winners from 112 submissions, AssemblyAI Hack into Speech. 1,774 automated tests "
+     "pass in CI."),
 ]
 for name, tagline, links, description in projects:
     refs = " | ".join(link(url, text) for text, url in links)

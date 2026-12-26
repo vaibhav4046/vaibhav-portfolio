@@ -387,7 +387,7 @@ const DETAILS = {
       "People with ADHD often know what to do but cannot start, and a task list does not help them.",
       "I built Stay alone: it listens with AssemblyAI, gives one small first step and speaks first when the timer ends.",
       "With your permission, it sends at most two calm messages a day, and one when a focus block ends. Your phone writes each one.",
-      "It waited through 20 of 20 pauses of 1.8 to 2.5 seconds, and its first reply sound came a median 966 ms after speech stopped (24 turns, simulated speaker, live model).",
+      "1,774 automated tests pass in CI.",
       "Stay was one of 9 project winners from 112 submissions at Hack into Speech by AssemblyAI.",
     ],
     features: [
