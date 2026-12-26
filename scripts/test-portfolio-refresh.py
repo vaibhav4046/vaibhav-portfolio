@@ -3,12 +3,12 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / "index.html", ROOT / "work.html", *sorted((ROOT / "work").glob("*.html")), ROOT / "data" / "projects.json"]
+PAGES = [ROOT / "index.html", ROOT / "work.html", *sorted((ROOT / "work").glob("*.html")), ROOT / "data" / "projects.json", ROOT / "scripts" / "build_resume.py"]
 # Private repositories, links that serve another application, and claims that were withdrawn.
 FORBIDDEN = [
     r"github\.com/vaibhav4046/(cherry|scholar\.ai|plainpost|firebreak|veritas|releaserail|scoping_review|atkin)",
     r"hydrasentry\.vercel\.app", r"frontend-nu-ochre", r"recall at \d", r"citation precision",
-    r"vibe code", r"graduate visa", r"/api/github", r"public repositories</span>",
+    r"vibe code", r"graduate visa", r"at most once|payment per debt|paid once|0 duplicates|double.?spend", r"/api/github", r"public repositories</span>",
 ]
 FEATURED = ["Apex", "ClaimScope", "ReqKeeper", "Polira", "Stay"]
 

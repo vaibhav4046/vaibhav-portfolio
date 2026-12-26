@@ -193,8 +193,8 @@ const ARCHIVE = [
     live: "https://claimscope-eta.vercel.app", source: "https://github.com/vaibhav4046/claimscope",
   },
   {
-    num: "00", name: "ReqKeeper", tag: "Agent payments · MCP",
-    desc: "An agent proposes a payment, a person approves it and each debt is paid at most once. It runs on the Sepolia test network only.",
+    num: "00", name: "ReqKeeper", tag: "Agent payments · MCP", textCover: ["Race test · 50 processes", "1 payment"],
+    desc: "An agent proposes a payment and a person approves it. It runs on the Sepolia test network only.",
     live: "https://reqkeeper.vercel.app", source: "https://github.com/vaibhav4046/reqkeeper",
   },
   {

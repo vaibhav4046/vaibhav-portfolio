@@ -149,9 +149,9 @@ projects = [
     ("ClaimScope", "claim investigation agent (Python, TypeScript)", [("Live", "https://claimscope-eta.vercel.app"), ("Code", GH + "claimscope")],
      "240,000 simulated UK motor claims over real STATS19 collision data; the report cites its evidence. LightGBM PR-AUC "
      "0.902 against 0.709 for 13 rules on a simulated 2024 test set; this is not a real fraud rate."),
-    ("ReqKeeper", "one payment per debt for AI agents (TypeScript, MCP)", [("Live", "https://reqkeeper.vercel.app"), ("Code", GH + "reqkeeper")],
-     "An agent proposes, a person approves, and each debt is paid at most once. 50 processes raced to pay one invoice: "
-     "1 payment, 0 duplicates (test fixture). Sepolia test network only."),
+    ("ReqKeeper", "agent payments with human approval (TypeScript, MCP)", [("Live", "https://reqkeeper.vercel.app"), ("Code", GH + "reqkeeper")],
+     "An agent proposes a payment and a person approves it. A race test with 50 processes on one invoice produced one "
+     "payment (test fixture). Sepolia test network only."),
     ("Polira", "accessibility MCP server (Python, FastAPI)", [("Live", "https://slopgate-ten.vercel.app"), ("Code", GH + "slopgate")],
      "Of 24 pages from a small model asked to meet WCAG, 8 had serious failures; with Polira, 1. On 24 new requests a "
      "plain axe-core loop did as well or slightly better, at about half the cost."),
