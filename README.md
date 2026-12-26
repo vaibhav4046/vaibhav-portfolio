@@ -17,11 +17,11 @@ A fast, proof-first portfolio for LLM applications, retrieval systems and AI age
 
 ## What makes it different
 
-- **Ink on paper:** the same language as the GitHub profile, with a globe of the featured projects on a 2D canvas, with no library.
+- **Ink on paper:** the same language as the GitHub profile, with a hero that shows five jobs in an AI system, each one a project with a recorded demo.
 - **Proof over project grids:** five projects lead with the problem, what was built, one measured result, a recorded demo, code and live links.
 - **Readable by default:** black ink and paper white; restrained motion; visible focus; semantic headings.
-- **Progressive enhancement:** the portfolio content remains usable if JavaScript, animation or the canvas is unavailable.
-- **Mobile-aware:** accessible navigation, compact layouts, capped canvas density and a 30 fps mobile render budget.
+- **Progressive enhancement:** the content and every project link work without JavaScript or animation.
+- **Mobile-aware:** accessible navigation, compact layouts and a project list that turns vertical on a phone.
 - **No framework or tracker:** no client framework, analytics SDK or third-party font request on the critical path.
 
 ## Site map
@@ -37,12 +37,9 @@ A fast, proof-first portfolio for LLM applications, retrieval systems and AI age
 |---|---|
 | `index.html` | Homepage content and structured metadata |
 | `style.css` | Design tokens, responsive layout, accessibility and motion |
-| `script.js` | Navigation and the wavefront reveal that carries each section in |
-| `fx.js`, `fx.css` | Motion layer: split titles, magnetic controls |
+| `script.js` | Navigation, section reveals, the hero tabs, recorded demos and the archive filter |
+| `fx.js`, `fx.css` | Section title reveal, brand marks and page transitions |
 | `ink.css` | The ink theme, the hero and the black bands |
-| `fx/neural.js` | The quiet network behind every page |
-| `fx/globe.js` | The hero globe: places the featured project links on a canvas sphere |
-| `live.js` | Mounts the two canvases |
 | `scripts/build-pages.cjs` | Canonical archive and case-study data/templates |
 | `scripts/build-covers.py` | Archive card covers in `img/cards/` (screenshots plus generated dot-matrix art) |
 | `scripts/site-audit.mjs` | Static route, metadata, asset and link-integrity checks |
@@ -71,10 +68,9 @@ The audit checks all HTML pages, internal routes and assets, heading structure, 
 
 ## Performance contract
 
-- Core content is normal HTML; the canvas is decorative.
-- Device pixel ratio is capped at `1.5` (`1.25` on small screens).
-- Animation pauses offscreen and when the tab is hidden.
-- Reduced-motion and data-saver users receive a static frame.
+- Core content is normal HTML. There is no canvas and no animation library.
+- A demo downloads only when you choose it, and stops when it leaves the screen or the tab is hidden.
+- Reduced-motion and data-saver users see a still picture until they press Play.
 - Project screenshots use WebP with PNG fallbacks.
 - Target Core Web Vitals: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.
 

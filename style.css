@@ -607,7 +607,7 @@ main[tabindex="-1"]:focus { outline: none; }
   .back-to-top { right: .9rem; bottom: .9rem; }
   .foot-legal { flex-direction: column; }
   .catalog { grid-template-columns: 1fr; }
-  .detail-title { font-size: clamp(3.4rem, 17vw, 5.5rem); }
+  .detail-title { font-size: clamp(3rem, 14.5vw, 5.5rem); }
   .detail-cta { flex-direction: column; }
   .detail-cta .btn { width: 100%; }
   .detail-aside { grid-template-columns: 1fr; }

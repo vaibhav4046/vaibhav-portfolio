@@ -103,7 +103,6 @@ function head(opts) {
   <link rel="stylesheet" href="/ink.css" />
 ${opts.extraLD ? "\n  " + opts.extraLD + "\n" : ""}</head>
 <body>
-  <canvas class="net-page" data-net="page" data-density=".35" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -162,7 +161,6 @@ function foot() {
   </button>
 
   <script src="/script.js" defer></script>
-  <script src="/live.js" defer></script>
 </body>
 </html>
 `;
@@ -199,7 +197,7 @@ const ARCHIVE = [
   },
   {
     num: "00", name: "Polira", tag: "MCP · Accessibility",
-    desc: "An MCP server for AI coding agents. It checks pages against WCAG 2.2 AA, returns exact fixes and reads the page as a screen reader does.",
+    desc: "An MCP server for AI coding agents. It checks pages against WCAG 2.2 AA, returns exact fixes and approximates what a screen reader says.",
     live: "https://slopgate-ten.vercel.app", source: "https://github.com/vaibhav4046/slopgate",
   },
   {

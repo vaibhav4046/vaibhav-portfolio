@@ -176,7 +176,7 @@
         }, { once: true });
       }
     }
-    all('a[href^="#"]:not(.skip-link)').forEach(function (link) {
+    all('a[href^="#"]:not(.skip-link):not([data-stage])').forEach(function (link) {
       link.addEventListener("click", function (event) {
         var selector = link.getAttribute("href");
         if (!selector || selector === "#") return;
@@ -269,6 +269,10 @@
       }, { threshold: [0.62] });
     }
 
+    var offscreen = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (!entry.isIntersecting && entry.target === current) stop(current); });
+    }) : null;
+
     hosts.forEach(function (host) {
       if (host.hasAttribute("data-autoplay")) { if (watcher) watcher.observe(host); return; }
       var button = document.createElement("button");
@@ -282,9 +286,75 @@
       if (name) { var hidden = document.createElement("b"); hidden.className = "sr-only"; hidden.textContent = " of " + name; button.appendChild(hidden); }
       button.addEventListener("click", function () { if (host.classList.contains("is-playing")) stop(host); else play(host); });
       host.appendChild(button);
+      if (offscreen) offscreen.observe(host);
+      var card = host.closest(".work-row, .cat-card, .route-stage");
+      if (!card) return;
+      card.classList.add("has-demo");
+      card.addEventListener("click", function (event) {
+        if (event.target.closest("a, button") || String(window.getSelection())) return;
+        if (!host.classList.contains("is-playing")) host.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+        button.click();
+      });
     });
 
     document.addEventListener("visibilitychange", function () { if (document.hidden && current) stop(current); });
+  }
+
+
+  /* The hero route: five jobs as tabs. Choosing one shows its project and plays the recording. Without script
+     every panel stays on the page and each link jumps to its panel. */
+  function initRoute() {
+    var list = document.querySelector("[data-route] .route-steps");
+    if (!list) return;
+    var tabs = all("a", list);
+    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute("href").slice(1)); });
+    var quiet = reduceMotion || !!(navigator.connection && navigator.connection.saveData);
+    function select(index) {
+      tabs.forEach(function (tab, i) {
+        tab.setAttribute("aria-selected", i === index ? "true" : "false");
+        tab.tabIndex = i === index ? 0 : -1;
+        tab.parentNode.classList.toggle("is-passed", i < index);
+        panels[i].classList.toggle("is-on", i === index);
+        var playing = i !== index && panels[i].querySelector(".is-playing > .demo-btn");
+        if (playing) playing.click();
+      });
+    }
+    function open(index) {
+      select(index);
+      var screen = panels[index].querySelector("figure");
+      // On a phone the screen sits under the list: bring it into view so the choice is visibly answered.
+      screen.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+      var button = screen.querySelector(".demo-btn");
+      if (button && !quiet && !screen.classList.contains("is-playing")) button.click();
+    }
+    list.setAttribute("role", "tablist");
+    tabs.forEach(function (tab, i) {
+      tab.parentNode.setAttribute("role", "presentation");
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panels[i].id);
+      panels[i].setAttribute("role", "tabpanel");
+      tab.addEventListener("click", function (event) { event.preventDefault(); open(i); });
+    });
+    // The list runs down the page on a phone and across it elsewhere; the arrows follow, so Up and Down still scroll on a wide screen.
+    var narrow = window.matchMedia("(max-width: 640px)");
+    function orient() { list.setAttribute("aria-orientation", narrow.matches ? "vertical" : "horizontal"); }
+    orient();
+    if (narrow.addEventListener) narrow.addEventListener("change", orient);
+    list.addEventListener("keydown", function (event) {
+      var at = tabs.indexOf(event.target);
+      if (at < 0 || event.altKey || event.ctrlKey || event.metaKey) return;
+      var keys = { Home: 0, End: tabs.length - 1 };
+      keys[narrow.matches ? "ArrowDown" : "ArrowRight"] = at + 1;
+      keys[narrow.matches ? "ArrowUp" : "ArrowLeft"] = at - 1;
+      var next = keys[event.key];
+      if (event.key === " ") next = at;
+      if (next === undefined) return;
+      event.preventDefault();
+      next = (next + tabs.length) % tabs.length;
+      tabs[next].focus();
+      open(next);
+    });
+    select(Math.max(0, panels.findIndex(function (panel) { return "#" + panel.id === location.hash; })));
   }
 
 
@@ -352,6 +422,7 @@
     try { initMobileMenu(); } catch (error) {}
     try { initAnchorNavigation(); } catch (error) {}
     try { initClips(); } catch (error) {}
+    try { initRoute(); } catch (error) { root.classList.remove("js"); }
     try { initArchiveFilter(); } catch (error) {}
   }
 

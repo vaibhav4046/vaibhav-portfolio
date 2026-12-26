@@ -5,6 +5,11 @@
   var root = document.documentElement;
   var system = window.matchMedia("(prefers-color-scheme: dark)");
   var button = null;
+  root.classList.add("js");
+  // If script.js never builds the tabs, show every panel again so the route links still work.
+  window.addEventListener("load", function () {
+    if (document.querySelector("[data-route]") && !document.querySelector('[data-route] [role="tablist"]')) root.classList.remove("js");
+  });
 
   function stored() {
     try { return localStorage.getItem("mode"); } catch (error) { return null; }
@@ -18,7 +23,6 @@
       button.textContent = mode === "dark" ? "Light" : "Dark";
       button.setAttribute("aria-label", "Change to " + button.textContent.toLowerCase() + " mode");
     }
-    window.dispatchEvent(new Event("modechange"));
   }
 
   function current() { return stored() || (system.matches ? "dark" : "light"); }
