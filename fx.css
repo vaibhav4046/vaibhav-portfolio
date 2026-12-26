@@ -44,9 +44,7 @@
 .cursor-glow { position: fixed; z-index: 1; top: 0; left: 0; width: 560px; height: 560px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(11,11,11,0.072), transparent 60%); transform: translate3d(calc(var(--mx, -2000px) - 280px), calc(var(--my, -2000px) - 280px), 0); mix-blend-mode: screen; opacity: 0; transition: opacity .8s ease; }
 .cursor-glow.is-on { opacity: 1; }
 
-/* ===== Intro veil and page transitions ===== */
-.intro-veil { position: fixed; inset: 0; z-index: 9999; background: var(--bg); transform-origin: 50% 0; animation: veil .95s var(--ease) .12s both; pointer-events: none; }
-@keyframes veil { to { transform: scaleY(0); } }
+/* ===== Page transitions ===== */
 @view-transition { navigation: auto; }
 ::view-transition-old(root) { animation: 260ms var(--ease-out) both vt-out; }
 ::view-transition-new(root) { animation: 420ms var(--ease) both vt-in; }
@@ -54,7 +52,7 @@
 @keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-veil, .cursor-glow { display: none; }
+  .cursor-glow { display: none; }
   .split .w > span { transform: none; transition: none; }
   .interlude-title span, .interlude-lede { opacity: 1; transform: none; transition: none; }
   .magnetic, .work-figure { transition: none; transform: none; }

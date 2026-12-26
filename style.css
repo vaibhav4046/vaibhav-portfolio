@@ -516,13 +516,6 @@ main[tabindex="-1"]:focus { outline: none; }
 /* Motion */
 @keyframes heroLine { from { opacity: 0; transform: translateY(148%); } to { opacity: 1; transform: none; } }
 @keyframes heroFade { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.hero-title .line > span { animation: heroLine .9s var(--ease) both; }
-.hero-title .line:nth-child(2) > span { animation-delay: .08s; }
-.hero-title .line:nth-child(3) > span { animation-delay: .16s; }
-.hero-eyebrow, .hero-sub, .hero-cta, .hero-links { animation: heroFade .7s var(--ease) both; }
-.hero-sub { animation-delay: .22s; }
-.hero-cta { animation-delay: .3s; }
-.hero-links { animation-delay: .38s; }
 .hero-stage { animation: heroFade .9s var(--ease) .18s both; }
 /* Wave reveal: the crest index set in script.js becomes the delay, so a section
    lifts row by row instead of all at once, and each element settles with a small
