@@ -181,7 +181,7 @@ function linkRow(links) {
    ============================================================ */
 const ARCHIVE = [
   {
-    num: "00", name: "Apex", tag: "Local AI workstation", textCover: ["Warm laptop, 6 GB GPU, median of 3", "43 tok/s"],
+    num: "00", name: "Apex", slug: "apex", tag: "Local AI workstation", textCover: ["Benchmark median of 3, warm laptop, 6 GB GPU", "43 tok/s"],
     desc: "A local app and coding agent that runs a 30B model, compressed to 2 bits, on a laptop with a 6 GB graphics card and 16 GB of RAM.",
     source: "https://github.com/vaibhav4046/mipmoe",
   },
@@ -191,12 +191,12 @@ const ARCHIVE = [
     live: "https://claimscope-eta.vercel.app", source: "https://github.com/vaibhav4046/claimscope",
   },
   {
-    num: "00", name: "ReqKeeper", tag: "Agent payments · MCP",
+    num: "00", name: "ReqKeeper", slug: "reqkeeper", tag: "Agent payments · MCP",
     desc: "An agent proposes a payment and a person approves it, on the Sepolia test network.",
     live: "https://reqkeeper.vercel.app", source: "https://github.com/vaibhav4046/reqkeeper",
   },
   {
-    num: "00", name: "Polira", tag: "MCP · Accessibility",
+    num: "00", name: "Polira", slug: "polira", tag: "MCP · Accessibility",
     desc: "An MCP server for AI coding agents. It checks pages against WCAG 2.2 AA, returns exact fixes and approximates what a screen reader says.",
     live: "https://slopgate-ten.vercel.app", source: "https://github.com/vaibhav4046/slopgate",
   },
@@ -749,6 +749,115 @@ const DETAILS = {
       ["Verifier", "It rejects findings that the evidence does not support."],
     ],
     prev: { slug: "provenant", name: "Provenant" },
+    next: { slug: "apex", name: "Apex" },
+  },
+
+  apex: {
+    name: "Apex",
+    kicker: "Local AI workstation · 2026",
+    title: "Apex",
+    sub: "A coding agent that runs a 30B model on a laptop with a 6 GB graphics card and 16 GB of RAM.",
+    img: "/clips/apex-code.webp",
+    clip: "apex-code",
+    caption: "One real run on the laptop, not sped up; cuts are labelled.",
+    imgWidth: 1280,
+    imgHeight: 800,
+    imgAlt: "Apex asks to change calc.py and shows the diff with Approve and Refuse buttons.",
+    cta: [
+      { label: "Source →", href: "https://github.com/vaibhav4046/mipmoe", primary: true },
+      { label: "All benchmarks →", href: "https://github.com/vaibhav4046/mipmoe/blob/main/docs/BENCHMARKS.md" },
+    ],
+    meta: [
+      ["Year", "2026"],
+      ["Stack", "Python · llama.cpp with one patch · CUDA"],
+      ["Laptop", "RTX 3050 6 GB · i5-12450HX · 16 GB RAM · Windows 11"],
+    ],
+    points: [
+      "A coding agent usually needs a cloud model, a subscription and your files on another computer.",
+      "Apex runs Cascade-3 30B at 2 bits, with no experts removed, on one laptop.",
+      "The agent works in one folder and asks you before it changes a file.",
+    ],
+    sections: [
+      ["What failed", [
+        ["DFlash2 drafter", "Slower on the 30B model: 30.6 tokens a second with 4 drafted tokens and 21.4 with 7, against 44.7 without it."],
+        ["AVX-VNNI library", "No gain on the processor: 45.5 tokens a second, against 45.9 without it."],
+      ]],
+      ["What changed", [
+        ["Prompt batch of 1024", "Reading a prompt of about 3,000 tokens went from 339 to 900 tokens a second."],
+        ["Experts locked in RAM", "While other programs filled the memory, new text ran at 50 tokens a second locked, against 27 unlocked."],
+      ]],
+      ["How it was measured", [
+        ["Benchmark medians", "Each speed is a median of 3 runs on this laptop in a 32K window. New text: 45 to 49 tokens a second on a cool laptop, 43 on a warm one."],
+        ["Long context", "In a 120K-token window it found 9 of 9 hidden facts (3 runs)."],
+        ["Result files", '<a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/new_text_drafter.json" target="_blank" rel="noopener">new_text_drafter.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/prompt_read.json" target="_blank" rel="noopener">prompt_read.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/memory_lock.json" target="_blank" rel="noopener">memory_lock.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/filled_context.json" target="_blank" rel="noopener">filled_context.json</a>'],
+      ]],
+    ],
+    prev: { slug: "claimscope", name: "ClaimScope" },
+    next: { slug: "reqkeeper", name: "ReqKeeper" },
+  },
+
+  reqkeeper: {
+    name: "ReqKeeper",
+    kicker: "Agent payments with human approval · 2026",
+    title: "ReqKeeper",
+    sub: "An agent proposes a payment and a person approves it, on the Sepolia test network.",
+    img: "/clips/reqkeeper.webp",
+    imgWidth: 1280,
+    imgHeight: 800,
+    imgAlt: "ReqKeeper settlement replay with the approval gate first.",
+    cta: [
+      { label: "Live site →", href: "https://reqkeeper.vercel.app", primary: true },
+      { label: "Source →", href: "https://github.com/vaibhav4046/reqkeeper" },
+    ],
+    meta: [
+      ["Year", "2026"],
+      ["Stack", "TypeScript · MCP · SQLite"],
+      ["Network", "Sepolia test network"],
+    ],
+    points: [
+      "An agent that pays on its own can send money that no person checked.",
+      "I built an MCP server and a console where an agent proposes a payment and a person approves it.",
+      "38 settlements are recorded on the Sepolia test network, each with a public transaction.",
+    ],
+    features: [
+      ["Human approval", "The agent proposes the payment plan and a person approves it."],
+      ["Calldata check", "The transaction bytes are decoded and verified as a separate step."],
+      ["Receipt check", "Settlement is decided by an independently read receipt and the fee-proxy event for the same transaction and amount."],
+      ["KeeperHub MCP", "3 more settlements ran through KeeperHub's own MCP server."],
+    ],
+    prev: { slug: "apex", name: "Apex" },
+    next: { slug: "polira", name: "Polira" },
+  },
+
+  polira: {
+    name: "Polira",
+    kicker: "Accessibility checks for AI coding agents · 2026",
+    title: "Polira",
+    sub: "An MCP server that checks a page an agent built against WCAG 2.2 AA and returns the fixes.",
+    img: "/img/polira.webp",
+    imgWidth: 1280,
+    imgHeight: 800,
+    imgAlt: "The Polira site: your agent builds the page, Polira checks it and tells it what to fix.",
+    cta: [
+      { label: "Live site →", href: "https://slopgate-ten.vercel.app", primary: true },
+      { label: "Source →", href: "https://github.com/vaibhav4046/slopgate" },
+    ],
+    meta: [
+      ["Year", "2026"],
+      ["Stack", "Python · FastAPI · MCP · axe-core"],
+      ["Status", "Live"],
+    ],
+    points: [
+      "Small coding models build pages that people with disabilities cannot use.",
+      "Polira gives a coding agent a design direction, checks its page against WCAG 2.2 AA and returns exact fixes.",
+      "On 24 new requests, at most 2 pages built with Polira had a serious or critical accessibility failure.",
+    ],
+    features: [
+      ["Design brief", "One art direction for each request, before the agent builds."],
+      ["Check and fix", "The agent applies the returned fixes and checks again."],
+      ["Hear the page", "A readout that approximates what a screen reader says."],
+    ],
+    prev: { slug: "reqkeeper", name: "ReqKeeper" },
     next: null,
   },
 };
@@ -910,13 +1019,13 @@ function renderPoints(points) {
   return `        <ul class="bullet-list">\n${items}\n        </ul>`;
 }
 
-function renderFeatures(features) {
+function renderFeatures(heading, features) {
   var items = features
     .map(function (f) {
       return `          <li><b>${f[0]}</b><span>${f[1]}</span></li>`;
     })
     .join("\n");
-  return `        <h2>Highlights</h2>\n        <ul class="feature-list">\n${items}\n        </ul>`;
+  return `        <h2>${heading}</h2>\n        <ul class="feature-list">\n${items}\n        </ul>`;
 }
 
 function ctaIcon(href) {
@@ -960,6 +1069,7 @@ function renderPager(d) {
 
 function buildDetail(slug, d) {
   var webp = d.img.replace(/\.png$/i, ".webp");
+  var clip = d.clip || slug;
   var ld = `<script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -998,12 +1108,12 @@ function buildDetail(slug, d) {
       <div class="detail-cta">
 ${renderCta(d.cta)}
       </div>
-      <figure class="detail-figure"${hasClip(slug) ? ' data-clip="/clips/' + slug + '.mp4" data-autoplay' : ""}>
+      <figure class="detail-figure"${hasClip(clip) ? ' data-clip="/clips/' + clip + '.mp4" data-autoplay' : ""}>
         <picture>
           <source srcset="${webp}" type="image/webp" />
           <img src="${d.img}" alt="${d.imgAlt}" width="${d.imgWidth}" height="${d.imgHeight}" loading="eager" decoding="async" />
-        </picture>${hasClip(slug) ? '\n        <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="' + d.imgWidth + '" height="' + d.imgHeight + '"></video>' : ""}
-      </figure>
+        </picture>${hasClip(clip) ? '\n        <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="' + d.imgWidth + '" height="' + d.imgHeight + '"></video>' : ""}
+      </figure>${d.caption ? '\n      <p class="detail-caption">' + d.caption + "</p>" : ""}
     </header>
 
     <section class="section wrap">
@@ -1013,7 +1123,7 @@ ${renderMeta(d.meta)}
         </aside>
         <div class="prose">
 ${renderPoints(d.points)}
-${renderFeatures(d.features)}
+${(d.sections || [["Highlights", d.features]]).map(function (s) { return renderFeatures(s[0], s[1]); }).join("\n")}
         </div>
       </div>
     </section>

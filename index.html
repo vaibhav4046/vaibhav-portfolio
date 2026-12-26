@@ -128,117 +128,63 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- ===== Hero: the claim, what a recruiter must know, then five jobs with their recordings ===== -->
+    <!-- ===== Hero: the claim and the proof on the left, who I am on the right ===== -->
     <section class="ink-hero wrap" aria-labelledby="hero-heading">
       <div class="hero-head">
-        <h1 class="hero-title" id="hero-heading">I build LLM agents and retrieval systems, and I measure them.</h1>
+        <div class="hero-main">
+          <h1 class="hero-title" id="hero-heading">I build LLM agents and retrieval systems, and I measure them.</h1>
+          <p class="hero-proof"><a href="#open-source">48 merged pull requests in 13 repositories, including Equinor ERT, OWASP CycloneDX and JPype</a> · <a href="#hackathons">5 hackathon wins</a> · <a href="#education">MSc Advanced Data Science and AI, University of Liverpool (to January 2027)</a></p>
+        </div>
         <div class="hero-side">
-          <p class="ink-hire">Based in Liverpool, full time in the UK from February 2027. I need Skilled Worker sponsorship. My Student visa is valid to 31 May 2027, so an employer pays no Immigration Skills Charge.</p>
+          <p class="ink-hire">MSc student in Liverpool. AI and software engineering for Meta Solution Technologies, RecruitPilot AI and 20+ freelance clients.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="mailto:lalwanivaibhav079@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail" /></svg> <span>Email me</span></a>
             <a class="btn" href="/Vaibhav_Lalwani_Resume.pdf?v=9be0cab1" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-doc" /></svg> <span>Read résumé</span></a>
           </div>
+          <p class="hero-note">Full time from February 2027 · Needs Skilled Worker sponsorship</p>
           <p class="hero-links"><a href="https://github.com/vaibhav4046" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a><a href="https://www.linkedin.com/in/vaibhav-lalwani" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin" /></svg> LinkedIn</a></p>
         </div>
       </div>
+    </section>
 
+    <!-- ===== The five projects, one job each ===== -->
+    <section class="route-section wrap" id="work" aria-labelledby="work-heading">
       <div class="route" data-route>
-        <p class="route-note">Five jobs in an AI system. I built each one as its own project.</p>
-        <ol class="route-steps" aria-label="Jobs in an AI system">
+        <h2 class="route-note" id="work-heading">Five projects. Each one does one part of an AI system.</h2>
+        <ol class="route-steps" aria-label="Parts of an AI system">
           <li><a id="tab-apex" href="#stage-apex" data-stage><b>Run the model</b><span>Apex</span></a></li>
           <li><a id="tab-claimscope" href="#stage-claimscope" data-stage><b>Cite evidence</b><span>ClaimScope</span></a></li>
           <li><a id="tab-reqkeeper" href="#stage-reqkeeper" data-stage><b>Get approval</b><span>ReqKeeper</span></a></li>
           <li><a id="tab-polira" href="#stage-polira" data-stage><b>Check the page</b><span>Polira</span></a></li>
           <li><a id="tab-stay" href="#stage-stay" data-stage><b>Talk by voice</b><span>Stay</span></a></li>
         </ol>
-        <div class="route-stage is-on" id="stage-apex" aria-labelledby="tab-apex">
-          <figure class="work-figure route-screen">
-            <img src="/img/apex-app.webp" alt="Apex in Code mode after it fixed a failing test in one folder." width="1360" height="850" fetchpriority="high" decoding="async" />
-          </figure>
-          <div class="route-info">
-            <h2><img class="proj-logo" src="/img/logos/projects/apex.svg" width="28" height="28" alt="" />Apex</h2>
-            <p>A local coding agent. It runs a 30B model, compressed to 2 bits, on a laptop with a 6 GB graphics card.</p>
-            <p class="route-result">43 tokens a second for new text on a warm laptop, median of 3.</p>
-            <p class="link-row"><a href="https://github.com/vaibhav4046/mipmoe" target="_blank" rel="noopener">Code <span class="sr-only">of Apex</span> <span aria-hidden="true">→</span></a><a href="#p-apex">How I built it <span aria-hidden="true">↓</span></a></p>
+        <article class="route-stage is-on" id="stage-apex" aria-labelledby="tab-apex">
+          <div class="route-media">
+            <figure class="work-figure route-screen" data-clip="/clips/apex-code.mp4" data-name="Apex">
+              <img src="/clips/apex-code.webp" alt="Apex asks to change calc.py and shows the diff with Approve and Refuse buttons." width="1280" height="800" fetchpriority="high" decoding="async" />
+            </figure>
+            <p class="route-caption">One real run on the laptop, not sped up; cuts are labelled.</p>
           </div>
-        </div>
-        <div class="route-stage" id="stage-claimscope" aria-labelledby="tab-claimscope">
-          <figure class="work-figure route-screen" data-clip="/clips/claimscope.mp4" data-name="ClaimScope">
-            <img src="/img/claimscope.webp" alt="ClaimScope overview: simulated claims beside real UK police collision data on a map." width="1600" height="1000" loading="lazy" decoding="async" />
-          </figure>
           <div class="route-info">
-            <h2><img class="proj-logo" src="/img/logos/repos/claimscope.svg" width="28" height="28" alt="" />ClaimScope</h2>
-            <p>An agent investigates a motor claim and writes a report that cites its evidence.</p>
-            <p class="route-result">PR-AUC 0.902, against 0.709 for 13 rules, on a simulated 2024 test set.</p>
-            <p class="link-row"><a href="https://claimscope-eta.vercel.app" target="_blank" rel="noopener">Live <span class="sr-only">of ClaimScope</span> <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/claimscope" target="_blank" rel="noopener">Code <span class="sr-only">of ClaimScope</span> <span aria-hidden="true">→</span></a><a href="#p-claimscope">How I built it <span aria-hidden="true">↓</span></a></p>
-          </div>
-        </div>
-        <div class="route-stage" id="stage-reqkeeper" aria-labelledby="tab-reqkeeper">
-          <figure class="work-figure route-screen" data-clip="/clips/reqkeeper.mp4" data-name="ReqKeeper">
-            <img src="/clips/reqkeeper.webp" alt="ReqKeeper settlement replay with the approval gate first." width="1280" height="800" loading="lazy" decoding="async" />
-          </figure>
-          <div class="route-info">
-            <h2><img class="proj-logo" src="/img/logos/projects/reqkeeper.svg" width="28" height="28" alt="" />ReqKeeper</h2>
-            <p>An agent proposes a payment. A person approves it.</p>
-            <p class="route-result">38 settlements recorded on the Sepolia test network.</p>
-            <p class="link-row"><a href="https://reqkeeper.vercel.app" target="_blank" rel="noopener">Live <span class="sr-only">of ReqKeeper</span> <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/reqkeeper" target="_blank" rel="noopener">Code <span class="sr-only">of ReqKeeper</span> <span aria-hidden="true">→</span></a><a href="#p-reqkeeper">How I built it <span aria-hidden="true">↓</span></a></p>
-          </div>
-        </div>
-        <div class="route-stage" id="stage-polira" aria-labelledby="tab-polira">
-          <figure class="work-figure route-screen" data-clip="/clips/polira.mp4" data-name="Polira">
-            <img src="/img/polira.webp" alt="The Polira site: your agent builds the page, Polira checks it and tells it what to fix." width="1280" height="800" loading="lazy" decoding="async" />
-          </figure>
-          <div class="route-info">
-            <h2><img class="proj-logo" src="/img/logos/projects/polira.png" width="28" height="28" alt="" />Polira</h2>
-            <p>An MCP server that checks a page an agent built against WCAG 2.2 AA and returns the fixes.</p>
-            <p class="route-result">At most 2 of 24 pages from new requests had a serious accessibility failure.</p>
-            <p class="link-row"><a href="https://slopgate-ten.vercel.app" target="_blank" rel="noopener">Live <span class="sr-only">of Polira</span> <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/slopgate" target="_blank" rel="noopener">Code <span class="sr-only">of Polira</span> <span aria-hidden="true">→</span></a><a href="#p-polira">How I built it <span aria-hidden="true">↓</span></a></p>
-          </div>
-        </div>
-        <div class="route-stage" id="stage-stay" aria-labelledby="tab-stay">
-          <figure class="work-figure route-screen" data-clip="/clips/stay.mp4" data-name="Stay">
-            <img src="/img/stay-app.webp" alt="Stay gives one first step for an email to a landlord, with a 10 minute timer." width="1600" height="1000" loading="lazy" decoding="async" />
-          </figure>
-          <div class="route-info">
-            <h2><img class="proj-logo" src="/img/logos/projects/stay.svg" width="28" height="28" alt="" />Stay</h2>
-            <p>A voice companion. You say the task you keep putting off, and it gives one small first step.</p>
-            <p class="route-result">One of 9 project winners from 112 submissions.</p>
-            <p class="link-row"><a href="https://stay-two-swart.vercel.app/app/today" target="_blank" rel="noopener">Live <span class="sr-only">of Stay</span> <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/stay" target="_blank" rel="noopener">Code <span class="sr-only">of Stay</span> <span aria-hidden="true">→</span></a><a href="#p-stay">How I built it <span aria-hidden="true">↓</span></a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Selected work ===== -->
-    <section class="section wrap" id="work" aria-labelledby="work-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="work-heading">How I built them</h2>
-        <p class="section-lede"><a href="/work">More work is in the archive.</a></p>
-      </div>
-
-      <div class="work-list">
-        <article class="work-row work-featured reveal" id="p-apex" tabindex="-1">
-          <figure class="work-figure">
-            <img src="/img/apex-app.webp" alt="Apex in Code mode: it fixed a failing test in one folder and reports 47 tokens a second." width="1360" height="850" loading="lazy" decoding="async" />
-          </figure>
-          <div class="work-body">
-            <span class="work-kicker">Local AI workstation and coding agent</span>
+            <p class="work-kicker">Local AI workstation and coding agent</p>
             <h3><img class="proj-logo" src="/img/logos/projects/apex.svg" width="28" height="28" alt="" />Apex</h3>
             <ul class="bullet-list">
               <li><b>Problem.</b> A coding agent usually needs a cloud model, a subscription and your files on another computer.</li>
               <li><b>Built.</b> A local app and agent that runs a 30B model, compressed to 2 bits, on a laptop with a 6 GB graphics card. It works in one folder and asks before it changes a file.</li>
-              <li><b>Measured.</b> New text at 43 tokens a second on a warm laptop and 45 to 49 on a cool one (RTX 3050 6 GB, 16 GB RAM, 32K window, medians of 3).</li>
+              <li><b>Measured.</b> It found 9 of 9 hidden facts in a 120K-token window (3 runs). Speed medians are in the case study.</li>
             </ul>
             <ul class="tags"><li>Python</li><li>llama.cpp</li><li>CUDA</li><li>Agents</li></ul>
-            <p class="link-row"><a href="https://github.com/vaibhav4046/mipmoe" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/mipmoe#measured" target="_blank" rel="noopener">Measurements <span aria-hidden="true">→</span></a></p>
+            <p class="link-row"><a href="https://github.com/vaibhav4046/mipmoe" target="_blank" rel="noopener">Code<span class="sr-only"> for Apex</span></a><a href="/work/apex">Case study<span class="sr-only"> for Apex</span></a></p>
           </div>
         </article>
-        <article class="work-row reveal" id="p-claimscope" tabindex="-1">
-          <figure class="work-figure" data-clip="/clips/claimscope.mp4" data-name="ClaimScope">
-            <img src="/img/claimscope.webp" alt="ClaimScope overview: simulated claims beside real UK police collision data on a map." width="1600" height="1000" loading="lazy" decoding="async" />
-          </figure>
-          <div class="work-body">
-            <span class="work-kicker">Claim investigation agent</span>
+        <article class="route-stage" id="stage-claimscope" aria-labelledby="tab-claimscope">
+          <div class="route-media">
+            <figure class="work-figure route-screen" data-clip="/clips/claimscope.mp4" data-name="ClaimScope">
+              <img src="/clips/claimscope.webp" alt="A ClaimScope investigation report: each finding cites its evidence." width="960" height="600" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <div class="route-info">
+            <p class="work-kicker">Claim investigation agent</p>
             <h3><img class="proj-logo" src="/img/logos/repos/claimscope.svg" width="28" height="28" alt="" />ClaimScope</h3>
             <ul class="bullet-list">
               <li><b>Problem.</b> Insurers must find fraud in motor claims and give evidence for each decision. Real claim data is private.</li>
@@ -246,15 +192,17 @@
               <li><b>Measured.</b> On the simulated 2024 test set, LightGBM reached a PR-AUC of 0.902, against 0.709 for 13 rules.</li>
             </ul>
             <ul class="tags"><li>Python</li><li>TypeScript</li><li>LightGBM</li><li>Evals</li></ul>
-            <p class="link-row"><a href="https://claimscope-eta.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/claimscope" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a></p>
+            <p class="link-row"><a href="https://claimscope-eta.vercel.app" target="_blank" rel="noopener">Live<span class="sr-only"> for ClaimScope</span></a><a href="https://github.com/vaibhav4046/claimscope" target="_blank" rel="noopener">Code<span class="sr-only"> for ClaimScope</span></a><a href="/work/claimscope">Case study<span class="sr-only"> for ClaimScope</span></a></p>
           </div>
         </article>
-        <article class="work-row reveal" id="p-reqkeeper" tabindex="-1">
-          <figure class="work-figure" data-clip="/clips/reqkeeper.mp4" data-name="ReqKeeper">
-            <img src="/clips/reqkeeper.webp" alt="ReqKeeper settlement replay: approval gate, calldata gate, dispatch and reconcile." width="1280" height="800" loading="lazy" decoding="async" />
-          </figure>
-          <div class="work-body">
-            <span class="work-kicker">Agent payments with human approval</span>
+        <article class="route-stage" id="stage-reqkeeper" aria-labelledby="tab-reqkeeper">
+          <div class="route-media">
+            <figure class="work-figure route-screen" data-clip="/clips/reqkeeper.mp4" data-name="ReqKeeper">
+              <img src="/clips/reqkeeper.webp" alt="ReqKeeper settlement replay with the approval gate first." width="1280" height="800" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <div class="route-info">
+            <p class="work-kicker">Agent payments with human approval</p>
             <h3><img class="proj-logo" src="/img/logos/projects/reqkeeper.svg" width="28" height="28" alt="" />ReqKeeper</h3>
             <ul class="bullet-list">
               <li><b>Problem.</b> An agent that pays on its own can send money that no person checked.</li>
@@ -262,15 +210,17 @@
               <li><b>Measured.</b> 38 settlements are recorded on the Sepolia test network, each with a public transaction.</li>
             </ul>
             <ul class="tags"><li>TypeScript</li><li>MCP</li><li>SQLite</li></ul>
-            <p class="link-row"><a href="https://reqkeeper.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/reqkeeper" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a></p>
+            <p class="link-row"><a href="https://reqkeeper.vercel.app" target="_blank" rel="noopener">Live<span class="sr-only"> for ReqKeeper</span></a><a href="https://github.com/vaibhav4046/reqkeeper" target="_blank" rel="noopener">Code<span class="sr-only"> for ReqKeeper</span></a><a href="/work/reqkeeper">Case study<span class="sr-only"> for ReqKeeper</span></a></p>
           </div>
         </article>
-        <article class="work-row reveal" id="p-polira" tabindex="-1">
-          <figure class="work-figure" data-clip="/clips/polira.mp4" data-name="Polira">
-            <img src="/img/polira.webp" alt="The Polira site: your agent builds the page, Polira checks it and tells it what to fix." width="1280" height="800" loading="lazy" decoding="async" />
-          </figure>
-          <div class="work-body">
-            <span class="work-kicker">Accessibility checks for AI coding agents</span>
+        <article class="route-stage" id="stage-polira" aria-labelledby="tab-polira">
+          <div class="route-media">
+            <figure class="work-figure route-screen" data-clip="/clips/polira.mp4" data-name="Polira">
+              <img src="/img/polira.webp" alt="The Polira site: your agent builds the page, Polira checks it and tells it what to fix." width="1280" height="800" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <div class="route-info">
+            <p class="work-kicker">Accessibility checks for AI coding agents</p>
             <h3><img class="proj-logo" src="/img/logos/projects/polira.png" width="28" height="28" alt="" />Polira</h3>
             <ul class="bullet-list">
               <li><b>Problem.</b> Small coding models build pages that people with disabilities cannot use.</li>
@@ -278,15 +228,17 @@
               <li><b>Measured.</b> At most 2 of 24 pages that Polira helped build from new requests had a serious accessibility failure.</li>
             </ul>
             <ul class="tags"><li>Python</li><li>FastAPI</li><li>MCP</li><li>WCAG 2.2</li></ul>
-            <p class="link-row"><a href="https://slopgate-ten.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/slopgate" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a></p>
+            <p class="link-row"><a href="https://slopgate-ten.vercel.app" target="_blank" rel="noopener">Live<span class="sr-only"> for Polira</span></a><a href="https://github.com/vaibhav4046/slopgate" target="_blank" rel="noopener">Code<span class="sr-only"> for Polira</span></a><a href="/work/polira">Case study<span class="sr-only"> for Polira</span></a></p>
           </div>
         </article>
-        <article class="work-row reveal" id="p-stay" tabindex="-1">
-          <figure class="work-figure" data-clip="/clips/stay.mp4" data-name="Stay">
-            <img src="/img/stay-app.webp" alt="Stay gives one first step for an email to a landlord, with a 10 minute timer." width="1600" height="1000" loading="lazy" decoding="async" />
-          </figure>
-          <div class="work-body">
-            <span class="work-kicker">Voice app · 1 of 9 winners from 112, AssemblyAI hackathon</span>
+        <article class="route-stage" id="stage-stay" aria-labelledby="tab-stay">
+          <div class="route-media">
+            <figure class="work-figure route-screen" data-clip="/clips/stay.mp4" data-name="Stay">
+              <img src="/img/stay-app.webp" alt="Stay gives one first step for an email to a landlord, with a 10 minute timer." width="1600" height="1000" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <div class="route-info">
+            <p class="work-kicker">Voice app · 1 of 9 winners from 112, AssemblyAI hackathon</p>
             <h3><img class="proj-logo" src="/img/logos/projects/stay.svg" width="28" height="28" alt="" />Stay</h3>
             <ul class="bullet-list">
               <li><b>Problem.</b> Adults with ADHD often know the task but cannot start it.</li>
@@ -294,306 +246,144 @@
               <li><b>Measured.</b> First reply sound a median 966 ms after speech stops (24 turns, simulated speaker, live model).</li>
             </ul>
             <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Streaming speech</li><li>Safety gates</li></ul>
-            <p class="link-row"><a href="https://stay-two-swart.vercel.app/app/today" target="_blank" rel="noopener">Live <span aria-hidden="true">→</span></a><a href="https://github.com/vaibhav4046/stay" target="_blank" rel="noopener">Code <span aria-hidden="true">→</span></a></p>
+            <p class="link-row"><a href="https://stay-two-swart.vercel.app/app/today" target="_blank" rel="noopener">Live<span class="sr-only"> for Stay</span></a><a href="https://github.com/vaibhav4046/stay" target="_blank" rel="noopener">Code<span class="sr-only"> for Stay</span></a><a href="/work/stay">Case study<span class="sr-only"> for Stay</span></a></p>
           </div>
         </article>
+        <p class="link-row route-more"><a href="/work">All projects in the archive</a></p>
       </div>
     </section>
 
-    <!-- ===== Open source ===== -->
-    <section class="section wrap" id="open-source" aria-labelledby="oss-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="oss-heading">Open <span class="em">source</span></h2>
+    <section class="section chapter wrap" id="open-source" aria-labelledby="oss-heading">
+      <h2 class="section-title" id="oss-heading">Open source</h2>
+      <div class="chapter-body">
         <p class="section-lede">48 merged pull requests in 13 repositories that other people own. Checked on 26 December 2026.</p>
-      </div>
-      <div class="grid">
-        <div class="card span-12 reveal">
-          <h3>A citation check that accepted the wrong number</h3>
-          <p class="muted">In HydraDB SelfGraph, the check accepted 5.3% where the source said 3.5%. I reported it and fixed it in the Python and TypeScript packages. The maintainers merged the fix.</p>
-          <p class="link-row"><a href="https://github.com/hydra-db/selfgraph/pull/1574" target="_blank" rel="noopener">Pull request 1574 <span aria-hidden="true">→</span></a><a href="https://github.com/search?q=author%3Avaibhav4046+is%3Apr+is%3Amerged+-user%3Avaibhav4046&amp;type=pullrequests" target="_blank" rel="noopener">All 48 merged <span aria-hidden="true">→</span></a></p>
-          <ul class="oss-list"><li><a href="https://github.com/mohitsoni48/TurboLLM/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">TurboLLM <span aria-hidden="true">→</span></a> <span class="muted">29</span></li><li><a href="https://github.com/Podiom/Podiom/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">Podiom <span aria-hidden="true">→</span></a> <span class="muted">3</span></li><li><a href="https://github.com/govex-go/govex/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">govex <span aria-hidden="true">→</span></a> <span class="muted">3</span></li><li><a href="https://github.com/hydra-db/selfgraph/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">HydraDB SelfGraph <span aria-hidden="true">→</span></a> <span class="muted">3</span></li><li><a href="https://github.com/argotorg/fe/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">Fe <span aria-hidden="true">→</span></a> <span class="muted">2</span></li><li>KeeperHub and its CLI <span class="muted">1 each</span></li><li><a href="https://github.com/equinor/ert/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">Equinor ERT <span aria-hidden="true">→</span></a> <span class="muted">1</span></li><li><a href="https://github.com/CycloneDX/cyclonedx-python-lib/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">OWASP CycloneDX <span aria-hidden="true">→</span></a> <span class="muted">1</span></li><li><a href="https://github.com/jpype-project/jpype/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">JPype <span aria-hidden="true">→</span></a> <span class="muted">1</span></li><li><a href="https://github.com/harleypig/mailctl/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">mailctl <span aria-hidden="true">→</span></a> <span class="muted">1</span></li><li><a href="https://github.com/emirhannavdar/AgentMemory/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">AgentMemory <span aria-hidden="true">→</span></a> <span class="muted">1</span></li><li><a href="https://github.com/kaushikharsh99/skemora/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">skemora <span aria-hidden="true">→</span></a> <span class="muted">1</span></li></ul>
-        </div>
+        <ul class="pr-list">
+          <li class="reveal"><a href="https://github.com/equinor/ert/pull/15093" target="_blank" rel="noopener">Equinor ERT</a><span>A design sheet without a sensname column now raises a clear error that names the column.</span></li>
+          <li class="reveal"><a href="https://github.com/CycloneDX/cyclonedx-python-lib/pull/1081" target="_blank" rel="noopener">OWASP CycloneDX</a><span><code>make_for_file()</code> now raises <code>FileNotFoundError</code> for a missing file.</span></li>
+          <li class="reveal"><a href="https://github.com/jpype-project/jpype/pull/1753" target="_blank" rel="noopener">JPype</a><span>A customizer registered while a Java class is being created is now kept.</span></li>
+          <li class="reveal"><a href="https://github.com/hydra-db/selfgraph/pull/1574" target="_blank" rel="noopener">HydraDB SelfGraph</a><span>A citation check accepted 5.3% where the source said 3.5%. I fixed it in the Python and TypeScript packages.</span></li>
+        </ul>
+        <p class="oss-rest">Also: <a href="https://github.com/mohitsoni48/TurboLLM/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">TurboLLM</a> 29, <a href="https://github.com/Podiom/Podiom/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">Podiom</a> 3, <a href="https://github.com/govex-go/govex/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">govex</a> 3, <a href="https://github.com/argotorg/fe/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">Fe</a> 2, <a href="https://github.com/harleypig/mailctl/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">mailctl</a> 1, <a href="https://github.com/emirhannavdar/AgentMemory/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">AgentMemory</a> 1, <a href="https://github.com/kaushikharsh99/skemora/pulls?q=is%3Apr+is%3Amerged+author%3Avaibhav4046" target="_blank" rel="noopener">skemora</a> 1, KeeperHub and its CLI 1 each.</p>
+        <p class="link-row"><a href="https://github.com/search?q=author%3Avaibhav4046+is%3Apr+is%3Amerged+-user%3Avaibhav4046&amp;type=pullrequests" target="_blank" rel="noopener">All 48 merged pull requests</a></p>
       </div>
     </section>
 
-    <!-- ===== About ===== -->
-    <!-- ===== Experience ===== -->
-    <section class="section wrap" id="experience" aria-labelledby="exp-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="exp-heading"><span class="em">Experience</span></h2>
-      </div>
-
+    <section class="section chapter wrap" id="experience" aria-labelledby="exp-heading">
+      <h2 class="section-title" id="exp-heading">Experience</h2>
+      <div class="chapter-body">
       <div class="timeline">
         <div class="t-item reveal">
-          <div class="t-meta">
-            <span class="t-date">Aug 2026 – Present</span>
-            <span class="t-loc">Part-time · Liverpool, on-site</span>
-          </div>
+          <div class="t-meta"><span class="t-date">Apr – May 2026</span><span class="t-loc">Part-time · Remote, London</span></div>
           <div class="t-body">
-            <p class="t-org"><span class="logo-plate"><img src="/img/logos/robocode.webp" alt="Robocode UK" width="129" height="30" loading="lazy" decoding="async" /></span></p>
-            <h3>Coding Instructor</h3>
+            <h3>AI Engineer (Full-Stack), Meta Solution Technologies</h3>
             <ul class="bullet-list">
-              <li>I teach children aged 9 to 13 to build robots.</li>
-              <li>My 15 classes for 30+ students cover Python, Arduino, wiring, sensors and code.</li>
-              <li>Each student takes a project from the first build to a working robot.</li>
+              <li>Chat assistant with locked prompts and Zod-validated outputs, for a platform that helps international students apply to UK and US universities.</li>
+              <li>Postgres and pgvector search with reranking and citations; a BullMQ and Redis queue for document checks and email.</li>
+              <li>Docker and GitHub Actions CI, Vercel and GCP Cloud Run, LangSmith, Sentry and PostHog; in production in 10 languages.</li>
             </ul>
           </div>
         </div>
-
         <div class="t-item reveal">
-          <div class="t-meta">
-            <span class="t-date">Apr – May 2026</span>
-            <span class="t-loc">Part-time · Remote, London</span>
-          </div>
+          <div class="t-meta"><span class="t-date">Jan – Apr 2026</span><span class="t-loc">Part-time · Remote, London</span></div>
           <div class="t-body">
-            <p class="t-org"><span class="logo-plate"><img class="logo-mark" src="/img/logos/monogram-m.svg" alt="" width="30" height="30" loading="lazy" decoding="async" /><b>Meta Solution Technologies</b></span></p>
-            <h3>AI Engineer (Full-Stack)</h3>
+            <h3>Software Engineer, RecruitPilot AI</h3>
             <ul class="bullet-list">
-              <li>For a platform that helps international students apply to UK and US universities, I built the chat assistant with locked prompts and outputs that Zod validated.</li>
-              <li>I added search on Postgres and pgvector with reranking and citations, and a BullMQ and Redis queue for document checks and email.</li>
-              <li>I set up CI with Docker and GitHub Actions, hosting on Vercel and GCP Cloud Run, and sign-in with Supabase.</li>
-              <li>I watched the app with LangSmith, Sentry and PostHog, and the platform shipped to production in 10 languages.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="t-item reveal">
-          <div class="t-meta">
-            <span class="t-date">Jan – Apr 2026</span>
-            <span class="t-loc">Part-time · Remote, London</span>
-          </div>
-          <div class="t-body">
-            <p class="t-org"><span class="logo-plate logo-plate--wide"><img class="logo-light" src="/img/logos/recruitpilot-ai-ink.svg" alt="RecruitPilot AI" width="215" height="41" loading="lazy" decoding="async" /><img class="logo-dark" src="/img/logos/recruitpilot-ai.svg" alt="RecruitPilot AI" width="215" height="41" loading="lazy" decoding="async" /></span></p>
-            <h3>Software Engineer</h3>
-            <ul class="bullet-list">
-              <li>I joined a team with senior engineers at RecruitPilot AI, which makes recruitment software.</li>
-              <li>I built React and TypeScript features on a REST API, with code review and weekly sprints.</li>
+              <li>React and TypeScript features on a REST API for recruitment software, with code review and weekly sprints.</li>
               <li>My manager, Chris Hines, recommends me on LinkedIn for "detailed research and analysis of our codebase".</li>
             </ul>
           </div>
         </div>
-
         <div class="t-item reveal">
-          <div class="t-meta">
-            <span class="t-date">May 2024 – Jan 2026</span>
-            <span class="t-loc">Freelance · Remote</span>
-          </div>
+          <div class="t-meta"><span class="t-date">May 2024 – Jan 2026</span><span class="t-loc">Freelance · Remote</span></div>
           <div class="t-body">
-            <h3>AI Engineer</h3>
+            <h3>AI Engineer, freelance</h3>
             <ul class="bullet-list">
-              <li>My clients included small businesses in software, e-commerce, property and consulting.</li>
+              <li>20+ applications and 5 agents for 20+ clients, each with a README, a video and a hand-off document.</li>
               <li>I contacted 200+ businesses, agreed each scope with the owner and built React or Next.js front ends with Python services.</li>
-              <li>I delivered 20+ applications and 5 agents for 20+ clients, each with a README, a video and a hand-off document.</li>
             </ul>
           </div>
         </div>
-
         <div class="t-item reveal">
-          <div class="t-meta">
-            <span class="t-date">Mar – May 2025</span>
-            <span class="t-loc">Internship · Remote</span>
-          </div>
+          <div class="t-meta"><span class="t-date">Mar – May 2025</span><span class="t-loc">Internship · Remote</span></div>
           <div class="t-body">
-            <p class="t-org"><span class="logo-plate logo-plate--paper"><img class="logo-light logo-mark" src="/img/logos/unified-mentor.webp" alt="" width="30" height="30" loading="lazy" decoding="async" /><img class="logo-dark logo-mark" src="/img/logos/unified-mentor-dark.webp" alt="" width="30" height="30" loading="lazy" decoding="async" /><b>Unified Mentor</b></span></p>
-            <h3>Front-End Developer</h3>
+            <h3>Front-End Developer, Unified Mentor</h3>
             <ul class="bullet-list">
-              <li>I built React features for an education platform with thousands of users.</li>
-              <li>I built lessons, progress tracking and learner dashboards on a REST API.</li>
-              <li>I worked in code review, agile delivery and shared QA.</li>
+              <li>React lessons, progress tracking and learner dashboards on a REST API, for a platform with thousands of users.</li>
             </ul>
           </div>
         </div>
+        <p class="t-line reveal"><b>Coding Instructor, Robocode UK</b>, Liverpool (Aug 2026 to present): robotics for ages 9 to 13, 15 classes, 30+ students.</p>
+      </div>
       </div>
     </section>
 
-    <!-- ===== Recognition ===== -->
-    <section class="section wrap" id="recognition" aria-labelledby="rec-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="rec-heading">Security <span class="em">work</span></h2>
-      </div>
-
-      <div class="grid">
-        <!-- Hack HydraDB 2x -->
-        <div class="sec-block reveal">
-          <div class="sec-top">
-            <div class="sec-lead">
-              <h3>HydraDB: two authorised security rounds</h3>
-              <p>HydraDB authorised both rounds. The first was a hackathon. The second was an assessment of my own tenant. I reported all findings privately.</p>
-            </div>
-          </div>
-          <div class="sec-rounds">
-            <div class="sec-round">
-              <p class="r-tag"><span>Round 01 · Hackathon</span> <b>Top 3 of 20+</b></p>
-              <h4>Hack HydraDB</h4>
-              <p>I found a weakness in authentication and credential handling. Access did not require correct authorisation. I placed in the top 3 of more than 20.</p>
-              <p class="withheld">I do not publish the technical details, payloads or affected endpoints.</p>
-            </div>
-            <div class="sec-round">
-              <p class="r-tag"><span>Round 02 · Bug bash</span> <b>6 defects</b></p>
-              <h4>Hack HydraDB · July</h4>
-              <p>I tested my own tenant with read-only access. I filed 6 reproducible defects in reliability, input validation and API contracts. Tenant isolation held, and no data leaked.</p>
-              <p class="withheld">I shared the defect details privately with the maintainers.</p>
-            </div>
-          </div>
+    <section class="section chapter wrap" id="hackathons" aria-labelledby="hack-heading">
+      <h2 class="section-title" id="hack-heading">Hackathons</h2>
+      <div class="chapter-body">
+        <p class="section-lede">5 wins and 1 final in 2026. Winners and the finalist link to their projects.</p>
+        <ol class="hack-list">
+          <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="/work/leverage">Leverage</a> <span>· RocketRide × SCU Buildathon</span></span><span class="hack-result">Winner</span></li>
+          <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="/work/queueproof">QueueProof</a> <span>· HydraDB × Connectors Hackathon</span></span><span class="hack-result">Winner</span></li>
+          <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="/work/hydrasentry">HydraSentry</a> <span>· HydraDB Build Blitz</span></span><span class="hack-result">Winner</span></li>
+          <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="https://yuzu-market.vercel.app/" target="_blank" rel="noopener">Yuzu</a> <span>· SharedOS 2026</span></span><span class="hack-result">Judges' Pick</span></li>
+          <li class="hack-row"><span class="hack-date">Nov 2026</span><span class="hack-name"><a href="/work/stay">Stay</a> <span>· AssemblyAI Hack into Speech</span></span><span class="hack-result">Winner</span></li>
+          <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="/work/qyntra">Qyntra</a> <span>· Wikithon '26</span></span><span class="hack-result">Finalist</span></li>
+          <li class="hack-row"><span class="hack-date">24 Nov 2026</span><span class="hack-name">SEED Hackathon 2026 <span>· The Age of Autonomy, team SPILT</span></span><span class="hack-result">Shortlisted</span></li>
+        </ol>
+        <div class="security reveal">
+          <h3>Two authorised security rounds on HydraDB</h3>
+          <p>Round 1, a hackathon: top 3 of more than 20, for a weakness in authentication and credential handling. Round 2, a bug bash in July: 6 reproducible defects, found on my own tenant. I reported all findings privately.</p>
         </div>
-
       </div>
     </section>
 
-    <!-- ===== Hackathons ===== -->
-    <section class="section wrap" id="hackathons" aria-labelledby="hack-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="hack-heading"><span class="em">Hackathons</span></h2>
-        <p class="section-lede">11 hackathons in 2026, with 5 wins and 1 final. Each winner and finalist links to its project.</p>
-      </div>
-
-      <ol class="hack-list">
-        <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="/work/leverage">Leverage</a> <span>· RocketRide × SCU Buildathon</span></span><span class="hack-result">Winner</span></li>
-        <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="/work/queueproof">QueueProof</a> <span>· HydraDB × Connectors Hackathon</span></span><span class="hack-result">Winner</span></li>
-        <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="/work/hydrasentry">HydraSentry</a> <span>· HydraDB Build Blitz</span></span><span class="hack-result">Winner</span></li>
-        <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="https://yuzu-market.vercel.app/" target="_blank" rel="noopener">Yuzu</a> <span>· SharedOS 2026</span></span><span class="hack-result">Judges' Pick</span></li>
-        <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name"><a href="/work/qyntra">Qyntra</a> <span>· Wikithon '26</span></span><span class="hack-result">Finalist</span></li>
-        <li class="hack-row"><span class="hack-date">Nov 2026</span><span class="hack-name"><a href="/work/stay">Stay</a> <span>· AssemblyAI Hack into Speech</span></span><span class="hack-result">Winner</span></li>
-        <li class="hack-row"><span class="hack-date">28 Nov 2026</span><span class="hack-name">sounds-right <span>· AI literacy game, ages 11-16</span></span><span class="hack-result">Built</span></li>
-        <li class="hack-row"><span class="hack-date">2026</span><span class="hack-name">Beat Modules <span>· Educational games hackathon</span></span><span class="hack-result">Certificate</span></li>
-        <li class="hack-row"><span class="hack-date">24 Nov 2026</span><span class="hack-name">SEED Hackathon 2026 <span>· The Age of Autonomy, team SPILT</span></span><span class="hack-result">Shortlisted</span></li>
-        <li class="hack-row"><span class="hack-date">Oct 2026</span><span class="hack-name">Omnirush <span>· Agentic Buildathon 2026</span></span><span class="hack-result">Certificate</span></li>
-        <li class="hack-row"><span class="hack-date">30 Nov 2026</span><span class="hack-name">Koda <span>· Agentware</span></span><span class="hack-result is-pending">Submitted</span></li>
-      </ol>
-
-      <h3 class="hack-sub">Certificates</h3>
-      <div class="hack-certs">
-        <article class="hack-cert reveal">
-          <figure class="hack-cert-media"><img src="/img/certificates/beat-modules.svg" width="1755" height="1241" alt="Certificate of Participation for Vaibhav Lalwani, for an educational game at the Beat Modules hackathon, signed by Oliver Le Brun, Managing Director." loading="lazy" decoding="async" /></figure>
-          <div class="hack-cert-body">
-            <span class="card-badge">Certificate · 2026</span>
-            <h3>Beat Modules</h3>
-            <p class="muted">I designed and built an educational game. Oliver Le Brun, Managing Director, signed this Certificate of Participation.</p>
-            <a class="card-link" href="/api/certificates/beat-modules" download>Download PDF →</a>
-          </div>
-        </article>
-        <article class="hack-cert reveal">
-          <figure class="hack-cert-media"><img src="/img/certificates/seed-2026.svg" width="1241" height="1755" alt="Certificate of Participation for Vaibhav Lalwani in the SEED Hackathon 2026, theme The Age of Autonomy, 24 November 2026." loading="lazy" decoding="async" /></figure>
-          <div class="hack-cert-body">
-            <span class="card-badge">Certificate · Nov 2026</span>
-            <h3>SEED Hackathon 2026</h3>
-            <p class="muted">SEED Global Education organised it with Boston University and George Washington University. The theme was The Age of Autonomy. 1,700+ students took part. My team, SPILT, was shortlisted for the Grand Finale on 9 Dec 2026.</p>
-            <a class="card-link" href="/api/certificates/seed-2026" download>Download PDF →</a>
-          </div>
-        </article>
-        <article class="hack-cert reveal">
-          <div class="hack-cert-body">
-            <span class="card-badge">Certificate · Nov 2026</span>
-            <h3>Omnirush Agentic Buildathon 2026</h3>
-            <p class="muted">I received a Certificate of Participation. Unstop holds the certificate because the buildathon ran there.</p>
-            <a class="card-link" href="https://unstop.com/o/Oj4wmSB" target="_blank" rel="noopener">View on Unstop ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== Research ===== -->
-    <section class="section wrap" id="research" aria-labelledby="res-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="res-heading">Research <span class="em">paper</span></h2>
-      </div>
-      <div class="grid">
-        <div class="card span-12 reveal">
-          <span class="card-badge">Position paper · 2026</span>
-          <h3>NEXUS</h3>
+    <section class="section chapter wrap" id="research" aria-labelledby="res-heading">
+      <h2 class="section-title" id="res-heading">Research</h2>
+      <div class="chapter-body">
+        <div class="research reveal">
+          <h3>NEXUS <span>Position paper, 2026</span></h3>
           <p>Transformer inference on a game controller for cloud gaming: an architecture and an analytical latency model.</p>
-          <p class="link-row">
-            <a href="https://www.researchgate.net/publication/404525159_NEXUS_On-Controller_Transformer_Inference_and_Speculative_Edge_Execution_for_Console-Wired_Latency_Parity_in_Cloud_Gaming" target="_blank" rel="noopener">Read the paper <span class="icon-ext" aria-hidden="true">↗</span></a>
-            <a href="https://doi.org/10.5281/zenodo.20059414" target="_blank" rel="noopener">Archived DOI <span class="icon-ext" aria-hidden="true">↗</span></a>
-          </p>
+          <p class="link-row"><a href="https://www.researchgate.net/publication/404525159_NEXUS_On-Controller_Transformer_Inference_and_Speculative_Edge_Execution_for_Console-Wired_Latency_Parity_in_Cloud_Gaming" target="_blank" rel="noopener">Read the paper</a><a href="https://doi.org/10.5281/zenodo.20059414" target="_blank" rel="noopener">Archived DOI</a></p>
         </div>
       </div>
     </section>
 
-    <!-- ===== Stack ===== -->
-    <section class="section wrap" id="stack" aria-labelledby="stack-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="stack-heading">My <span class="em">skills</span></h2>
-        <p class="section-lede">Each group shows where I used these skills.</p>
-      </div>
-      <div class="skills">
-        <div class="skill-col reveal">
-          <h3>Models and speech</h3>
-          <ul class="chiplist"><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-anthropic"/></svg>Claude API</li><li>OpenAI API</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-googlegemini"/></svg>Gemini and Google ADK</li><li>Groq</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-nvidia"/></svg>NVIDIA NIM</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-ollama"/></svg>Ollama, local models</li><li>AssemblyAI streaming speech</li><li>QLoRA fine-tuning</li></ul>
-          <p class="skill-proof">Used in Apex, Stay, PitchCraft, Cogniloop, Own Wiki and Satonic.</p>
-        </div>
-        <div class="skill-col reveal">
-          <h3>Agents and MCP</h3>
-          <ul class="chiplist"><li>MCP servers and clients</li><li>WebMCP</li><li>Multi-agent orchestration</li><li>Tool use, structured outputs</li><li>Human approval gates</li><li>Agent memory on HydraDB</li></ul>
-          <p class="skill-proof">Used in Apex, ReqKeeper, Polira, Leverage and Lacuna.</p>
-        </div>
-        <div class="skill-col reveal">
-          <h3>Retrieval and memory</h3>
-          <ul class="chiplist"><li>Hybrid search, rank fusion</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-postgresql"/></svg>pgvector</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-mongodb"/></svg>Atlas Vector Search</li><li>Reranking and citations</li><li>Semantic caching</li><li>Guarded text-to-SQL</li></ul>
-          <p class="skill-proof">Used in ClaimScope, Provenant, PitchCraft, Lacuna and QueueProof.</p>
-        </div>
-        <div class="skill-col reveal">
-          <h3>Evals and reliability</h3>
-          <ul class="chiplist"><li>Eval sets, regression gates</li><li>LangSmith traces</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-sentry"/></svg>Sentry</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-posthog"/></svg>PostHog</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-vitest"/></svg>Vitest</li><li>Playwright</li><li>Agent recovery benchmarks</li></ul>
-          <p class="skill-proof">Used in Apex, ClaimScope, Polira, XACT and EdgeBench.</p>
-        </div>
-        <div class="skill-col reveal">
-          <h3>Languages</h3>
-          <ul class="chiplist"><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-typescript"/></svg><span class="chip-text">TypeScript<small>most of my code</small></span></li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-python"/></svg><span class="chip-text">Python<small>agents, evals, simulation</small></span></li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-rust"/></svg><span class="chip-text">Rust<small>Blue Moon, Windows voice agent</small></span></li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-postgresql"/></svg><span class="chip-text">SQL<small>Postgres and PL/pgSQL</small></span></li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-solidity"/></svg><span class="chip-text">Solidity<small>FinalTab settlement</small></span></li></ul>
-          <p class="skill-proof">This data comes from my public repositories.</p>
-        </div>
-        <div class="skill-col reveal">
-          <h3>Frontend and realtime</h3>
-          <ul class="chiplist"><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-react"/></svg>React 19</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-nextdotjs"/></svg>Next.js 15</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-tailwindcss"/></svg>Tailwind</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-vite"/></svg>Vite</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-threedotjs"/></svg>Three.js</li><li>WebSockets, live speech</li><li>Web Push, service workers</li><li>Scroll-driven CSS</li></ul>
-          <p class="skill-proof">Used in Stay, Qyntra, Kodro and this site.</p>
-        </div>
-        <div class="skill-col reveal">
-          <h3>Backend and infrastructure</h3>
-          <ul class="chiplist"><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-fastapi"/></svg>FastAPI</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-nodedotjs"/></svg>Node.js</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-redis"/></svg>BullMQ and Redis</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-supabase"/></svg>Postgres and Supabase</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-tauri"/></svg>Tauri</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-docker"/></svg>Docker</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-googlecloud"/></svg>Cloud Run</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-vercel"/></svg>Vercel</li><li class="has-mark"><svg class="chip-ico" aria-hidden="true"><use href="/img/brands.svg#b-githubactions"/></svg>GitHub Actions</li></ul>
-          <p class="skill-proof">Used in ReqKeeper, STILL, Stay and my work at Meta Solution Technologies.</p>
-        </div>
-        <div class="skill-col reveal">
-          <h3>Customer delivery</h3>
-          <ul class="chiplist"><li>Scoping with the client team</li><li>Fit into the client workflow</li><li>Eval set agreed before release</li><li>Runbook, walkthrough video and handover</li><li>Privacy and security by design</li><li>Authorised security testing</li></ul>
-          <p class="skill-proof">Used in two authorised security rounds on HydraDB.</p>
-        </div>
+    <section class="section chapter wrap" id="stack" aria-labelledby="stack-heading">
+      <h2 class="section-title" id="stack-heading">Skills</h2>
+      <div class="chapter-body">
+      <dl class="skill-lines">
+        <div class="skill-line reveal"><dt>Models and agents</dt><dd>Claude API, OpenAI API, Gemini and Google ADK, Groq, NVIDIA NIM, Ollama, QLoRA, MCP servers and clients, multi-agent orchestration, structured outputs, human approval gates, streaming speech</dd></div>
+        <div class="skill-line reveal"><dt>Retrieval and evals</dt><dd>Hybrid search and rank fusion, reranking and citations, pgvector, Atlas Vector Search, semantic caching, eval sets and regression gates, LangSmith, Sentry, PostHog, Vitest, Playwright</dd></div>
+        <div class="skill-line reveal"><dt>Backend and delivery</dt><dd>FastAPI, Node.js, Postgres and Supabase, BullMQ and Redis, Docker, Cloud Run, Vercel, GitHub Actions, client scoping and handover</dd></div>
+        <div class="skill-line reveal"><dt>Languages and front end</dt><dd>TypeScript, Python, Rust, SQL, Solidity, React, Next.js, Tailwind, Vite, Three.js, Tauri, WebSockets</dd></div>
+      </dl>
       </div>
     </section>
 
-    <!-- ===== Education ===== -->
-    <section class="section wrap" id="education" aria-labelledby="edu-heading">
-      <div class="section-head">
-        <h2 class="section-title" id="edu-heading">Education and <span class="em">certificates</span></h2>
-      </div>
-      <div class="grid">
-        <div class="card span-6 reveal">
-          <span class="card-badge">Jan 2026 – Jan 2027</span>
+    <section class="section chapter wrap" id="education" aria-labelledby="edu-heading">
+      <h2 class="section-title" id="edu-heading">Education</h2>
+      <div class="chapter-body">
+        <div class="edu-row reveal">
           <span class="logo-plate logo-plate--paper logo-plate--edu"><img class="logo-light" src="/img/logos/university-of-liverpool.svg" alt="" width="133" height="34" loading="lazy" decoding="async" /><img class="logo-dark" src="/img/logos/university-of-liverpool-dark.svg" alt="" width="133" height="34" loading="lazy" decoding="async" /></span>
           <h3>MSc Advanced Data Science &amp; AI</h3>
-          <p class="muted">University of Liverpool, UK. I finish in January 2027. Modules: Data Mining and Visualisation, MSc Group Project (72), Research Methods in Computer Science (70), MSc Project (66).</p>
+          <p>University of Liverpool, January 2026 to January 2027. MSc Group Project 72, Research Methods in Computer Science 70, MSc Project 66; also Data Mining and Visualisation.</p>
         </div>
-        <div class="card span-6 reveal">
-          <span class="card-badge">2022 – 2025</span>
+        <div class="edu-row reveal">
           <span class="logo-plate logo-plate--paper logo-plate--edu"><img class="logo-light" src="/img/logos/christ.webp" alt="" width="100" height="34" loading="lazy" decoding="async" /><img class="logo-dark" src="/img/logos/christ-dark.webp" alt="" width="100" height="34" loading="lazy" decoding="async" /></span>
-          <h3>BCA · Computer Applications</h3>
-          <p class="muted">Christ University, Bengaluru, India. First Class, CGPA 7.86/10.</p>
+          <h3>BCA, Computer Applications</h3>
+          <p>Christ University, Bengaluru, 2022 to 2025. First Class, CGPA 7.86/10.</p>
         </div>
-      </div>
-      <div class="cert-grid">
-        <div class="card cert-card reveal"><h3>AWS Academy Cloud Foundations</h3><p>Amazon Web Services · AWS Academy Graduate</p></div>
-        <div class="card cert-card reveal"><h3>Artificial Intelligence on Microsoft Azure</h3><p>Microsoft · Coursera · VYN3SU1H9I3Z · Nov 2025</p></div>
-        <div class="card cert-card reveal"><h3>Microsoft Azure Machine Learning</h3><p>Microsoft · Coursera · H4BG7UI694TN · Nov 2025</p></div>
-        <div class="card cert-card reveal"><h3>Natural Language Processing in Microsoft Azure</h3><p>Microsoft · Coursera · 2W2FIN6EVBSL · Nov 2025</p></div>
-        <div class="card cert-card reveal"><h3>Computer Vision in Microsoft Azure</h3><p>Microsoft · Coursera · OO1BFMY72ZDB · Nov 2025</p></div>
-        <div class="card cert-card reveal"><h3>Introduction to AI</h3><p>Google · Coursera · ZDO3B89P0WKZ · Nov 2025</p></div>
+        <div class="card reveal">
+          <h3>Courses</h3>
+          <p>AWS Academy Graduate and Cloud Foundations (Amazon Web Services). Microsoft, November 2025: Artificial Intelligence on Azure, Azure Machine Learning, Natural Language Processing in Azure, Computer Vision in Azure. Google, November 2025: Introduction to AI.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
     <section class="section section-contact wrap" id="contact" aria-labelledby="contact-heading">
       <div class="section-head">
-        <h2 class="section-title" id="contact-heading"><span class="em">Contact</span></h2>
-        <p class="section-lede">I am available full-time from February 2027 in the UK. I need visa sponsorship. Email or LinkedIn gets the fastest reply.</p>
+        <h2 class="section-title" id="contact-heading">Contact</h2>
+        <p class="section-lede">I need Skilled Worker sponsorship. I switch from a Student visa (valid to 31 May 2027), so an employer pays no Immigration Skills Charge. Full time from February 2027; email or LinkedIn gets the fastest reply.</p>
       </div>
       <div class="contact-grid">
         <a class="contact-card reveal" href="mailto:lalwanivaibhav079@gmail.com">

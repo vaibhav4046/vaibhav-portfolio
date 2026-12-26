@@ -287,7 +287,7 @@
       button.addEventListener("click", function () { if (host.classList.contains("is-playing")) stop(host); else play(host); });
       host.appendChild(button);
       if (offscreen) offscreen.observe(host);
-      var card = host.closest(".work-row, .cat-card, .route-stage");
+      var card = host.closest(".cat-card, .route-stage");
       if (!card) return;
       card.classList.add("has-demo");
       card.addEventListener("click", function (event) {

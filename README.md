@@ -26,9 +26,9 @@ A fast, proof-first portfolio for LLM applications, retrieval systems and AI age
 
 ## Site map
 
-- `/` — positioning, five projects, open source, experience, recognition, hackathons, research, skills, education and contact
+- `/` — positioning, five projects, open source, experience, hackathons and security work, research, skills, education and contact
 - `/work` — archive of projects with public code
-- `/work/{project}` — eleven case studies
+- `/work/{project}` — fourteen case studies
 - `/Vaibhav_Lalwani_Resume.pdf` — résumé
 
 ## Architecture
