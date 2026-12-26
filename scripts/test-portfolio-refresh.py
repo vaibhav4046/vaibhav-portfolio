@@ -9,6 +9,9 @@ FORBIDDEN = [
     r"github\.com/vaibhav4046/(cherry|scholar\.ai|plainpost|firebreak|veritas|releaserail|scoping_review|atkin)",
     r"hydrasentry\.vercel\.app", r"frontend-nu-ochre", r"recall at \d", r"citation precision",
     r"vibe code", r"graduate visa", r"at most once|payment per debt|paid once|0 duplicates|double.?spend", r"<b>Limit\.</b>|one limit applies", r"/api/github", r"public repositories</span>",
+    # withdrawn after the fact check of 26 December 2026
+    r"805 tests|97 tests", r"8 to 9 of 10", r"WebMCP|QLoRA|semantic caching|text-to-SQL", r"Chris Hines|senior engineers", r"100% client.side",
+    r"server never sees", r"\"worksFor\"", r"reqkeeper\.(mp4|webp)|recallos\.(mp4|webp)|recallops-cortex\.(mp4|webp)|cogniloop\.(mp4|webp)", r"6 reproducible defects",
 ]
 FEATURED = ["Apex", "ClaimScope", "ReqKeeper", "Polira", "Stay"]
 
@@ -27,6 +30,24 @@ for label in ("Problem.", "Built.", "Measured."):
         errors.append(f"index.html: each featured project needs '{label}'")
 if "48 merged pull requests in 13 repositories" not in index:
     errors.append("index.html: open source count missing")
+
+# Every project's gradient stops must stay readable on the darkest light surface and the lightest dark one.
+def _lum(h):
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (f(int(h[i : i + 2], 16) / 255) for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+css = (ROOT / "ink.css").read_text(encoding="utf-8")
+stops = re.findall(r'^(:root\[data-mode="dark"\] )?\[data-project="([^"]+)"\] \{ --g1: (#[0-9a-f]{6}); --g2: (#[0-9a-f]{6}); \}', css, re.M)
+if not stops:
+    errors.append("ink.css: no project colours found")
+for dark, name, *pair in stops:
+    ground = _lum("#1d1d1d" if dark else "#e2e2dd")
+    for stop in pair:
+        hi, lo = max(_lum(stop), ground), min(_lum(stop), ground)
+        if (hi + 0.05) / (lo + 0.05) < 4.5:
+            errors.append(f"ink.css: {name} {'dark' if dark else 'light'} stop {stop} is below 4.5:1")
 
 if errors:
     raise SystemExit("portfolio checks: FAIL\n" + "\n".join(f"- {e}" for e in errors))

@@ -221,11 +221,116 @@ main p a:not([class]):hover, .nav a:hover { color: var(--blue); }
 
 /* ---- links and labels are set to be read: 14px, sentence case, and a 44px target on links ---- */
 .nav a, .mobile-nav a, .link-row a, .card-link, .foot-meta a, .topbar-cta, .btn, .pill, .mode-toggle, .menu-toggle, .chip,
-.work-kicker, .t-meta, .tags li, .hack-date, .hack-result, .c-label, .breadcrumb, .detail-kicker, .meta-block dt, .detail-caption, .foot-note, .foot-legal p {
+.work-kicker, .t-meta, .tags li, .hack-date, .hack-result, .c-label, .breadcrumb, .detail-kicker, .meta-block dt, .detail-caption, .foot-note, .foot-legal p, .cat-links a, .cat-tag, .p-dir, .signal-kicker {
   font-family: var(--font-sans); font-size: .875rem; letter-spacing: 0; text-transform: none;
 }
 .link-row a, .card-link, .nav a, .mobile-nav a, .foot-meta nav a, .breadcrumb a, .chip { display: inline-flex; align-items: center; min-height: 44px; }
 .mobile-nav a { display: flex; }
+.cat-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .detail-caption { margin-top: .6rem; color: var(--muted); }
 .feature-list a { text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 420px) { .section-contact .c-value { font-size: .9rem; } }
+
+/* ================= each project in its own logo's colours ================= */
+/* Stops were read from img/logos and moved in lightness until both pass 4.5:1 in each mode (checked by test-portfolio-refresh.py).
+   color stays as the solid fallback; only the fill of the letters is swapped for the gradient. */
+[data-project="apex"] { --g1: #8511f9; --g2: #520b9a; }
+[data-project="blue-moon"] { --g1: #3162ac; --g2: #0662bf; }
+[data-project="claimscope"] { --g1: #bf250f; --g2: #761709; }
+[data-project="cogniloop"] { --g1: #6838f6; --g2: #402399; }
+[data-project="continuity"] { --g1: #7c5d07; --g2: #4d3a04; }
+[data-project="drip"] { --g1: #5c6903; --g2: #394102; }
+[data-project="finaltab"] { --g1: #516a04; --g2: #324202; }
+[data-project="hydrasentry"] { --g1: #59626f; --g2: #373d45; }
+[data-project="keystone"] { --g1: #a04705; --g2: #632c03; }
+[data-project="koda"] { --g1: #282838; --g2: #636363; }
+[data-project="kodro"] { --g1: #7f5900; --g2: #186f66; }
+[data-project="lacuna"] { --g1: #855900; --g2: #523700; }
+[data-project="last-light"] { --g1: #8d5712; --g2: #57360b; }
+[data-project="leverage"] { --g1: #245bca; --g2: #16387d; }
+[data-project="mcp-marketplace"] { --g1: #056697; --g2: #3248f6; }
+[data-project="medreviewai"] { --g1: #5541f6; --g2: #1250f6; }
+[data-project="own-wiki"] { --g1: #802ae6; --g2: #5818a8; }
+[data-project="pitchcraft"] { --g1: #964d05; --g2: #382828; }
+[data-project="polira"] { --g1: #6e6003; --g2: #443c02; }
+[data-project="praxon"] { --g1: #5a5a5a; --g2: #383838; }
+[data-project="provenant"] { --g1: #282838; --g2: #636363; }
+[data-project="queueproof"] { --g1: #a34400; --g2: #652a00; }
+[data-project="qyntra"] { --g1: #af3d05; --g2: #6c2603; }
+[data-project="recallops-cortex"] { --g1: #065eca; --g2: #043a7d; }
+[data-project="recallos"] { --g1: #174ef3; --g2: #0e3097; }
+[data-project="reqkeeper"] { --g1: #086f43; --g2: #05452a; }
+[data-project="satonic"] { --g1: #5a5a5a; --g2: #383838; }
+[data-project="skillister"] { --g1: #7f5c02; --g2: #056792; }
+[data-project="sounds-right"] { --g1: #156c63; --g2: #0d433d; }
+[data-project="stay"] { --g1: #2265a0; --g2: #153f63; }
+[data-project="still"] { --g1: #c80a0a; --g2: #0b59db; }
+[data-project="the-film-theory-vault"] { --g1: #be0f6b; --g2: #760942; }
+[data-project="xact"] { --g1: #af3d05; --g2: #6c2603; }
+[data-project="yuzu"] { --g1: #905511; --g2: #59350b; }
+:root[data-mode="dark"] [data-project="apex"] { --g1: #c084fc; --g2: #dcbbfd; }
+:root[data-mode="dark"] [data-project="blue-moon"] { --g1: #5a88d0; --g2: #7cbbfb; }
+:root[data-mode="dark"] [data-project="claimscope"] { --g1: #ef4d36; --g2: #f69d90; }
+:root[data-mode="dark"] [data-project="cogniloop"] { --g1: #a78bfa; --g2: #cfbffc; }
+:root[data-mode="dark"] [data-project="continuity"] { --g1: #f4c542; --g2: #f9df97; }
+:root[data-mode="dark"] [data-project="drip"] { --g1: #d8f808; --g2: #7c930b; }
+:root[data-mode="dark"] [data-project="finaltab"] { --g1: #c8f838; --g2: #7b9122; }
+:root[data-mode="dark"] [data-project="hydrasentry"] { --g1: #aeb4be; --g2: #d2d6db; }
+:root[data-mode="dark"] [data-project="keystone"] { --g1: #f87818; --g2: #fbb580; }
+:root[data-mode="dark"] [data-project="koda"] { --g1: #8585a8; --g2: #e8e8e8; }
+:root[data-mode="dark"] [data-project="kodro"] { --g1: #ffd166; --g2: #62ddd0; }
+:root[data-mode="dark"] [data-project="lacuna"] { --g1: #ffb829; --g2: #ffd889; }
+:root[data-mode="dark"] [data-project="last-light"] { --g1: #e8a34b; --g2: #f2cc9c; }
+:root[data-mode="dark"] [data-project="leverage"] { --g1: #85a6e9; --g2: #bccef3; }
+:root[data-mode="dark"] [data-project="mcp-marketplace"] { --g1: #38b8f8; --g2: #6d7cf8; }
+:root[data-mode="dark"] [data-project="medreviewai"] { --g1: #8577f9; --g2: #527ff8; }
+:root[data-mode="dark"] [data-project="own-wiki"] { --g1: #a66aee; --g2: #ceadf6; }
+:root[data-mode="dark"] [data-project="pitchcraft"] { --g1: #f88818; --g2: #a37f7f; }
+:root[data-mode="dark"] [data-project="polira"] { --g1: #f8d808; --g2: #fbea77; }
+:root[data-mode="dark"] [data-project="praxon"] { --g1: #888888; --g2: #bebebe; }
+:root[data-mode="dark"] [data-project="provenant"] { --g1: #8585a8; --g2: #e8e8e8; }
+:root[data-mode="dark"] [data-project="queueproof"] { --g1: #ff6a00; --g2: #ffad73; }
+:root[data-mode="dark"] [data-project="qyntra"] { --g1: #f85808; --g2: #fba377; }
+:root[data-mode="dark"] [data-project="recallops-cortex"] { --g1: #60a5fa; --g2: #a8cefc; }
+:root[data-mode="dark"] [data-project="recallos"] { --g1: #7898f8; --g2: #b5c6fb; }
+:root[data-mode="dark"] [data-project="reqkeeper"] { --g1: #35f0a0; --g2: #90f7cb; }
+:root[data-mode="dark"] [data-project="satonic"] { --g1: #888888; --g2: #bebebe; }
+:root[data-mode="dark"] [data-project="skillister"] { --g1: #fbbf24; --g2: #38bdf8; }
+:root[data-mode="dark"] [data-project="sounds-right"] { --g1: #38d8c8; --g2: #78f8f8; }
+:root[data-mode="dark"] [data-project="stay"] { --g1: #3e8fd6; --g2: #8abee9; }
+:root[data-mode="dark"] [data-project="still"] { --g1: #f87878; --g2: #78a8f8; }
+:root[data-mode="dark"] [data-project="the-film-theory-vault"] { --g1: #f472b6; --g2: #f9b1d7; }
+:root[data-mode="dark"] [data-project="xact"] { --g1: #f85808; --g2: #fba377; }
+:root[data-mode="dark"] [data-project="yuzu"] { --g1: #e2851b; --g2: #ffd979; }
+
+.route-stage[data-project] h3, main[data-project] :is(.detail-title, .prose h2), .cat-card[data-project] .cat-name a,
+.hack-row[data-project] .hack-name a, .route-steps li[data-project] a:is([aria-selected="true"], :hover) b { color: var(--g1); }
+@supports (-webkit-background-clip: text) {
+  .route-stage[data-project] h3, main[data-project] :is(.detail-title, .prose h2), .cat-card[data-project] .cat-name a,
+  .hack-row[data-project] .hack-name a, .route-steps li[data-project] a:is([aria-selected="true"], :hover) b {
+    background-image: linear-gradient(95deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+}
+.route-stage[data-project] h3, main[data-project] :is(.detail-title, .prose h2) { width: fit-content; }
+.route-stage[data-project] h3, main[data-project] .detail-title, .cat-card[data-project] .cat-name { filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--g1) 34%, transparent)); }
+.route-stage[data-project] .work-kicker, main[data-project] .detail-kicker { color: var(--g1); }
+.route-stage[data-project] .route-screen { border-color: var(--g1); }
+[data-project] .bullet-list li::before { background: linear-gradient(135deg, var(--g1), var(--g2)); }
+.route-steps li[data-project].is-passed::after { background: var(--g1); }
+.route-steps li[data-project] a[aria-selected="true"]::before { border-color: var(--g1); background: linear-gradient(135deg, var(--g1), var(--g2)); }
+.cat-card[data-project]:focus-within { border-color: var(--g1); }
+.cat-card[data-project] .cat-media::before { background: linear-gradient(90deg, var(--g1), var(--g2)); }
+@media (forced-colors: active) { [data-project] :is(h3, h2, .detail-title, .cat-name a, .hack-name a, b) { background: none; -webkit-text-fill-color: CanvasText; filter: none; } }
+
+/* ---- an illustration of the flow where there is no honest recording ---- */
+.work-figure.flow { display: flex; align-items: center; aspect-ratio: auto; min-height: 16rem; padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--surface); }
+.flow-steps { display: grid; gap: 0; width: 100%; margin: 0; }
+.flow-steps li { display: grid; gap: .2rem; padding: .9rem 0 .9rem 2.25rem; position: relative; border-top: 1px solid var(--rule); }
+.flow-steps li:first-child { border-top: 0; }
+.flow-steps li::before { content: ""; position: absolute; left: 0; top: 1.25rem; width: 14px; height: 14px; background: linear-gradient(135deg, var(--g1, var(--blue)), var(--g2, var(--blue))); }
+.flow-steps b { font-size: clamp(1.05rem, .9rem + .6vw, 1.45rem); line-height: 1.25; }
+.flow-steps span { color: var(--muted); font-size: .875rem; }
+.detail-hero .flow { margin-top: 2rem; max-width: 46rem; border: 2px solid var(--g1, var(--ink)); }
+.cat-media .cat-logo { position: absolute; inset: 0; width: 7rem; height: 7rem; margin: auto; object-fit: contain; }
+.cat-media img.cat-logo { width: 7rem; height: 7rem; filter: none; }
+.cat-card:hover .cat-media img.cat-logo { transform: none; }

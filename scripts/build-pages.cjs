@@ -186,18 +186,19 @@ const ARCHIVE = [
     source: "https://github.com/vaibhav4046/mipmoe",
   },
   {
-    num: "00", name: "ClaimScope", tag: "Fraud detection · Simulation",
-    desc: "A simulator of 240,000 UK motor claims with no real claimants, and an agent that investigates each case and cites its evidence.",
+    num: "00", name: "ClaimScope", slug: "claimscope", tag: "Fraud detection · Simulation",
+    desc: "A simulator of 240,000 UK motor claims with no real claimants, and a rule-driven investigator that cites its evidence.",
     live: "https://claimscope-eta.vercel.app", source: "https://github.com/vaibhav4046/claimscope",
   },
   {
     num: "00", name: "ReqKeeper", slug: "reqkeeper", tag: "Agent payments · MCP",
-    desc: "An agent proposes a payment and a person approves it, on the Sepolia test network.",
+    logoCover: "reqkeeper.svg",
+    desc: "An agent proposes a payment on the Sepolia test network. Approval is a command-line step.",
     live: "https://reqkeeper.vercel.app", source: "https://github.com/vaibhav4046/reqkeeper",
   },
   {
     num: "00", name: "Polira", slug: "polira", tag: "MCP · Accessibility",
-    desc: "An MCP server for AI coding agents. It checks pages against WCAG 2.2 AA, returns exact fixes and approximates what a screen reader says.",
+    desc: "An MCP server for AI coding agents. It runs automated checks for part of WCAG 2.2 AA, returns exact fixes and approximates what a screen reader says.",
     live: "https://slopgate-ten.vercel.app", source: "https://github.com/vaibhav4046/slopgate",
   },
   {
@@ -207,12 +208,12 @@ const ARCHIVE = [
   },
   {
     num: "00", name: "Yuzu", tag: "Agent commerce · Judges' Pick",
-    desc: "A market where AI agents hire other agents. Agents bid for a task, agree a contract, do the task, verify it and pay. Ed25519-signed receipts record each action and permission. It won Judges' Pick at SharedOS 2026 and has 446 Vitest tests.",
+    desc: "A market where AI agents hire other agents. Agents bid for a task, agree a contract, do the task, verify it and pay in credits. Ed25519-signed receipts record each action and permission. It won Judges' Pick at SharedOS 2026 and has 446 Vitest tests.",
     live: "https://yuzu-market.vercel.app/", source: "https://github.com/vaibhav4046/yuzu",
   },
   {
-    num: "00", name: "Provenant", tag: "Evidence checks · MCP", textCover: ["Cases that needed a person", "8 to 9 of 10"],
-    desc: "An MCP server on HydraDB that checks AI answers. It stopped 8 to 9 of 10 cases that needed a stop; plain models stopped 1 to 2.",
+    num: "00", name: "Provenant", slug: "provenant", tag: "Evidence checks · MCP", logoCover: "../repos/provenant.png",
+    desc: "An MCP server on HydraDB that checks the evidence for an AI answer and can stop a risky answer for a person.",
     live: "https://provenant-theta.vercel.app", source: "https://github.com/vaibhav4046/provenant",
   },
   {
@@ -283,13 +284,13 @@ const ARCHIVE = [
   },
   {
     num: "14", name: "Own Wiki", tag: "Local-first AI",
-    desc: "A desktop knowledge app with a local LLM. It has RAG chat on your files, a 3D knowledge map and a multi-agent research group. It does not use the cloud.",
+    desc: "A desktop knowledge app with a local LLM. It has RAG chat on your files, a 3D knowledge map and a multi-agent research group. It runs a local model by default, with an optional cloud fallback.",
     live: "https://github.com/vaibhav4046/mnemosyne/releases/latest", liveLabel: "Download",
     source: "https://github.com/vaibhav4046/mnemosyne",
   },
   {
     num: "15", name: "DRIP", slug: "drip", tag: "Multi-agent · Commerce",
-    desc: "An AI sneaker stylist with several agents. The agents consider fit and style. Each shoe has a live StockX resale price and a link to buy it.",
+    desc: "An AI sneaker stylist with several agents. The agents consider fit and style. A shoe page shows a StockX price when KicksDB finds a match.",
     live: "https://drip-two-rho.vercel.app", source: "https://github.com/vaibhav4046/drip-ai-sneaker-stylist",
   },
   {
@@ -303,13 +304,14 @@ const ARCHIVE = [
     live: "https://vaibhav4046.github.io/keystone/", source: "https://github.com/vaibhav4046/keystone",
   },
   {
-    num: "19", name: "PitchCraft", tag: "Agents · Trust and safety",
+    num: "19", name: "PitchCraft", diagram: true, tag: "Agents · Trust and safety",
     desc: "An agent that flags scams in ticket resale. It uses Gemini, Google ADK, MongoDB Atlas Vector Search and the MongoDB MCP server. Google Cloud Rapid Agent Hackathon, MongoDB track.",
     source: "https://github.com/vaibhav4046/PitchCraft-Agent",
   },
   {
     num: "20", name: "RecallOps Cortex", tag: "Agents · SRE",
-    desc: "A dashboard for product recalls. It reads a live openFDA recall, finds the affected records in BigQuery and drafts actions with an audit chain.",
+    logoCover: "recallops-cortex.svg",
+    desc: "A dashboard for product recalls. Demo with a fictitious recall; the live path is not deployed.",
     source: "https://github.com/vaibhav4046/RecallOps",
   },
   {
@@ -318,12 +320,12 @@ const ARCHIVE = [
     live: "https://praxon-hazel.vercel.app", source: "https://github.com/vaibhav4046/praxon",
   },
   {
-    num: "23", name: "Satonic", tag: "Sales · Chatbot",
+    num: "23", name: "Satonic", diagram: true, tag: "Sales · Chatbot",
     desc: "An open-source AI chatbot that finds sales leads.",
     source: "https://github.com/vaibhav4046/satonic",
   },
   {
-    num: "24", name: "RecallOS", tag: "Memory · Productivity",
+    num: "24", name: "RecallOS", logoCover: "recallos.png", tag: "Memory · Productivity",
     desc: "An AI memory app for saved items that you never use, now named Musemint. It turns them into plans and reminders.",
     live: "https://recallos-nine.vercel.app", source: "https://github.com/vaibhav4046/recallos",
   },
@@ -333,7 +335,7 @@ const ARCHIVE = [
     live: "https://qyntra-app.vercel.app", source: "https://github.com/vaibhav4046/qyntra-app",
   },
   {
-    num: "29", name: "Cogniloop", tag: "AI · EdTech",
+    num: "29", name: "Cogniloop", logoCover: "cogniloop.svg", tag: "AI · EdTech",
     desc: "A study app that grades free-text answers against a rubric and tracks each concept. It uses Groq Llama 3.3 70B.",
     live: "https://cogniloop-vaibhav4046s-projects.vercel.app", source: "https://github.com/vaibhav4046/cogniloop",
   },
@@ -384,15 +386,15 @@ const DETAILS = {
     points: [
       "People with ADHD often know what to do but cannot start, and a task list does not help them.",
       "I built Stay alone: it listens with AssemblyAI, gives one small first step and speaks first when the timer ends.",
-      "With your permission, it sends at most two calm messages a day, and one when a focus block ends. Your phone writes each one, so the server never sees the task.",
+      "With your permission, it sends at most two calm messages a day, and one when a focus block ends. Your phone writes each one.",
       "It waited through 20 of 20 pauses of 1.8 to 2.5 seconds, and its first reply sound came a median 966 ms after speech stopped (24 turns, simulated speaker, live model).",
       "Stay was one of 9 project winners from 112 submissions at Hack into Speech by AssemblyAI.",
     ],
     features: [
       ["Waits through pauses", "Stay keeps your turn open when you stop to think."],
       ["Speaks first", "When a focus block ends, it asks if you started and what helped. It asks one question at a time."],
-      ["Private data", "History, memory and message text stay on the device. The server holds only a notification address and a time zone."],
-      ["Safety gates first", "Crisis and medication wording is checked before any model runs."],
+      ["Your data", "History is saved on your device; speech text passes through my server, not stored."],
+      ["Safety gates first", "In the default voice mode, crisis and medication wording is checked before any model runs."],
     ],
     prev: null,
     next: { slug: "leverage", name: "Leverage" },
@@ -417,7 +419,7 @@ const DETAILS = {
       ["Year", "2026"],
       ["Recognition", "RocketRide × SCU Buildathon, Winner"],
       ["Stack", "Next.js 16 · TypeScript · MCP · RocketRide pipelines"],
-      ["Status", "Live, 97 tests passed in CI"],
+      ["Status", "Live, 99 tests passed in CI"],
     ],
     points: [
       "A frontier model costs a lot for simple code, and when it hits a rate limit, you lose the context.",
@@ -480,7 +482,7 @@ const DETAILS = {
     img: "/img/queueproof.png",
     imgWidth: 1440,
     imgHeight: 900,
-    imgAlt: "QueueProof workspace. An answer to a cross-source question has a numbered citation for each claim.",
+    imgAlt: "The QueueProof ask screen: a question box, four starting questions and a side menu.",
     cta: [
       { label: "Live site →", href: "https://queueproof.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/queueproof" },
@@ -518,7 +520,7 @@ const DETAILS = {
     img: "/img/hydrasentry.png",
     imgWidth: 3200,
     imgHeight: 1800,
-    imgAlt: "HydraSentry console. A poisoned memory makes a refund agent approve a payment. The firewall blocks it and issues a signed certificate.",
+    imgAlt: "The HydraSentry home page: Secure the memory layer before your agent acts, beside a graph of a refund request.",
     cta: [
       { label: "Source →", href: "https://github.com/vaibhav4046/hydrasentry", primary: true },
     ],
@@ -537,7 +539,7 @@ const DETAILS = {
     features: [
       ["Behaviour replay", "It compares the agent behaviour on clean and poisoned context."],
       ["MCP firewall", "It blocks the unsafe action before the agent acts."],
-      ["Signed certificate", "You can verify each certificate offline."],
+      ["Signed certificate", "The key holder can verify each certificate offline."],
     ],
     prev: { slug: "queueproof", name: "QueueProof" },
     next: { slug: "kodro", name: "Kodro" },
@@ -548,10 +550,10 @@ const DETAILS = {
     kicker: "Offline robot design and simulation · MSc COMP702",
     title: "Kodro",
     sub: "An offline studio where you design a robot, program it and watch it work in a 3D world. It needs no account or cloud.",
-    img: "/img/kodro.png",
+    img: "/img/kodro.webp",
     imgWidth: 1280,
     imgHeight: 800,
-    imgAlt: "Kodro studio. A code editor is on the left, a city with a robot is in the middle, and live telemetry is on the right.",
+    imgAlt: "Kodro test view: a Python program on the left and a robot in a 3D city on the right.",
     cta: [
       { label: "Source →", href: "https://github.com/vaibhav4046/kodro", primary: true },
     ],
@@ -559,14 +561,14 @@ const DETAILS = {
       ["Role", "Solo build, MSc dissertation"],
       ["Year", "2026"],
       ["Stack", "React · Three.js · Python-subset interpreter · Ollama (optional)"],
-      ["Verified", "CI fails below 85% branch coverage"],
+      ["Verified", "CI fails below 85% combined line and branch coverage"],
       ["Status", "Offline desktop, no cloud"],
     ],
     points: [
       "For my MSc dissertation, I built Kodro, a desktop studio where you design a robot from parts and program it.",
       "You write in a Python subset, move blocks or ask a local AI assistant, then test the robot in a 3D world that fits it.",
       "Kodro calculates mass, speed and runtime, and it improves saved skills after each run without model training.",
-      "It ships as a Windows program, and CI fails the build below 85% branch coverage.",
+      "It ships as a Windows program, and CI fails the build below 85% combined line and branch coverage.",
     ],
     features: [
       ["Robot Lab", "Kodro calculates mass, speed and runtime from the parts that you select."],
@@ -580,13 +582,13 @@ const DETAILS = {
 
   drip: {
     name: "DRIP",
-    kicker: "Multi-agent AI · Live StockX data",
+    kicker: "Multi-agent AI · StockX data",
     title: "DRIP",
-    sub: "An AI sneaker stylist that considers fit and style. It shows the live resale price of each shoe.",
-    img: "/img/drip.png",
+    sub: "An AI sneaker stylist that considers fit and style. A shoe page shows a StockX price when KicksDB finds a match.",
+    img: "/img/drip.webp",
     imgWidth: 1440,
     imgHeight: 810,
-    imgAlt: "DRIP stylist app with a For You feed, a shoe page with a live StockX price and buy link, and a stylist chat.",
+    imgAlt: "Three DRIP phone screens: a feed, a shoe page with a StockX price, and a stylist chat.",
     cta: [
       { label: "Live demo →", href: "https://drip-two-rho.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/drip-ai-sneaker-stylist" },
@@ -599,13 +601,13 @@ const DETAILS = {
     ],
     points: [
       "I built DRIP to make outfits around your sneakers, with advice that considers weather and material.",
-      "One agent drafts the look and a second agent improves it, with live StockX resale prices from KicksDB.",
+      "One agent drafts the look and a second agent improves it.",
       "A camera scanner reads the shoe colours, and the app also has a community feed, a voice stylist and a shop.",
       "DRIP is live, and you can install it on a phone.",
     ],
     features: [
       ["Stylist and Critic", "One agent drafts the look. A second agent improves it."],
-      ["Live resale prices", "KicksDB supplies StockX prices, buy links and images."],
+      ["StockX prices", "A shoe page shows a StockX price when KicksDB finds a match."],
       ["Camera colour scan", "It finds the shoe colours with k-means, then the AI gives a verdict."],
       ["Works without keys", "Provider keys add live AI and market data."],
     ],
@@ -617,11 +619,11 @@ const DETAILS = {
     name: "Qyntra",
     kicker: "Wikithon '26 Finalist · Personal knowledge app",
     title: "Qyntra",
-    sub: "A private wiki from your own files. You ask a question, and each claim in the answer links to a source.",
+    sub: "A wiki from your own files. You ask a question, and the model is asked to cite them.",
     img: "/img/qyntra.png",
     imgWidth: 1568,
     imgHeight: 974,
-    imgAlt: "Qyntra dashboard with a 3D galaxy view of your files.",
+    imgAlt: "The Qyntra home page: Your own Wikipedia, beside a globe of labelled points.",
     cta: [
       { label: "Live demo →", href: "https://qyntra-app.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/qyntra-app" },
@@ -636,15 +638,14 @@ const DETAILS = {
     ],
     points: [
       "Qyntra builds a private wiki from your files in Notion, Google Drive, Gmail, GitHub or a desktop folder.",
-      "I put every file into one search index on Supabase, and Groq Llama 3.3 70B answers with citations to the exact file.",
-      "A 3D view shows each file as a star, and two more modes search the web or do a deeper research pass.",
+      "Llama 3.3 70B on Groq reads the start of each file and is asked to cite it.",
+      "A 3D view shows each file as a star.",
       "It is live, and it was a finalist in Wikithon 2026.",
     ],
     features: [
-      ["Many sources", "Notion, Drive, Gmail, GitHub or a folder go into one index."],
-      ["Cited answers", "Each answer has numbered citations to source files."],
-      ["3D galaxy", "Each file is a star, grouped by type and linked in a graph."],
-      ["Web and deep modes", "Search the web, or run a research pass with several steps."],
+      ["Many sources", "Notion, Drive, Gmail, GitHub or a folder go into one library."],
+      ["Citations", "The model is asked to cite the files that it read."],
+      ["3D galaxy", "Each file is a star, grouped by type."],
     ],
     prev: { slug: "drip", name: "DRIP" },
     next: { slug: "blue-moon", name: "Blue Moon" },
@@ -667,13 +668,13 @@ const DETAILS = {
       ["Year", "2026"],
       ["Stack", "Rust · offline speech · MCP"],
       ["Version", "1.1.0, exe and msi with checksums"],
-      ["Verified", "805 tests passed in CI"],
+      ["Verified", "776 tests passed in CI"],
     ],
     points: [
       "Windows users type and click for many small tasks, so I built Blue Moon, a voice agent written in Rust.",
       "It takes dictation in any application, runs voice commands, and clicks and types on screen behind a safety gate.",
       "It has offline speech and an MCP server, you select the model, and the installer checks the SHA-256 value.",
-      "Release 1.1.0 ships as an exe and an msi, and CI passed 805 tests.",
+      "Release 1.1.0 ships as an exe and an msi, and CI passed 776 tests.",
       "A voice agent must not act on sound from its own PC, and it must ask before a risky action.",
     ],
     features: [
@@ -707,7 +708,6 @@ const DETAILS = {
       "A language model can give an old fact or an answer without evidence, and in regulated work a person must check it.",
       "I built Provenant on HydraDB and SelfGraph to check each citation, apply 50 risk rules and stop a risky answer for a person. It does not call a language model itself.",
       "It returned 0 citation errors on 500 held-out MultiHop-RAG questions.",
-      "It stopped 8 to 9 of 10 cases that needed a person, while plain models stopped 1 to 2.",
       "A graph helps with old facts, refusal and checked citations.",
     ],
     features: [
@@ -723,7 +723,7 @@ const DETAILS = {
     name: "ClaimScope",
     kicker: "Fraud detection · Simulation · 2026",
     title: "ClaimScope",
-    sub: "A harness that investigates UK motor insurance claims on simulated data.",
+    sub: "A rule-driven investigator for UK motor insurance claims, on simulated data.",
     img: "/img/claimscope.webp",
     imgWidth: 1600,
     imgHeight: 1000,
@@ -800,11 +800,9 @@ const DETAILS = {
     name: "ReqKeeper",
     kicker: "Agent payments with human approval · 2026",
     title: "ReqKeeper",
-    sub: "An agent proposes a payment and a person approves it, on the Sepolia test network.",
-    img: "/clips/reqkeeper.webp",
-    imgWidth: 1280,
-    imgHeight: 800,
-    imgAlt: "ReqKeeper settlement replay with the approval gate first.",
+    sub: "An agent proposes a payment on the Sepolia test network. Approval is a command-line step.",
+    img: "/og.png",
+    figure: "<figure class=\"work-figure flow\" aria-label=\"How ReqKeeper works\">\n              <ol class=\"flow-steps\">\n                <li><b>An agent proposes a payment</b><span>over MCP</span></li>\n                <li><b>A person approves it</b><span>a command-line step</span></li>\n                <li><b>The payment settles</b><span>on the Sepolia test network</span></li>\n              </ol>\n            </figure>",
     cta: [
       { label: "Live site →", href: "https://reqkeeper.vercel.app", primary: true },
       { label: "Source →", href: "https://github.com/vaibhav4046/reqkeeper" },
@@ -816,14 +814,13 @@ const DETAILS = {
     ],
     points: [
       "An agent that pays on its own can send money that no person checked.",
-      "I built an MCP server and a console where an agent proposes a payment and a person approves it.",
-      "38 settlements are recorded on the Sepolia test network, each with a public transaction.",
+      "I built an MCP server and a console where an agent proposes a payment.",
+      "38 testnet settlements, made before the approval gate; approval is now a command-line step.",
     ],
     features: [
-      ["Human approval", "The agent proposes the payment plan and a person approves it."],
+      ["Human approval", "A person approves the payment plan with a command."],
       ["Calldata check", "The transaction bytes are decoded and verified as a separate step."],
       ["Receipt check", "Settlement is decided by an independently read receipt and the fee-proxy event for the same transaction and amount."],
-      ["KeeperHub MCP", "3 more settlements ran through KeeperHub's own MCP server."],
     ],
     prev: { slug: "apex", name: "Apex" },
     next: { slug: "polira", name: "Polira" },
@@ -833,7 +830,7 @@ const DETAILS = {
     name: "Polira",
     kicker: "Accessibility checks for AI coding agents · 2026",
     title: "Polira",
-    sub: "An MCP server that checks a page an agent built against WCAG 2.2 AA and returns the fixes.",
+    sub: "An MCP server that runs automated checks for part of WCAG 2.2 AA on a page an agent built.",
     img: "/img/polira.webp",
     imgWidth: 1280,
     imgHeight: 800,
@@ -849,8 +846,8 @@ const DETAILS = {
     ],
     points: [
       "Small coding models build pages that people with disabilities cannot use.",
-      "Polira gives a coding agent a design direction, checks its page against WCAG 2.2 AA and returns exact fixes.",
-      "On 24 new requests, at most 2 pages built with Polira had a serious or critical accessibility failure.",
+      "Polira gives a coding agent a design direction, runs automated checks for part of WCAG 2.2 AA and returns exact fixes.",
+      "On 24 new requests, 0 to 2 of the pages built with Polira had a serious axe-core failure; a plain axe loop did as well.",
     ],
     features: [
       ["Design brief", "One art direction for each request, before the agent builds."],
@@ -935,13 +932,14 @@ function renderArchiveCard(p, index) {
 
   // A project with no screenshot yet shows its main result on a plain panel.
   var cover = p.textCover ? `<span class="signal-kicker">${p.textCover[0]}</span><span class="signal-word">${p.textCover[1]}</span>`
+    : p.logoCover ? '<img class="cat-logo" src="/img/logos/projects/' + p.logoCover + '" alt="" width="128" height="128" loading="lazy" decoding="async" />'
     : hasClip(coverSlug(p)) ? clipLayers(coverSlug(p), 1280, 800, "", false)
     : '<img src="/img/cards/' + coverSlug(p) + coverExt(p) + '" alt="" width="900" height="563" loading="lazy" decoding="async" />';
 
   // The cover sits beside the name and the description it illustrates, so it is
   // decorative in context and announcing it again would only add noise.
-  return `        <article class="cat-card reveal${index === 0 ? " cat-lead" : ""}" data-groups="${groupsOf(p)}" data-search="${searchText(p)}">
-          <div class="cat-media${p.textCover ? " cat-media-signal" : ""}"${hasClip(coverSlug(p)) ? ' data-clip="/clips/' + coverSlug(p) + '.mp4"' : ""}>
+  return `        <article class="cat-card reveal${index === 0 ? " cat-lead" : ""}" data-project="${coverSlug(p)}" data-groups="${groupsOf(p)}" data-search="${searchText(p)}">
+          <div class="cat-media${p.textCover ? " cat-media-signal" : ""}"${hasClip(coverSlug(p)) ? ' data-clip="/clips/' + coverSlug(p) + '.mp4"' : ""}${p.diagram ? ' data-kind="diagram"' : ""}>
             ${cover}
             <a class="cat-media-link" href="${nameHref}"${external} tabindex="-1" aria-hidden="true"></a>
           </div>
@@ -988,7 +986,7 @@ function buildArchive() {
     <section class="section wrap" aria-labelledby="archive-heading">
       <div class="section-head">
         <h1 class="section-title" id="archive-heading">All <span class="em">projects</span></h1>
-        <p class="section-lede">${ARCHIVE.length} projects with public code. The five main ones come first. ${Object.keys(DETAILS).length} projects have a case study. The others link to a demo, release or repository.</p>
+        <p class="section-lede">${ARCHIVE.length} projects with public code. The five main ones come first. ${ARCHIVE.filter(function (p) { return p.slug; }).length} projects have a case study. The others link to a demo, release or repository.</p>
       </div>
 
 ${renderFilterBar()}
@@ -1092,7 +1090,7 @@ function buildDetail(slug, d) {
   });
 
   page += `
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1" data-project="${slug}">
     <nav class="breadcrumb wrap" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="sep">/</span>
@@ -1108,13 +1106,13 @@ function buildDetail(slug, d) {
       <div class="detail-cta">
 ${renderCta(d.cta)}
       </div>
-      <figure class="detail-figure"${hasClip(clip) ? ' data-clip="/clips/' + clip + '.mp4" data-autoplay' : ""}>
+${d.figure ? "      " + d.figure + "\n" : `      <figure class="detail-figure"${hasClip(clip) ? ' data-clip="/clips/' + clip + '.mp4" data-autoplay' : ""}>
         <picture>
           <source srcset="${webp}" type="image/webp" />
           <img src="${d.img}" alt="${d.imgAlt}" width="${d.imgWidth}" height="${d.imgHeight}" loading="eager" decoding="async" />
         </picture>${hasClip(clip) ? '\n        <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="' + d.imgWidth + '" height="' + d.imgHeight + '"></video>' : ""}
       </figure>${d.caption ? '\n      <p class="detail-caption">' + d.caption + "</p>" : ""}
-    </header>
+`}    </header>
 
     <section class="section wrap">
       <div class="detail-grid">

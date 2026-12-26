@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Qyntra · Vaibhav Lalwani</title>
-  <meta name="description" content="A private wiki from your own files. You ask a question, and each claim in the answer links to a source." />
+  <meta name="description" content="A wiki from your own files. You ask a question, and the model is asked to cite them." />
   <meta name="author" content="Vaibhav Lalwani" />
   <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work/qyntra" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Qyntra · case study" />
-  <meta property="og:description" content="A private wiki from your own files. You ask a question, and each claim in the answer links to a source." />
+  <meta property="og:description" content="A wiki from your own files. You ask a question, and the model is asked to cite them." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work/qyntra" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/img/qyntra.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -95,7 +95,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=9be0cab1" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -104,11 +104,11 @@
       <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=9be0cab1" target="_blank" rel="noopener">Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1" data-project="qyntra">
     <nav class="breadcrumb wrap" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="sep">/</span>
@@ -120,7 +120,7 @@
     <header class="detail-hero wrap">
       <p class="detail-kicker">Wikithon '26 Finalist · Personal knowledge app</p>
       <h1 class="detail-title">Qyntra</h1>
-      <p class="detail-sub">A private wiki from your own files. You ask a question, and each claim in the answer links to a source.</p>
+      <p class="detail-sub">A wiki from your own files. You ask a question, and the model is asked to cite them.</p>
       <div class="detail-cta">
         <a class="btn btn-primary" href="https://qyntra-app.vercel.app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Live demo →</span></a>
         <a class="btn" href="https://github.com/vaibhav4046/qyntra-app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>Source →</span></a>
@@ -129,7 +129,7 @@
       <figure class="detail-figure" data-clip="/clips/qyntra.mp4" data-autoplay>
         <picture>
           <source srcset="/img/qyntra.webp" type="image/webp" />
-          <img src="/img/qyntra.png" alt="Qyntra dashboard with a 3D galaxy view of your files." width="1568" height="974" loading="eager" decoding="async" />
+          <img src="/img/qyntra.png" alt="The Qyntra home page: Your own Wikipedia, beside a globe of labelled points." width="1568" height="974" loading="eager" decoding="async" />
         </picture>
         <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1568" height="974"></video>
       </figure>
@@ -147,16 +147,15 @@
         <div class="prose">
         <ul class="bullet-list">
           <li>Qyntra builds a private wiki from your files in Notion, Google Drive, Gmail, GitHub or a desktop folder.</li>
-          <li>I put every file into one search index on Supabase, and Groq Llama 3.3 70B answers with citations to the exact file.</li>
-          <li>A 3D view shows each file as a star, and two more modes search the web or do a deeper research pass.</li>
+          <li>Llama 3.3 70B on Groq reads the start of each file and is asked to cite it.</li>
+          <li>A 3D view shows each file as a star.</li>
           <li>It is live, and it was a finalist in Wikithon 2026.</li>
         </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
-          <li><b>Many sources</b><span>Notion, Drive, Gmail, GitHub or a folder go into one index.</span></li>
-          <li><b>Cited answers</b><span>Each answer has numbered citations to source files.</span></li>
-          <li><b>3D galaxy</b><span>Each file is a star, grouped by type and linked in a graph.</span></li>
-          <li><b>Web and deep modes</b><span>Search the web, or run a research pass with several steps.</span></li>
+          <li><b>Many sources</b><span>Notion, Drive, Gmail, GitHub or a folder go into one library.</span></li>
+          <li><b>Citations</b><span>The model is asked to cite the files that it read.</span></li>
+          <li><b>3D galaxy</b><span>Each file is a star, grouped by type.</span></li>
         </ul>
         </div>
       </div>

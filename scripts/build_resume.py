@@ -130,7 +130,7 @@ story = [
     ),
     Paragraph(
         "Student visa valid to 31 May 2027. Needs Skilled Worker sponsorship. The employer pays no Immigration Skills "
-        "Charge. Available full time from February 2027.",
+        "Charge when I switch inside the UK. Available full time from February 2027.",
         availability_style,
     ),
     section("Summary"),
@@ -146,14 +146,14 @@ projects = [
     ("Apex", "local AI workstation and coding agent (Python, llama.cpp)", [("Code", GH + "mipmoe")],
      "Runs a 30B model, compressed to 2 bits, on a 6 GB laptop GPU. New text at 43 tok/s on a warm laptop and 45 to 49 on a cool one "
      "(RTX 3050, 16 GB RAM, 32K window, medians of 3)."),
-    ("ClaimScope", "claim investigation agent (Python, TypeScript)", [("Live", "https://claimscope-eta.vercel.app"), ("Code", GH + "claimscope")],
-     "240,000 simulated UK motor claims over real STATS19 collision data; the report cites its evidence. LightGBM PR-AUC "
+    ("ClaimScope", "claim investigation (Python, TypeScript)", [("Live", "https://claimscope-eta.vercel.app"), ("Code", GH + "claimscope")],
+     "240,000 simulated UK motor claims over real STATS19 collision data; a rule-driven investigator cites its evidence. LightGBM PR-AUC "
      "0.902 against 0.709 for 13 rules on a simulated 2024 test set."),
-    ("ReqKeeper", "agent payments with human approval (TypeScript, MCP)", [("Live", "https://reqkeeper.vercel.app"), ("Code", GH + "reqkeeper")],
-     "An agent proposes a payment and a person approves it, on the Sepolia test network."),
+    ("ReqKeeper", "agent payments (TypeScript, MCP)", [("Live", "https://reqkeeper.vercel.app"), ("Code", GH + "reqkeeper")],
+     "An agent proposes a payment and a person approves it with a command. 38 testnet settlements, made before the approval gate."),
     ("Polira", "accessibility MCP server (Python, FastAPI)", [("Live", "https://slopgate-ten.vercel.app"), ("Code", GH + "slopgate")],
-     "On 24 new requests, pages with serious failures fell from 9, when a small model was asked to meet WCAG, to 2 or "
-     "fewer with Polira."),
+     "Automated checks for part of WCAG 2.2 AA. On 24 new requests, 0 to 2 pages built with Polira had a serious axe-core "
+     "failure; a plain axe loop did as well."),
     ("Stay", "voice app for adults with ADHD (Next.js, TypeScript)", [("Live", "https://stay-two-swart.vercel.app/app/today"), ("Code", GH + "stay")],
      "One of 9 winners from 112 submissions, AssemblyAI Hack into Speech. First reply sound a median 966 ms after speech "
      "stops (24 turns, simulated speaker)."),
@@ -184,7 +184,7 @@ story.extend(role_row(
 ))
 story.extend(role_row(
     "Software Engineer | RecruitPilot AI", "Jan - Apr 2026", "Part-time, remote (London)",
-    ["Built React and TypeScript features on a REST API, with code review and weekly sprints. The founder wrote a recommendation."],
+    ["Built React and TypeScript features on a REST API, with code review and weekly sprints."],
 ))
 story.extend(role_row(
     "AI Engineer | Freelance", "May 2024 - Jan 2026", "Remote",

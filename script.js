@@ -236,11 +236,12 @@
       if (!video.getAttribute("src")) video.setAttribute("src", host.getAttribute("data-clip"));
       return video;
     }
+    function word(host, playing) { return (playing ? "Stop " : "Play ") + (host.getAttribute("data-kind") || "demo"); }
     function label(host, playing) {
       var button = host.querySelector(".demo-btn");
       if (!button) return;
       button.setAttribute("aria-pressed", playing ? "true" : "false");
-      button.firstChild.textContent = playing ? "Stop demo" : "Play demo";
+      button.firstChild.textContent = word(host, playing);
     }
     function stop(host) {
       var video = host.querySelector("video");
@@ -280,7 +281,7 @@
       button.className = "demo-btn";
       button.setAttribute("aria-pressed", "false");
       var text = document.createElement("span");
-      text.textContent = "Play demo";
+      text.textContent = word(host, false);
       button.appendChild(text);
       var name = host.getAttribute("data-name") || (host.closest("article") && host.closest("article").querySelector("h2, h3").textContent.replace(/[^\w .-]/g, "").trim());
       if (name) { var hidden = document.createElement("b"); hidden.className = "sr-only"; hidden.textContent = " of " + name; button.appendChild(hidden); }
