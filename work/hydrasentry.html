@@ -85,7 +85,7 @@
   </svg>
 
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
+    <a class="brand" href="/">
       <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
       <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
@@ -95,7 +95,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=23774f88" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -104,7 +104,7 @@
       <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=23774f88" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
@@ -135,36 +135,36 @@
     <section class="section wrap">
       <div class="detail-grid">
         <aside class="detail-aside">
-        <dl class="meta-block"><dt>Role</dt><dd>Solo build</dd></dl>
-        <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
         <dl class="meta-block"><dt>Recognition</dt><dd>HydraDB Build Blitz, Winner</dd></dl>
-        <dl class="meta-block"><dt>Stack</dt><dd>HydraDB · MCP firewall · FastAPI · Next.js 16 · Supabase</dd></dl>
+        <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
+        <dl class="meta-block"><dt>Stack</dt><dd><ul class="tags"><li><img class="tool-ico" src="/img/logos/tools/python.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />Python</li><li><img class="tool-ico" src="/img/logos/tools/fastapi.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />FastAPI</li><li>HydraDB</li><li><img class="tool-ico mono" src="/img/logos/tools/mcp.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />MCP</li><li><img class="tool-ico mono" src="/img/logos/tools/nextjs.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />Next.js</li><li><img class="tool-ico" src="/img/logos/tools/supabase.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />Supabase</li></ul></dd></dl>
         </aside>
         <div class="prose">
         <ul class="bullet-list">
-          <li>One poisoned entry in a vector store can change every future run of an agent.</li>
-          <li>I built HydraSentry to run an agent with clean and poisoned context, score the difference and block the unsafe action with an MCP firewall.</li>
-          <li>It runs on Supabase Postgres for many tenants and saves each incident in a signed certificate.</li>
-          <li>It won the HydraDB Build Blitz.</li>
+          <li><b>Problem.</b> One poisoned memory entry can change later runs of an agent.</li>
+          <li><b>Built.</b> It runs an agent with clean and poisoned context, compares them and blocks the unsafe action.</li>
         </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
-          <li><b>Behaviour replay</b><span>It compares the agent behaviour on clean and poisoned context.</span></li>
-          <li><b>MCP firewall</b><span>It blocks the unsafe action before the agent acts.</span></li>
-          <li><b>Signed certificate</b><span>The key holder can verify each certificate offline.</span></li>
+          <li><b>Behaviour replay</b><span>It compares the two runs.</span></li>
+          <li><b>Firewall gateway</b><span>It blocks the unsafe action before the agent acts.</span></li>
+        </ul>
+        <h2>Limits</h2>
+        <ul class="bullet-list">
+          <li>The hosted demo uses fixed test data, not a live HydraDB.</li>
         </ul>
         </div>
       </div>
     </section>
 
   <nav class="pager wrap" aria-label="More work">
-    <a href="/work/queueproof">
+    <a href="/work/kodro">
       <span class="p-dir">Previous</span>
-      <span class="p-name">QueueProof</span>
-    </a>
-    <a class="next" href="/work/kodro">
-      <span class="p-dir">Next</span>
       <span class="p-name">Kodro</span>
+    </a>
+    <a class="next" href="/work/qyntra">
+      <span class="p-dir">Next</span>
+      <span class="p-name">Qyntra</span>
     </a>
   </nav>
   </main>

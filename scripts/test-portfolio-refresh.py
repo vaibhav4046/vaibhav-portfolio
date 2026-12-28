@@ -8,27 +8,34 @@ PAGES = [ROOT / "index.html", ROOT / "work.html", *sorted((ROOT / "work").glob("
 FORBIDDEN = [
     r"github\.com/vaibhav4046/(cherry|scholar\.ai|plainpost|firebreak|veritas|releaserail|scoping_review|atkin)",
     r"hydrasentry\.vercel\.app", r"frontend-nu-ochre", r"recall at \d", r"citation precision",
-    r"vibe code", r"graduate visa", r"at most once|payment per debt|paid once|0 duplicates|double.?spend", r"<b>Limit\.</b>|one limit applies", r"/api/github", r"public repositories</span>",
+    r"vibe code", r"graduate visa", r"at most once|payment per debt|paid once|0 duplicates|double.?spend", r"/api/github", r"public repositories</span>",
     # withdrawn after the fact check of 26 December 2026
     r"805 tests|97 tests", r"8 to 9 of 10", r"WebMCP|QLoRA|semantic caching|text-to-SQL", r"Chris Hines|senior engineers", r"100% client.side",
     r"server never sees", r"\"worksFor\"", r"reqkeeper\.(mp4|webp)|recallos\.(mp4|webp)|recallops-cortex\.(mp4|webp)|cogniloop\.(mp4|webp)", r"6 reproducible defects",
 ]
-FEATURED = ["Apex", "ClaimScope", "ReqKeeper", "Polira", "Stay"]
+# Withdrawn or removed on 28 December 2026. Web pages only: the resume source has its own owner.
+SITE_ONLY = [
+    r"5 hackathon wins|48 merged pull requests|thousands of users|1,774",
+    r"continuity-six\.vercel\.app|qyntra-app\.vercel\.app",
+    r"QueueProof[^.<]{0,60}Winner|Winner[^.<]{0,20}QueueProof",
+]
+FEATURED = ["mcp-gatekeeper", "ClaimScope", "Stay", "Apex", "ReqKeeper"]
 
 errors = []
 for page in PAGES:
     text = page.read_text(encoding="utf-8")
-    errors += [f"{page.name}: matches {rule}" for rule in FORBIDDEN if re.search(rule, text, re.I)]
+    rules = FORBIDDEN + (SITE_ONLY if page.suffix == ".html" else [])
+    errors += [f"{page.name}: matches {rule}" for rule in rules if re.search(rule, text, re.I)]
 
 index = (ROOT / "index.html").read_text(encoding="utf-8")
 work = index[index.index('id="work"'):index.index('id="open-source"')]
 names = re.findall(r'<h3><img class="proj-logo"[^>]*/>([^<]+)</h3>', work)
 if names != FEATURED:
     errors.append(f"index.html: featured order is {names}")
-for label in ("Problem.", "Built.", "Measured."):
+for label in ("Problem.", "Built.", "Measured.", "Limit."):
     if work.count(f"<b>{label}</b>") != len(FEATURED):
         errors.append(f"index.html: each featured project needs '{label}'")
-if "48 merged pull requests in 13 repositories" not in index:
+if "50 merged pull requests in 13 repositories" not in index:
     errors.append("index.html: open source count missing")
 
 # Every project's gradient stops must stay readable on the darkest light surface and the lightest dark one.
