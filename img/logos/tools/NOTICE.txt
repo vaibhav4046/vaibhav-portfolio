@@ -1,0 +1,3 @@
+Tool logos shown beside tool names. Each logo is the trade mark of its owner.
+devicon 2.18.0 (MIT): python, typescript, postgresql, azure, docker, nextjs, react, rust, sqlite, java, spring, fastapi, supabase, threejs, nodejs
+@lobehub/icons-static-svg 1.107.0 (MIT): mcp, groq, ollama, assemblyai, nvidia

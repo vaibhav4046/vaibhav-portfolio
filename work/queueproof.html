@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QueueProof · Vaibhav Lalwani</title>
-  <meta name="description" content="Ask one question across all your sources. Each claim in the answer links to its source record." />
+  <meta name="description" content="It answers "what do I do first today, and why?" with the source record beside each task." />
   <meta name="author" content="Vaibhav Lalwani" />
   <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work/queueproof" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="QueueProof · case study" />
-  <meta property="og:description" content="Ask one question across all your sources. Each claim in the answer links to its source record." />
+  <meta property="og:description" content="It answers "what do I do first today, and why?" with the source record beside each task." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work/queueproof" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/img/queueproof.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -85,7 +85,7 @@
   </svg>
 
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
+    <a class="brand" href="/">
       <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
       <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
@@ -95,7 +95,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=23774f88" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -104,7 +104,7 @@
       <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=23774f88" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
@@ -118,11 +118,11 @@
     </nav>
 
     <header class="detail-hero wrap">
-      <p class="detail-kicker">HydraDB × Connectors Hackathon · Winner</p>
+      <p class="detail-kicker">Retrieval and work queue · 2026</p>
       <h1 class="detail-title">QueueProof</h1>
-      <p class="detail-sub">Ask one question across all your sources. Each claim in the answer links to its source record.</p>
+      <p class="detail-sub">It answers "what do I do first today, and why?" with the source record beside each task.</p>
       <div class="detail-cta">
-        <a class="btn btn-primary" href="https://queueproof.vercel.app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Live site →</span></a>
+        <a class="btn btn-primary" href="https://queueproof.vercel.app" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Live site (sign-in needed) →</span></a>
         <a class="btn" href="https://github.com/vaibhav4046/queueproof" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>Source →</span></a>
         <a class="btn" href="https://queueproof.vercel.app/method" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Method →</span></a>
       </div>
@@ -138,39 +138,41 @@
     <section class="section wrap">
       <div class="detail-grid">
         <aside class="detail-aside">
-        <dl class="meta-block"><dt>Role</dt><dd>Solo build</dd></dl>
         <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
-        <dl class="meta-block"><dt>Recognition</dt><dd>HydraDB × Connectors Hackathon, Winner</dd></dl>
-        <dl class="meta-block"><dt>Stack</dt><dd>Next.js 16 · React 19 · HydraDB · MCP</dd></dl>
-        <dl class="meta-block"><dt>Status</dt><dd>Live, sign-in needed</dd></dl>
+        <dl class="meta-block"><dt>Stack</dt><dd><ul class="tags"><li><img class="tool-ico mono" src="/img/logos/tools/nextjs.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />Next.js</li><li><img class="tool-ico" src="/img/logos/tools/typescript.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />TypeScript</li><li>HydraDB</li><li><img class="tool-ico mono" src="/img/logos/tools/mcp.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />MCP</li><li><img class="tool-ico" src="/img/logos/tools/sqlite.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />SQLite</li></ul></dd></dl>
+        <dl class="meta-block"><dt>Data</dt><dd>Simulated records in all tests</dd></dl>
         </aside>
         <div class="prose">
         <ul class="bullet-list">
-          <li>An answer from many tools often loses its evidence and hides disagreements.</li>
-          <li>I built QueueProof to search GitHub, Linear, Slack, Gmail and documents through HydraDB, and to open the source record for each claim.</li>
-          <li>It shows failed connectors and conflicts, offers a priority queue through MCP and writes data only after you approve.</li>
-          <li>It won the HydraDB × Connectors Hackathon. The live demo needs a sign-in.</li>
-          <li>A saved credential does not show that a connector works, so QueueProof checks real records. A write counts only after it stores the provider response ID.</li>
+          <li><b>Problem.</b> Work is spread across chat, issue tracker, code host and mail, and those sources disagree.</li>
+          <li><b>Built.</b> A queue ranked by fixed rules, with cited answers. It writes to another system only after a person approves.</li>
+          <li><b>Measured.</b> 30 builds with the records in any order gave one queue.</li>
+          <li><b>Measured.</b> On 30 new questions, 20 answers had all the facts.</li>
         </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
-          <li><b>Citation for each claim</b><span>Each sentence in the answer links to its source record.</span></li>
-          <li><b>Connector checks</b><span>QueueProof verifies each source against real records.</span></li>
-          <li><b>Fixed queue order</b><span>The same data gives the same priority queue. MCP clients can read it.</span></li>
-          <li><b>Approval before writes</b><span>QueueProof writes nothing until you approve.</span></li>
+          <li><b>Source for each task</b><span>Each line opens the record it came from.</span></li>
+          <li><b>Visible gaps</b><span>It says when a source did not answer.</span></li>
+          <li><b>Approval before writes</b><span>Nothing is sent until you approve it.</span></li>
+        </ul>
+        <h2>Limits</h2>
+        <ul class="bullet-list">
+          <li>It often answers a question that it should refuse.</li>
+          <li>No real HydraDB or Linear account was used in the tests.</li>
+          <li>No outside user has tried it.</li>
         </ul>
         </div>
       </div>
     </section>
 
   <nav class="pager wrap" aria-label="More work">
-    <a href="/work/lacuna">
+    <a href="/work/provenant">
       <span class="p-dir">Previous</span>
-      <span class="p-name">Lacuna</span>
+      <span class="p-name">Provenant</span>
     </a>
-    <a class="next" href="/work/hydrasentry">
+    <a class="next" href="/work/polira">
       <span class="p-dir">Next</span>
-      <span class="p-name">HydraSentry</span>
+      <span class="p-name">Polira</span>
     </a>
   </nav>
   </main>

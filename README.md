@@ -18,7 +18,7 @@ A fast, proof-first portfolio for LLM applications, retrieval systems and AI age
 ## What makes it different
 
 - **Ink on paper:** the same language as the GitHub profile, with a hero that shows five jobs in an AI system, each one a project with a recorded demo.
-- **Proof over project grids:** five projects lead with the problem, what was built, one measured result, a recorded demo, code and live links.
+- **Proof over project grids:** five projects, strongest first, each with the problem, what was built, a measured result, a limit and links to the code.
 - **Readable by default:** black ink and paper white; restrained motion; visible focus; semantic headings.
 - **Progressive enhancement:** the content and every project link work without JavaScript or animation.
 - **Mobile-aware:** accessible navigation, compact layouts and a project list that turns vertical on a phone.
@@ -58,7 +58,7 @@ Open `http://localhost:4173`.
 
 ```bash
 python scripts/build-covers.py   # only when a project or screenshot changes
-npm run generate
+npm run generate                 # builds the pages and adds the tool logos
 npm test
 uv run scripts/test-portfolio-refresh.py   # proof-first rules: order, private repositories, withdrawn claims
 uv run scripts/build_resume.py            # rebuild the résumé, then run npm run generate

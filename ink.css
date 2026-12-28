@@ -334,3 +334,16 @@ main p a:not([class]):hover, .nav a:hover { color: var(--blue); }
 .cat-media .cat-logo { position: absolute; inset: 0; width: 7rem; height: 7rem; margin: auto; object-fit: contain; }
 .cat-media img.cat-logo { width: 7rem; height: 7rem; filter: none; }
 .cat-card:hover .cat-media img.cat-logo { transform: none; }
+
+/* Tool logos beside their names. Black logos turn white on the dark ground. */
+.tags li:has(.tool-ico) { display: inline-flex; align-items: center; gap: .35rem; }
+.tool-ico { width: 14px; height: 14px; flex: none; object-fit: contain; }
+:root[data-mode="dark"] .tool-ico.mono { filter: invert(1); }
+.meta-block .tags { margin-top: .2rem; }
+[data-project="mcp-gatekeeper"] { --g1: #31648c; --g2: #1e3d57; }
+:root[data-mode="dark"] [data-project="mcp-gatekeeper"] { --g1: #7fb2db; --g2: #b5d3ea; }
+
+/* Hold the archive search bar's space until the script shows it, so the cards do not jump. */
+.js .cat-tools[hidden] { display: grid !important; visibility: hidden; }
+/* The menu icon stays inside its button on a 320 px screen. */
+@media (max-width: 360px) { .topbar { gap: .5rem; } .topbar .menu-toggle { flex: none; gap: .4rem; padding-inline: .7rem; } .topbar .mode-toggle { min-width: 0; } .brand-text { font-size: .85rem; } }

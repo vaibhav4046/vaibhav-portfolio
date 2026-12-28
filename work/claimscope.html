@@ -5,14 +5,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ClaimScope · Vaibhav Lalwani</title>
-  <meta name="description" content="A rule-driven investigator for UK motor insurance claims, on simulated data." />
+  <meta name="description" content="An investigation tool for UK motor insurance claims, on simulated claims." />
   <meta name="author" content="Vaibhav Lalwani" />
   <meta name="theme-color" content="#f3f3f0" />
   <link rel="canonical" href="https://vaibhavlalwani.vercel.app/work/claimscope" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ClaimScope · case study" />
-  <meta property="og:description" content="A rule-driven investigator for UK motor insurance claims, on simulated data." />
+  <meta property="og:description" content="An investigation tool for UK motor insurance claims, on simulated claims." />
   <meta property="og:url" content="https://vaibhavlalwani.vercel.app/work/claimscope" />
   <meta property="og:image" content="https://vaibhavlalwani.vercel.app/img/claimscope.webp" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -85,7 +85,7 @@
   </svg>
 
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
+    <a class="brand" href="/">
       <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
       <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
@@ -95,7 +95,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=23774f88" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -104,7 +104,7 @@
       <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=23774f88" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
@@ -118,9 +118,9 @@
     </nav>
 
     <header class="detail-hero wrap">
-      <p class="detail-kicker">Fraud detection · Simulation · 2026</p>
+      <p class="detail-kicker">Fraud detection · Simulated data · 2026</p>
       <h1 class="detail-title">ClaimScope</h1>
-      <p class="detail-sub">A rule-driven investigator for UK motor insurance claims, on simulated data.</p>
+      <p class="detail-sub">An investigation tool for UK motor insurance claims, on simulated claims.</p>
       <div class="detail-cta">
         <a class="btn btn-primary" href="https://claimscope-eta.vercel.app/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-globe" /></svg> <span>Live site →</span></a>
         <a class="btn" href="https://github.com/vaibhav4046/claimscope" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg> <span>Source →</span></a>
@@ -128,7 +128,7 @@
       <figure class="detail-figure" data-clip="/clips/claimscope.mp4" data-autoplay>
         <picture>
           <source srcset="/img/claimscope.webp" type="image/webp" />
-          <img src="/img/claimscope.webp" alt="The overview screen of the ClaimScope live site." width="1600" height="1000" loading="eager" decoding="async" />
+          <img src="/img/claimscope.webp" alt="A ClaimScope report on a simulated claim: a referral recommendation and findings that cite evidence." width="1600" height="1000" loading="eager" decoding="async" />
         </picture>
         <video class="clip-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture disableremoteplayback width="1600" height="1000"></video>
       </figure>
@@ -138,34 +138,40 @@
       <div class="detail-grid">
         <aside class="detail-aside">
         <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
-        <dl class="meta-block"><dt>Stack</dt><dd>Python · LightGBM · STATS19</dd></dl>
-        <dl class="meta-block"><dt>Data</dt><dd>240,000 simulated claims, no real claimant data</dd></dl>
+        <dl class="meta-block"><dt>Stack</dt><dd><ul class="tags"><li><img class="tool-ico" src="/img/logos/tools/python.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />Python</li><li>LightGBM</li><li><img class="tool-ico" src="/img/logos/tools/typescript.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />TypeScript</li><li><img class="tool-ico mono" src="/img/logos/tools/nextjs.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />Next.js</li></ul></dd></dl>
+        <dl class="meta-block"><dt>Data</dt><dd>240,000 simulated claims. Real public collision data (STATS19).</dd></dl>
         </aside>
         <div class="prose">
         <ul class="bullet-list">
-          <li>Insurers must find fraud in motor claims, but real claim data is private.</li>
-          <li>I built a simulator with 240,000 UK motor claims, seven fraud types and real STATS19 collision data.</li>
-          <li>On its simulated 2024 test set, a LightGBM model reached a PR-AUC of 0.902, against 0.709 for 13 rules.</li>
+          <li><b>Problem.</b> A claim handler has more claims than time, and a wrong fraud accusation harms a person.</li>
+          <li><b>Built.</b> A claim simulator, a fraud model, 13 rules and an investigator whose report cites its evidence. A person decides.</li>
+          <li><b>Measured.</b> On the simulated 2024 test set, LightGBM reached a PR-AUC of 0.902. The 13 rules reached 0.709.</li>
+          <li><b>Measured.</b> A PyTorch network reached 0.861 on the same test set, so LightGBM stayed.</li>
         </ul>
         <h2>Highlights</h2>
         <ul class="feature-list">
-          <li><b>Simulator</b><span>It makes claims with seven fraud types.</span></li>
-          <li><b>Model</b><span>LightGBM ranks the claims.</span></li>
-          <li><b>Rules</b><span>13 rules give a baseline.</span></li>
-          <li><b>Verifier</b><span>It rejects findings that the evidence does not support.</span></li>
+          <li><b>No answer labels</b><span>The demo builds its fraud rings without the simulated truth.</span></li>
+          <li><b>Verifier</b><span>It rejects a finding that the evidence does not support.</span></li>
+          <li><b>Second language</b><span>A C# service gives the same scores. It is not deployed.</span></li>
+        </ul>
+        <h2>Limits</h2>
+        <ul class="bullet-list">
+          <li>All claims are simulated. The model finds patterns that the simulator planted, so real scores would be much lower.</li>
+          <li>It finds new fraud types badly: some are found less than 10% of the time.</li>
+          <li>No outside user has tried it.</li>
         </ul>
         </div>
       </div>
     </section>
 
   <nav class="pager wrap" aria-label="More work">
-    <a href="/work/provenant">
+    <a href="/work/mcp-gatekeeper">
       <span class="p-dir">Previous</span>
-      <span class="p-name">Provenant</span>
+      <span class="p-name">mcp-gatekeeper</span>
     </a>
-    <a class="next" href="/work/apex">
+    <a class="next" href="/work/stay">
       <span class="p-dir">Next</span>
-      <span class="p-name">Apex</span>
+      <span class="p-name">Stay</span>
     </a>
   </nav>
   </main>

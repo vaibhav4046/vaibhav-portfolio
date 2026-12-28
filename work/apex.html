@@ -85,7 +85,7 @@
   </svg>
 
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Vaibhav Lalwani · home">
+    <a class="brand" href="/">
       <img class="brand-mark" src="/img/avatar.png" width="40" height="40" alt="" />
       <span class="brand-text">Vaibhav&nbsp;Lalwani<small>AI engineer for LLM applications, agents and retrieval</small></span>
     </a>
@@ -95,7 +95,7 @@
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
+    <a class="topbar-cta" href="/Vaibhav_Lalwani_Resume.pdf?v=23774f88" target="_blank" rel="noopener">Résumé</a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
       <span>Menu</span><i aria-hidden="true"></i>
     </button>
@@ -104,7 +104,7 @@
       <a href="/#open-source">Open source</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
-      <a href="/Vaibhav_Lalwani_Resume.pdf?v=857b412f" target="_blank" rel="noopener">Résumé</a>
+      <a href="/Vaibhav_Lalwani_Resume.pdf?v=23774f88" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
@@ -139,14 +139,15 @@
       <div class="detail-grid">
         <aside class="detail-aside">
         <dl class="meta-block"><dt>Year</dt><dd>2026</dd></dl>
-        <dl class="meta-block"><dt>Stack</dt><dd>Python · llama.cpp with one patch · CUDA</dd></dl>
+        <dl class="meta-block"><dt>Stack</dt><dd><ul class="tags"><li><img class="tool-ico" src="/img/logos/tools/python.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />Python</li><li>llama.cpp</li><li><img class="tool-ico" src="/img/logos/tools/nvidia.svg" alt="" width="14" height="14" loading="lazy" decoding="async" />CUDA</li></ul></dd></dl>
         <dl class="meta-block"><dt>Laptop</dt><dd>RTX 3050 6 GB · i5-12450HX · 16 GB RAM · Windows 11</dd></dl>
         </aside>
         <div class="prose">
         <ul class="bullet-list">
-          <li>A coding agent usually needs a cloud model, a subscription and your files on another computer.</li>
-          <li>Apex runs Cascade-3 30B at 2 bits, with no experts removed, on one laptop.</li>
-          <li>The agent works in one folder and asks you before it changes a file.</li>
+          <li><b>Problem.</b> A coding agent usually needs a cloud model, a subscription and your files on another computer.</li>
+          <li><b>Built.</b> A local app and agent that runs a 30B model at 2 bits, with one patch to llama.cpp. It asks before it changes a file.</li>
+          <li><b>Measured.</b> It writes new text at 43 tokens a second on a warm laptop (median of 3).</li>
+          <li><b>Measured.</b> It found 9 of 9 hidden facts in a 120K-token window (3 runs).</li>
         </ul>
         <h2>What failed</h2>
         <ul class="feature-list">
@@ -158,20 +159,23 @@
           <li><b>Prompt batch of 1024</b><span>Reading a prompt of about 3,000 tokens went from 339 to 900 tokens a second.</span></li>
           <li><b>Experts locked in RAM</b><span>While other programs filled the memory, new text ran at 50 tokens a second locked, against 27 unlocked.</span></li>
         </ul>
-        <h2>How it was measured</h2>
+        <h2>Result files</h2>
         <ul class="feature-list">
-          <li><b>Benchmark medians</b><span>Each speed is a median of 3 runs on this laptop in a 32K window. New text: 45 to 49 tokens a second on a cool laptop, 43 on a warm one.</span></li>
-          <li><b>Long context</b><span>In a 120K-token window it found 9 of 9 hidden facts (3 runs).</span></li>
-          <li><b>Result files</b><span><a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/new_text_drafter.json" target="_blank" rel="noopener">new_text_drafter.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/prompt_read.json" target="_blank" rel="noopener">prompt_read.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/memory_lock.json" target="_blank" rel="noopener">memory_lock.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/filled_context.json" target="_blank" rel="noopener">filled_context.json</a></span></li>
+          <li><b>Raw data</b><span><a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/new_text_drafter.json" target="_blank" rel="noopener">new_text_drafter.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/prompt_read.json" target="_blank" rel="noopener">prompt_read.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/memory_lock.json" target="_blank" rel="noopener">memory_lock.json</a> · <a href="https://github.com/vaibhav4046/mipmoe/blob/main/benchmarks/results/filled_context.json" target="_blank" rel="noopener">filled_context.json</a></span></li>
+        </ul>
+        <h2>Limits</h2>
+        <ul class="bullet-list">
+          <li>The 2-bit compression costs quality. It solved 10 of 40 hard LiveCodeBench problems.</li>
+          <li>All speeds come from one laptop and change by about 20% between runs.</li>
         </ul>
         </div>
       </div>
     </section>
 
   <nav class="pager wrap" aria-label="More work">
-    <a href="/work/claimscope">
+    <a href="/work/stay">
       <span class="p-dir">Previous</span>
-      <span class="p-name">ClaimScope</span>
+      <span class="p-name">Stay</span>
     </a>
     <a class="next" href="/work/reqkeeper">
       <span class="p-dir">Next</span>
