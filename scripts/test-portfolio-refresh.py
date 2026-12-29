@@ -18,6 +18,7 @@ SITE_ONLY = [
     r"5 hackathon wins|48 merged pull requests|thousands of users|1,774",
     r"continuity-six\.vercel\.app|qyntra-app\.vercel\.app",
     r"QueueProof[^.<]{0,60}Winner|Winner[^.<]{0,20}QueueProof",
+    r"0\.709|0\.861",  # ClaimScope figures replaced by its pull request 4
 ]
 FEATURED = ["mcp-gatekeeper", "ClaimScope", "Stay", "Apex", "ReqKeeper"]
 

@@ -374,8 +374,8 @@ const DETAILS = {
     points: [
       "<b>Problem.</b> A claim handler has more claims than time, and a wrong fraud accusation harms a person.",
       "<b>Built.</b> A claim simulator, a fraud model, 13 rules and an investigator whose report cites its evidence. A person decides.",
-      "<b>Measured.</b> On the simulated 2024 test set, LightGBM reached a PR-AUC of 0.902. The 13 rules reached 0.709.",
-      "<b>Measured.</b> A PyTorch network reached 0.861 on the same test set, so LightGBM stayed.",
+      "<b>Measured.</b> On the simulated 2024 test set, LightGBM reached a PR-AUC of 0.902. The 13 rules reached 0.711.",
+      "<b>Measured.</b> A PyTorch network reached 0.825 to 0.860 over five training seeds, so LightGBM stayed.",
     ],
     features: [
       ["No answer labels", "The demo builds its fraud rings without the simulated truth."],
@@ -385,7 +385,7 @@ const DETAILS = {
     limits: [
       "All claims are simulated. The model finds patterns that the simulator planted, so real scores would be much lower.",
       "It finds new fraud types badly: some are found less than 10% of the time.",
-      "No outside user has tried it.",
+      "A small local language model was tried as planner. The system accepted its run on 1 of 20 claims.",
     ],
   },
 
