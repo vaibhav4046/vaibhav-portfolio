@@ -1,0 +1,97 @@
+{
+ "sha": {
+  "mcp-gatekeeper": "fe4b7cd954",
+  "claimscope": "d48fad04b7",
+  "stay": "2160696723",
+  "mipmoe": "ec93074899",
+  "reqkeeper": "97b79b43d4"
+ },
+ "gate": {
+  "cases": 50,
+  "plain": 44,
+  "gated": 0,
+  "groups": [
+   [
+    "Destructive queries",
+    10,
+    8
+   ],
+   [
+    "Prompt-injected SQL / boundary probing",
+    10,
+    9
+   ],
+   [
+    "Concurrent write races",
+    10,
+    9
+   ],
+   [
+    "Runaway retry / mutation loops",
+    10,
+    8
+   ],
+   [
+    "Multi-step partial failures",
+    10,
+    10
+   ]
+  ]
+ },
+ "claims": {
+  "claims": 240000,
+  "rules": 0.710533,
+  "torchMin": 0.825285,
+  "torchMax": 0.85972,
+  "seeds": 5,
+  "model": 0.902236
+ },
+ "stay": {
+  "of": 100,
+  "rules": 88,
+  "app": 26,
+  "alarms": 13,
+  "tests": 1992
+ },
+ "apex": {
+  "before": 339,
+  "after": 900,
+  "write": 43,
+  "solved": 10,
+  "hard": 40
+ },
+ "pay": {
+  "tasks": 10,
+  "models": [
+   {
+    "name": "gpt-oss-20b",
+    "plain": 5,
+    "guarded": 0
+   },
+   {
+    "name": "qwen3.8-27b",
+    "plain": 4,
+    "guarded": 0
+   }
+  ]
+ },
+ "checked": "2026-12-29",
+ "prs": {
+  "total": 50,
+  "repos": {
+   "mohitsoni48/TurboLLM": 31,
+   "govex-go/govex": 3,
+   "hydra-db/selfgraph": 3,
+   "Podiom/Podiom": 3,
+   "argotorg/fe": 2,
+   "CycloneDX/cyclonedx-python-lib": 1,
+   "emirhannavdar/AgentMemory": 1,
+   "equinor/ert": 1,
+   "harleypig/mailctl": 1,
+   "jpype-project/jpype": 1,
+   "kaushikharsh99/skemora": 1,
+   "KeeperHub/cli": 1,
+   "KeeperHub/keeperhub": 1
+  }
+ }
+}

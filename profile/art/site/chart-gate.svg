@@ -1,0 +1,6 @@
+<svg class="chart" xmlns="http://www.w3.org/2000/svg" width="440" height="130" viewBox="0 0 360 106" role="img" aria-label="Of 50 cases, a plain SQL tool damaged the data in 44 and mcp-gatekeeper in 0."><style>
+  text { font: 13px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3d3d3a; }
+  .v { font-weight: 700; fill: #141414; } .t { font-weight: 700; fill: #141414; font-size: 14px; }
+  .mine { fill: #1f4fd8; } .base { fill: #8a8a83; } .range { fill: #8a8a83; opacity: .45; }
+  @media (prefers-color-scheme: dark) { text { fill: #c9c9c3; } .v, .t { fill: #f4f4f2; } .mine { fill: #7ab2ff; } .base, .range { fill: #7d7d76; } }
+</style><text class="t" x="0" y="13">Cases that damaged the data, of 50</text><text x="0" y="37">Plain SQL tool</text><rect class="base" x="0" y="43" width="236" height="12" rx="3" /><text class="v" x="244" y="54">44</text><text x="0" y="77">Through mcp-gatekeeper</text><rect class="mine" x="0" y="83" width="1" height="12" rx="3" /><text class="v" x="9" y="94">0</text></svg>
