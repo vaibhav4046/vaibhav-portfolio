@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" role="img" aria-label="Vaibhav Lalwani. I build AI agents. Then I try to break them.">
+<style>
+  .bg { fill: #f5f5f1; } .ink { fill: #141414; } .soft { fill: #3d3d3a; } .line { stroke: #141414; fill: none; stroke-width: 2; } .box { stroke: #141414; fill: #f5f5f1; stroke-width: 1.6; } .gate { stroke: #1f4fd8; fill: none; stroke-width: 5; }
+  text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif; }
+  .h { font-size: 40px; font-weight: 800; } .n { font-size: 20px; font-weight: 700; } .s { font-size: 17px; }
+  .run { animation: run 9s linear infinite; } @keyframes run { from { transform: translate(0, 0); } to { transform: translate(84px, 42px); } }
+  @media (prefers-color-scheme: dark) { .bg { fill: #0c0c0c; } .ink { fill: #f4f4f2; } .soft { fill: #c9c9c3; } .line { stroke: #f4f4f2; } .box { stroke: #f4f4f2; fill: #0c0c0c; } .gate { stroke: #7ab2ff; } }
+  @media (prefers-reduced-motion: reduce) { .run { animation: none; } }
+</style>
+<rect class="bg" width="880" height="260" rx="10" />
+<text class="soft n" x="36" y="52">Vaibhav Lalwani</text>
+<text class="ink h" x="36" y="112">I build AI agents.</text>
+<text class="ink h" x="36" y="160">Then I try to break them.</text>
+<text class="soft s" x="36" y="212">MSc Advanced Data Science and AI, Liverpool. Full time from February 2027.</text>
+<clipPath id="belt"><rect x="590" y="20" width="270" height="220" /></clipPath>
+<g clip-path="url(#belt)">
+  <path class="line" d="M556 68 L892 236 M598 44 L920 205" />
+  <g class="run"><path class="box" d="M545 46 l24 -12 24 12 0 24 -24 12 -24 -12z m0 0 l24 12 24 -12 m-24 12 v24" /><path class="box" d="M629 88 l24 -12 24 12 0 24 -24 12 -24 -12z m0 0 l24 12 24 -12 m-24 12 v24" /><path class="box" d="M713 130 l24 -12 24 12 0 24 -24 12 -24 -12z m0 0 l24 12 24 -12 m-24 12 v24" /><path class="box" d="M797 172 l24 -12 24 12 0 24 -24 12 -24 -12z m0 0 l24 12 24 -12 m-24 12 v24" /><path class="box" d="M881 214 l24 -12 24 12 0 24 -24 12 -24 -12z m0 0 l24 12 24 -12 m-24 12 v24" /></g>
+  <path class="gate" d="M700 172 L700 98 L762 66 L762 140" />
+</g>
+</svg>

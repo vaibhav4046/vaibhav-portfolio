@@ -1,0 +1,67 @@
+# Keeps the site's numbers true without anyone editing them. Every six hours it reads each project's own result files,
+# re-records the order console when mcp-gatekeeper changes, rebuilds the pages and the profile, checks them and commits.
+# A push to main makes Vercel publish. If a fact cannot be read, or a claim is no longer true, that value is not
+# published and the run fails, so GitHub sends an email.
+name: refresh
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Read the latest facts
+        id: facts
+        continue-on-error: true
+        run: node scripts/refresh.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Has mcp-gatekeeper changed since the console was recorded?
+        id: gate
+        run: |
+          now=$(node -p 'require("./data/facts.json").sha["mcp-gatekeeper"]')
+          then=$(node -p 'require("./data/gate.json").commit')
+          case "$now" in "$then"*) echo "changed=false" ;; *) echo "changed=true" ;; esac >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.changed == 'true'
+        uses: astral-sh/setup-uv@v5
+      - name: Record the console again from the real program
+        id: record
+        if: steps.gate.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          docker run -d --name pg -p 5432:5432 -e POSTGRES_USER=gatekeeper -e POSTGRES_PASSWORD=gatekeeper -e POSTGRES_DB=gatekeeper postgres:16
+          for i in $(seq 1 30); do docker exec pg pg_isready -U gatekeeper && break; sleep 2; done
+          git clone -q --depth 1 https://github.com/vaibhav4046/mcp-gatekeeper "$RUNNER_TEMP/gatekeeper"
+          cd "$RUNNER_TEMP/gatekeeper"
+          DATABASE_URL=postgresql://gatekeeper:gatekeeper@127.0.0.1:5432/gatekeeper \
+            uv run python "$GITHUB_WORKSPACE/scripts/record-gate.py" "$GITHUB_WORKSPACE/data/gate.json"
+      - name: Rebuild and check
+        run: |
+          npm run generate
+          npm test
+          python3 scripts/test-portfolio-refresh.py
+      - name: Commit if something changed
+        run: |
+          git add -A data index.html work.html work profile
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: refresh numbers from the project repositories"
+          git pull --rebase
+          git push
+      - name: Report what could not be refreshed
+        if: steps.facts.outcome == 'failure' || steps.record.outcome == 'failure'
+        run: |
+          echo "::error::Some facts could not be refreshed. The site keeps the earlier values. See the steps above."
+          exit 1

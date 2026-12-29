@@ -1,81 +1,40 @@
-# Vaibhav Lalwani — Applied AI Engineer (Python, LLM systems)
+# Vaibhav Lalwani, portfolio
 
-<p align="center">
-  <a href="https://vaibhavlalwani.vercel.app">
-    <img src="og.png" alt="Vaibhav Lalwani: I build LLM agents and retrieval systems, and I measure them" width="100%" />
-  </a>
-</p>
+<p align="center"><a href="https://vaibhavlalwani.vercel.app"><img src="og.png" alt="I build AI agents. Then I try to break them." width="100%" /></a></p>
 
-<p align="center">
-  <a href="https://vaibhavlalwani.vercel.app"><strong>Live portfolio</strong></a>
-  · <a href="https://vaibhavlalwani.vercel.app/work">Work archive</a>
-  · <a href="https://www.linkedin.com/in/vaibhav-lalwani">LinkedIn</a>
-  · <a href="https://github.com/vaibhav4046">GitHub</a>
-</p>
+The source of [vaibhavlalwani.vercel.app](https://vaibhavlalwani.vercel.app) and of
+[the GitHub profile](https://github.com/vaibhav4046). Plain HTML, CSS and JavaScript. No framework, no tracker.
 
-A fast, proof-first portfolio for LLM applications, retrieval systems and AI agents. The site is hand-built with semantic HTML, modern CSS and dependency-free JavaScript, then deployed from `main` to Vercel.
+## Where things live
 
-## What makes it different
-
-- **Ink on paper:** the same language as the GitHub profile, with a hero that shows five jobs in an AI system, each one a project with a recorded demo.
-- **Proof over project grids:** five projects, strongest first, each with the problem, what was built, a measured result, a limit and links to the code.
-- **Readable by default:** black ink and paper white; restrained motion; visible focus; semantic headings.
-- **Progressive enhancement:** the content and every project link work without JavaScript or animation.
-- **Mobile-aware:** accessible navigation, compact layouts and a project list that turns vertical on a phone.
-- **No framework or tracker:** no client framework, analytics SDK or third-party font request on the critical path.
-
-## Site map
-
-- `/` — positioning, five projects, open source, experience, hackathons and security work, research, skills, education and contact
-- `/work` — archive of projects with public code
-- `/work/{project}` — fourteen case studies
-- `/Vaibhav_Lalwani_Resume.pdf` — résumé
-
-## Architecture
-
-| File | Responsibility |
+| Change this | To change |
 |---|---|
-| `index.html` | Homepage content and structured metadata |
-| `style.css` | Design tokens, responsive layout, accessibility and motion |
-| `script.js` | Navigation, section reveals, the hero tabs, recorded demos and the archive filter |
-| `fx.js`, `fx.css` | Section title reveal, brand marks and page transitions |
-| `ink.css` | The ink theme, the hero and the black bands |
-| `scripts/build-pages.cjs` | Canonical archive and case-study data/templates |
-| `scripts/build-covers.py` | Archive card covers in `img/cards/` (screenshots plus generated dot-matrix art) |
-| `scripts/site-audit.mjs` | Static route, metadata, asset and link-integrity checks |
-| `work.html`, `work/*.html` | Generated archive catalogue and case-study output |
-| `vercel.json` | Clean URLs, security headers and cache policy |
+| `content/site.cjs` | Headline, five lead projects, experience, awards, skills, contact |
+| `content/projects.cjs` | The archive and the case studies |
+| `site.css` | Colours, type, spacing (tokens first) |
+| `scripts/charts.cjs` | The bar charts |
 
-## Run locally
+Then run `npm run generate`. Do not edit `index.html`, `work.html`, `work/` or `profile/` by hand.
+
+## What updates by itself
+
+Every six hours `.github/workflows/refresh.yml`:
+
+1. reads each project's own result files and counts merged pull requests (`scripts/refresh.mjs`, `data/facts.json`);
+2. records the order console again when mcp-gatekeeper changes (`scripts/record-gate.py`, `data/gate.json`);
+3. rebuilds the pages, charts and profile, runs the checks and commits. Vercel publishes `main`.
+
+The profile repository copies `profile/` from `main` on its own schedule. Text, demo videos and screenshots do not
+rewrite themselves: a person changes those in a pull request.
+
+## Run and check
 
 ```bash
+npm run generate
+npm test
+python3 scripts/test-portfolio-refresh.py
 python3 -m http.server 4173
 ```
 
-Open `http://localhost:4173`.
-
-## Generate and verify
-
-```bash
-python scripts/build-covers.py   # only when a project or screenshot changes
-npm run generate                 # builds the pages and adds the tool logos
-npm test
-uv run scripts/test-portfolio-refresh.py   # proof-first rules: order, private repositories, withdrawn claims
-uv run scripts/build_resume.py            # rebuild the résumé, then run npm run generate
-```
-
-The audit checks all HTML pages, internal routes and assets, heading structure, canonical metadata, image alternatives, external-link safety, syntax and accidental theme/font regressions.
-
-## Performance contract
-
-- Core content is normal HTML. There is no canvas and no animation library.
-- A demo downloads only when you choose it, and stops when it leaves the screen or the tab is hidden.
-- Reduced-motion and data-saver users see a still picture until they press Play.
-- Project screenshots use WebP with PNG fallbacks.
-- Target Core Web Vitals: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.
-
-## Deployment
-
-Vercel is connected to `vaibhav4046/vaibhav-portfolio` with Framework Preset **Other**, repository root as the output, and `main` as the production branch. A push to `main` updates [vaibhavlalwani.vercel.app](https://vaibhavlalwani.vercel.app).
-
-This README and social preview are intentionally designed to make the repository useful when pinned on the GitHub profile. Pinning itself is GitHub profile metadata and must be done from **Profile → Customize your pins**.
+`vendor/gate-figure.js` is one figure from [Hairline](https://github.com/lucasmarkes/hairline) (MIT). Tool logo sources
+are in `img/logos/tools/NOTICE.txt`.

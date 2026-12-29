@@ -1,0 +1,6 @@
+<svg class="chart" xmlns="http://www.w3.org/2000/svg" width="440" height="178" viewBox="0 0 360 146" role="img" aria-label="PR-AUC: LightGBM 0.902, PyTorch 0.825 to 0.860, 13 rules 0.711."><style>
+  text { font: 13px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #3d3d3a; }
+  .v { font-weight: 700; fill: #141414; } .t { font-weight: 700; fill: #141414; font-size: 14px; }
+  .mine { fill: #1f4fd8; } .base { fill: #8a8a83; } .range { fill: #8a8a83; opacity: .45; }
+  @media (prefers-color-scheme: dark) { text { fill: #c9c9c3; } .v, .t { fill: #f4f4f2; } .mine { fill: #7ab2ff; } .base, .range { fill: #7d7d76; } }
+</style><text class="t" x="0" y="13">Finding planted fraud (PR-AUC, higher is better)</text><text x="0" y="37">LightGBM (used)</text><rect class="mine" x="0" y="43" width="242" height="12" rx="3" /><text class="v" x="250" y="54">0.902</text><text x="0" y="77">PyTorch, 5 seeds</text><rect class="base" x="0" y="83" width="221" height="12" rx="3" /><rect class="range" x="223" y="83" width="7" height="12" rx="3" /><text class="v" x="238" y="94">0.825 to 0.860</text><text x="0" y="117">13 hand-written rules</text><rect class="base" x="0" y="123" width="190" height="12" rx="3" /><text class="v" x="198" y="134">0.711</text></svg>

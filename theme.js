@@ -6,9 +6,9 @@
   var system = window.matchMedia("(prefers-color-scheme: dark)");
   var button = null;
   root.classList.add("js");
-  // If script.js never builds the tabs, show every panel again so the route links still work.
+  // If script.js never builds the tabs, show every panel again so the order links still work.
   window.addEventListener("load", function () {
-    if (document.querySelector("[data-route]") && !document.querySelector('[data-route] [role="tablist"]')) root.classList.remove("js");
+    if (document.querySelector("[data-bench]") && !document.querySelector('[data-bench] [role="tablist"]')) root.classList.remove("js");
   });
 
   function stored() {
@@ -18,7 +18,7 @@
   function apply(mode) {
     root.setAttribute("data-mode", mode);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", mode === "dark" ? "#000000" : "#f3f3f0");
+    if (meta) meta.setAttribute("content", mode === "dark" ? "#0c0c0c" : "#f5f5f1");
     if (button) {
       button.textContent = mode === "dark" ? "Light" : "Dark";
       button.setAttribute("aria-label", "Change to " + button.textContent.toLowerCase() + " mode");

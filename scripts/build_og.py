@@ -21,7 +21,7 @@ draw = ImageDraw.Draw(card)
 draw.rectangle((60, 60, 1152, 582), fill="#7ab2ff")
 draw.rectangle((44, 44, 1136, 566), fill="#0b0b0b", outline="#ffffff", width=3)
 draw.text((92, 88), "Vaibhav Lalwani  ·  Applied AI Engineer", font=font(30, "Bold"), fill="#7ab2ff")
-for i, line in enumerate(("I build LLM agents", "and retrieval systems,", "and I measure them.")):
+for i, line in enumerate(("I build AI agents.", "Then I try to", "break them.")):
     draw.text((88, 158 + i * 92), line, font=font(80, "ExtraBold"), fill="#ffffff")
 draw.text((92, 462), "Liverpool, UK  ·  Full-time from February 2027", font=font(30, "Medium"), fill="#d6d6d2")
 draw.text((92, 504), "Needs Skilled Worker sponsorship", font=font(30, "Medium"), fill="#d6d6d2")
